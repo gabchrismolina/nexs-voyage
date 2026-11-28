@@ -1,0 +1,215 @@
+/* Voyage v3 — theme toggle, copy email, scroll reveal and the hero "AI network" canvas. */
+( function () {
+	var root = document.documentElement;
+	var reduced = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	var motion = document.body.classList.contains( 'voyage-motion' ) && ! reduced;
+	var redrawCanvas = null;
+
+	/* ── clicks: theme toggle + copy email ─────────────────────────── */
+	function legacyCopy( text ) {
+		var ta = document.createElement( 'textarea' );
+		ta.value = text;
+		ta.setAttribute( 'readonly', '' );
+		ta.style.position = 'fixed';
+		ta.style.opacity = '0';
+		document.body.appendChild( ta );
+		ta.select();
+		var ok = false;
+		try { ok = document.execCommand( 'copy' ); } catch ( e ) {}
+		document.body.removeChild( ta );
+		return ok ? Promise.resolve() : Promise.reject();
+	}
+
+	document.addEventListener( 'click', function ( event ) {
+		var toggle = event.target.closest( '[data-theme-toggle]' );
+		if ( toggle ) {
+			var next = root.getAttribute( 'data-theme' ) === 'light' ? 'dark' : 'light';
+			root.setAttribute( 'data-theme', next );
+			try { localStorage.setItem( 'voyage-theme', next ); } catch ( e ) {}
+			if ( redrawCanvas ) { redrawCanvas(); }
+			return;
+		}
+
+		var btn = event.target.closest( '[data-copy-email]' );
+		if ( ! btn ) {
+			return;
+		}
+		var email = btn.getAttribute( 'data-copy-email' );
+		var label = btn.querySelector( '.v-copy__label' );
+		// The Clipboard API only exists on HTTPS/localhost; fall back elsewhere (e.g. http dev sites).
+		var copy = navigator.clipboard && window.isSecureContext
+			? navigator.clipboard.writeText( email ).catch( function () { return legacyCopy( email ); } )
+			: legacyCopy( email );
+
+		copy.then( function () {
+			label.textContent = btn.getAttribute( 'data-copied' );
+			clearTimeout( btn._voyageTimer );
+			btn._voyageTimer = setTimeout( function () {
+				label.textContent = btn.getAttribute( 'data-label' );
+			}, 1600 );
+		} ).catch( function () {} );
+	} );
+
+	/* ── reveal on scroll (only for elements that start below the fold) ── */
+	if ( motion && 'IntersectionObserver' in window ) {
+		var vh = window.innerHeight;
+		var pending = [].filter.call( document.querySelectorAll( '[data-reveal]' ), function ( el ) {
+			return el.getBoundingClientRect().top > vh;
+		} );
+		var io = new IntersectionObserver( function ( entries ) {
+			entries.forEach( function ( entry ) {
+				if ( entry.isIntersecting ) {
+					entry.target.classList.remove( 'is-pending' );
+					io.unobserve( entry.target );
+				}
+			} );
+		}, { rootMargin: '0px 0px -8% 0px' } );
+		pending.forEach( function ( el ) {
+			el.classList.add( 'is-pending' );
+			io.observe( el );
+		} );
+	}
+
+	/* ── hero AI network canvas ────────────────────────────────────── */
+	var cv = document.querySelector( '[data-ai-canvas]' );
+	var ctx = cv && cv.getContext( '2d' );
+	if ( ! ctx ) {
+		return;
+	}
+
+	var W = 0, H = 0, t = 0, raf = 0, visible = true;
+	var dpr = Math.min( window.devicePixelRatio || 1, 2 );
+	var N = 46, nodes = [], pulses = [];
+
+	function fit() {
+		var r = cv.getBoundingClientRect();
+		W = r.width;
+		H = r.height;
+		cv.width = W * dpr;
+		cv.height = H * dpr;
+		ctx.setTransform( dpr, 0, 0, dpr, 0, 0 );
+		if ( ! nodes.length ) {
+			for ( var i = 0; i < N; i++ ) {
+				nodes.push( { x: Math.random() * W, y: Math.random() * H, vx: ( Math.random() - 0.5 ) * 0.35, vy: ( Math.random() - 0.5 ) * 0.35, r: 1.4 + Math.random() * 1.8 } );
+			}
+		}
+		if ( ! motion ) { draw(); }
+	}
+
+	function draw() {
+		var cs = getComputedStyle( root );
+		var A = cs.getPropertyValue( '--accent' ).trim() || '#4ade80';
+		var INK = cs.getPropertyValue( '--ink' ).trim() || '#fff';
+		var AINK = cs.getPropertyValue( '--accent-ink' ).trim() || '#000';
+		var cx = W / 2, cy = H / 2, D = Math.min( W, H ), i, j, n;
+
+		ctx.clearRect( 0, 0, W, H );
+
+		var g = ctx.createRadialGradient( cx, cy, 0, cx, cy, D * 0.45 );
+		ctx.globalAlpha = 0.18 + 0.06 * Math.sin( t / 40 );
+		g.addColorStop( 0, A );
+		g.addColorStop( 1, 'transparent' );
+		ctx.fillStyle = g;
+		ctx.fillRect( 0, 0, W, H );
+
+		var link = D * 0.3;
+		if ( motion ) {
+			for ( i = 0; i < N; i++ ) {
+				n = nodes[ i ];
+				n.x += n.vx;
+				n.y += n.vy;
+				if ( n.x < 0 || n.x > W ) { n.vx *= -1; }
+				if ( n.y < 0 || n.y > H ) { n.vy *= -1; }
+			}
+		}
+
+		ctx.strokeStyle = A;
+		ctx.lineWidth = 1;
+		for ( i = 0; i < N; i++ ) {
+			for ( j = i + 1; j < N; j++ ) {
+				var a = nodes[ i ], b = nodes[ j ], d = Math.hypot( a.x - b.x, a.y - b.y );
+				if ( d < link ) {
+					ctx.globalAlpha = ( 1 - d / link ) * 0.45;
+					ctx.beginPath();
+					ctx.moveTo( a.x, a.y );
+					ctx.lineTo( b.x, b.y );
+					ctx.stroke();
+					if ( motion && pulses.length < 14 && Math.random() < 0.0009 ) {
+						pulses.push( { a: a, b: b, p: 0 } );
+					}
+				}
+			}
+		}
+
+		for ( var k = pulses.length - 1; k >= 0; k-- ) {
+			var s = pulses[ k ];
+			s.p += 0.018;
+			if ( s.p >= 1 ) { pulses.splice( k, 1 ); continue; }
+			ctx.globalAlpha = 1;
+			ctx.fillStyle = INK;
+			ctx.beginPath();
+			ctx.arc( s.a.x + ( s.b.x - s.a.x ) * s.p, s.a.y + ( s.b.y - s.a.y ) * s.p, 2.2, 0, 7 );
+			ctx.fill();
+		}
+
+		ctx.fillStyle = A;
+		ctx.globalAlpha = 0.9;
+		for ( i = 0; i < N; i++ ) {
+			n = nodes[ i ];
+			ctx.beginPath();
+			ctx.arc( n.x, n.y, n.r, 0, 7 );
+			ctx.fill();
+		}
+
+		var R = D * 0.13 * ( 1 + 0.05 * Math.sin( t / 22 ) );
+		ctx.globalAlpha = 1;
+		ctx.lineWidth = 1.5;
+		ctx.strokeStyle = A;
+		ctx.beginPath();
+		ctx.arc( cx, cy, R, 0, 7 );
+		ctx.stroke();
+		ctx.globalAlpha = 0.35;
+		ctx.setLineDash( [ 4, 6 ] );
+		ctx.lineDashOffset = -t / 2;
+		ctx.beginPath();
+		ctx.arc( cx, cy, R * 1.55, 0, 7 );
+		ctx.stroke();
+		ctx.setLineDash( [] );
+		ctx.globalAlpha = 1;
+		ctx.fillStyle = A;
+		ctx.beginPath();
+		ctx.arc( cx, cy, R * 0.55, 0, 7 );
+		ctx.fill();
+		ctx.fillStyle = AINK;
+		ctx.font = '600 ' + Math.round( R * 0.5 ) + 'px Sora, sans-serif';
+		ctx.textAlign = 'center';
+		ctx.textBaseline = 'middle';
+		ctx.fillText( 'AI', cx, cy + 1 );
+	}
+
+	function frame() {
+		draw();
+		t++;
+		raf = visible ? requestAnimationFrame( frame ) : 0;
+	}
+
+	fit();
+	if ( 'ResizeObserver' in window ) {
+		new ResizeObserver( fit ).observe( cv );
+	}
+
+	if ( motion ) {
+		// Pause the animation while the hero is off-screen.
+		if ( 'IntersectionObserver' in window ) {
+			new IntersectionObserver( function ( entries ) {
+				visible = entries[ 0 ].isIntersecting;
+				if ( visible && ! raf ) { raf = requestAnimationFrame( frame ); }
+			} ).observe( cv );
+		}
+		raf = requestAnimationFrame( frame );
+	} else {
+		redrawCanvas = draw;
+		// Repaint once the display font has loaded so the "AI" label uses Sora.
+		if ( document.fonts && document.fonts.ready ) { document.fonts.ready.then( draw ); }
+	}
+} )();

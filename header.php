@@ -1,0 +1,49 @@
+<?php
+/**
+ * Site header: opens .v-site and prints the floating pill nav.
+ *
+ * @package Voyage
+ */
+
+?>
+<!doctype html>
+<html <?php language_attributes(); ?> data-theme="<?php echo esc_attr( voyage_sanitize_theme( voyage_mod( 'default_theme' ) ) ); ?>">
+<head>
+<meta charset="<?php bloginfo( 'charset' ); ?>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+<a class="screen-reader-text skip-link" href="#top"><?php esc_html_e( 'Skip to content', 'nexs-voyage' ); ?></a>
+
+<div class="v-site">
+
+<header class="v-header">
+	<nav class="v-nav" aria-label="<?php esc_attr_e( 'Primary', 'nexs-voyage' ); ?>">
+		<a class="v-brand" href="<?php echo esc_url( is_front_page() ? '#top' : home_url( '/' ) ); ?>">
+			<span class="v-brand__mark" aria-hidden="true"><?php voyage_icon( 'brand', 18, 2.4 ); ?></span>
+			<span class="v-brand__name"><?php echo voyage_brand_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></span>
+		</a>
+		<?php
+		wp_nav_menu(
+			array(
+				'theme_location' => 'primary',
+				'container'      => false,
+				'menu_class'     => 'v-nav__links',
+				'depth'          => 1,
+				'fallback_cb'    => 'voyage_nav_fallback',
+			)
+		);
+		?>
+		<div class="v-nav__tools">
+			<button type="button" class="v-icon-btn v-theme-toggle" data-theme-toggle aria-label="<?php esc_attr_e( 'Toggle light and dark theme', 'nexs-voyage' ); ?>" title="<?php esc_attr_e( 'Toggle theme', 'nexs-voyage' ); ?>">
+				<?php voyage_icon( 'sun', 17, 1.75, 'v-sun' ); ?>
+				<?php voyage_icon( 'moon', 17, 1.75, 'v-moon' ); ?>
+			</button>
+			<?php if ( voyage_mod( 'email' ) ) : ?>
+				<a href="<?php echo esc_url( voyage_anchor( 'contact' ) ); ?>" class="v-btn v-btn--primary v-btn--pill"><?php esc_html_e( 'Email me', 'nexs-voyage' ); ?></a>
+			<?php endif; ?>
+		</div>
+	</nav>
+</header>

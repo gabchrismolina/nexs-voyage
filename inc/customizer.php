@@ -1,0 +1,166 @@
+<?php
+/**
+ * Customizer settings (Appearance → Customize → Voyage). These mirror the
+ * Claude Design component props — defaultTheme, motion, showPortrait, email —
+ * plus the brand label and contact links.
+ *
+ * @package Voyage
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Default values for theme mods.
+ *
+ * @return array
+ */
+function voyage_mod_defaults() {
+	return array(
+		'brand'         => 'nexs/origin',
+		'email'         => 'hello@nexsorigin.com',
+		'default_theme' => 'dark',
+		'motion'        => true,
+		'show_portrait' => true,
+		'linkedin'      => '',
+		'github'        => '',
+		'cv'            => '',
+	);
+}
+
+/**
+ * Read a Voyage theme mod with its default.
+ *
+ * @param string $key Setting key without the voyage_ prefix.
+ * @return mixed
+ */
+function voyage_mod( $key ) {
+	$defaults = voyage_mod_defaults();
+	return get_theme_mod( 'voyage_' . $key, isset( $defaults[ $key ] ) ? $defaults[ $key ] : null );
+}
+
+/**
+ * Sanitize the default colour scheme.
+ *
+ * @param string $value Submitted value.
+ * @return string
+ */
+function voyage_sanitize_theme( $value ) {
+	return 'light' === $value ? 'light' : 'dark';
+}
+
+/**
+ * Register settings and controls.
+ *
+ * @param WP_Customize_Manager $wp_customize Customizer instance.
+ */
+function voyage_customize_register( $wp_customize ) {
+	$defaults = voyage_mod_defaults();
+
+	$wp_customize->add_section(
+		'voyage',
+		array(
+			'title'       => __( 'Voyage', 'nexs-voyage' ),
+			'description' => __( 'Front-page settings. Section copy lives in inc/content.php.', 'nexs-voyage' ),
+			'priority'    => 30,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'voyage_brand',
+		array(
+			'default'           => $defaults['brand'],
+			'sanitize_callback' => 'sanitize_text_field',
+		)
+	);
+	$wp_customize->add_control(
+		'voyage_brand',
+		array(
+			'label'       => __( 'Brand label', 'nexs-voyage' ),
+			'description' => __( 'Shown in the header and footer. A "/" renders muted.', 'nexs-voyage' ),
+			'section'     => 'voyage',
+			'type'        => 'text',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'voyage_email',
+		array(
+			'default'           => $defaults['email'],
+			'sanitize_callback' => 'sanitize_email',
+		)
+	);
+	$wp_customize->add_control(
+		'voyage_email',
+		array(
+			'label'   => __( 'Contact email', 'nexs-voyage' ),
+			'section' => 'voyage',
+			'type'    => 'email',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'voyage_default_theme',
+		array(
+			'default'           => $defaults['default_theme'],
+			'sanitize_callback' => 'voyage_sanitize_theme',
+		)
+	);
+	$wp_customize->add_control(
+		'voyage_default_theme',
+		array(
+			'label'       => __( 'Default colour scheme', 'nexs-voyage' ),
+			'description' => __( 'Visitors can switch with the header toggle; their choice is remembered.', 'nexs-voyage' ),
+			'section'     => 'voyage',
+			'type'        => 'radio',
+			'choices'     => array(
+				'dark'  => __( 'Dark', 'nexs-voyage' ),
+				'light' => __( 'Light', 'nexs-voyage' ),
+			),
+		)
+	);
+
+	foreach ( array(
+		'motion'        => __( 'Motion (animated AI visual, ticker, scroll reveals)', 'nexs-voyage' ),
+		'show_portrait' => __( 'Show hero AI visual panel', 'nexs-voyage' ),
+	) as $key => $label ) {
+		$wp_customize->add_setting(
+			'voyage_' . $key,
+			array(
+				'default'           => $defaults[ $key ],
+				'sanitize_callback' => 'wp_validate_boolean',
+			)
+		);
+		$wp_customize->add_control(
+			'voyage_' . $key,
+			array(
+				'label'   => $label,
+				'section' => 'voyage',
+				'type'    => 'checkbox',
+			)
+		);
+	}
+
+	foreach ( array(
+		'linkedin' => __( 'LinkedIn URL', 'nexs-voyage' ),
+		'github'   => __( 'GitHub URL', 'nexs-voyage' ),
+		'cv'       => __( 'CV download URL', 'nexs-voyage' ),
+	) as $key => $label ) {
+		$wp_customize->add_setting(
+			'voyage_' . $key,
+			array(
+				'default'           => '',
+				'sanitize_callback' => 'esc_url_raw',
+			)
+		);
+		$wp_customize->add_control(
+			'voyage_' . $key,
+			array(
+				'label'       => $label,
+				'description' => __( 'Leave empty to hide the link.', 'nexs-voyage' ),
+				'section'     => 'voyage',
+				'type'        => 'url',
+			)
+		);
+	}
+}
+add_action( 'customize_register', 'voyage_customize_register' );

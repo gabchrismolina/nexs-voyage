@@ -1,0 +1,201 @@
+<?php
+/**
+ * Voyage theme bootstrap.
+ *
+ * @package Voyage
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'VOYAGE_VERSION', '2.1.0' );
+
+require get_template_directory() . '/inc/content.php';
+require get_template_directory() . '/inc/customizer.php';
+
+/**
+ * Theme supports and menus.
+ */
+function voyage_setup() {
+	load_theme_textdomain( 'nexs-voyage', get_template_directory() . '/languages' );
+
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'align-wide' );
+	add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
+
+	register_nav_menus(
+		array(
+			'primary' => __( 'Primary navigation', 'nexs-voyage' ),
+		)
+	);
+}
+add_action( 'after_setup_theme', 'voyage_setup' );
+
+/**
+ * Styles and scripts.
+ */
+function voyage_assets() {
+	$uri = get_template_directory_uri();
+
+	wp_enqueue_style(
+		'voyage-fonts',
+		'https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap',
+		array(),
+		null // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts URL is versioned by its query.
+	);
+	wp_enqueue_style( 'voyage', $uri . '/assets/css/voyage.css', array( 'voyage-fonts' ), VOYAGE_VERSION );
+
+	// Theme toggle and copy button live on every page; the canvas/reveal code no-ops without its markup.
+	wp_enqueue_script(
+		'voyage',
+		$uri . '/assets/js/voyage.js',
+		array(),
+		VOYAGE_VERSION,
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
+	);
+}
+add_action( 'wp_enqueue_scripts', 'voyage_assets' );
+
+/**
+ * Apply the visitor's saved colour scheme before first paint (no flash of the wrong theme).
+ */
+function voyage_theme_bootstrap() {
+	wp_print_inline_script_tag(
+		"try{var t=localStorage.getItem('voyage-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}"
+	);
+}
+add_action( 'wp_head', 'voyage_theme_bootstrap', 1 );
+
+/**
+ * Preconnect to Google Fonts.
+ *
+ * @param array  $urls          URLs to print for resource hints.
+ * @param string $relation_type The relation type the URLs are printed for.
+ * @return array
+ */
+function voyage_resource_hints( $urls, $relation_type ) {
+	if ( 'preconnect' === $relation_type ) {
+		$urls[] = 'https://fonts.googleapis.com';
+		$urls[] = array(
+			'href'        => 'https://fonts.gstatic.com',
+			'crossorigin' => 'anonymous',
+		);
+	}
+	return $urls;
+}
+add_filter( 'wp_resource_hints', 'voyage_resource_hints', 10, 2 );
+
+/**
+ * Body class that switches on animations (CSS also respects prefers-reduced-motion).
+ *
+ * @param array $classes Body classes.
+ * @return array
+ */
+function voyage_body_class( $classes ) {
+	if ( voyage_mod( 'motion' ) ) {
+		$classes[] = 'voyage-motion';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'voyage_body_class' );
+
+/**
+ * Link to a front-page section: a bare #hash on the front page, home URL + hash elsewhere.
+ *
+ * @param string $id Section id.
+ * @return string
+ */
+function voyage_anchor( $id ) {
+	return is_front_page() ? '#' . $id : home_url( '/#' . $id );
+}
+
+/**
+ * Escape text and turn {braced} parts into accent-coloured spans.
+ *
+ * @param string $text Plain text.
+ * @return string Safe HTML.
+ */
+function voyage_accent( $text ) {
+	return preg_replace( '/\{(.+?)\}/', '<span class="v-accent">$1</span>', esc_html( $text ) );
+}
+
+/**
+ * Brand label with the "/" muted, e.g. nexs<span>/</span>origin.
+ *
+ * @return string Safe HTML.
+ */
+function voyage_brand_html() {
+	$parts = explode( '/', (string) voyage_mod( 'brand' ), 2 );
+	$html  = esc_html( $parts[0] );
+	if ( isset( $parts[1] ) ) {
+		$html .= '<span class="v-slash">/</span>' . esc_html( $parts[1] );
+	}
+	return $html;
+}
+
+/**
+ * Print an image from an attachment ID or URL.
+ *
+ * @param int|string $image Attachment ID or URL.
+ * @param string     $alt   Alt text (URLs only; attachments use their own).
+ * @param string     $class CSS class.
+ * @param string     $size  Image size for attachments.
+ */
+function voyage_image( $image, $alt = '', $class = '', $size = 'large' ) {
+	if ( is_numeric( $image ) && (int) $image > 0 ) {
+		echo wp_get_attachment_image( (int) $image, $size, false, array( 'class' => $class, 'loading' => 'lazy' ) );
+	} elseif ( is_string( $image ) && '' !== $image ) {
+		printf( '<img src="%s" alt="%s" class="%s" loading="lazy" decoding="async">', esc_url( $image ), esc_attr( $alt ), esc_attr( $class ) );
+	}
+}
+
+/**
+ * Inline SVG icons (Lucide-style, matching the design).
+ *
+ * @param string $name   Icon name.
+ * @param int    $size   Pixel size.
+ * @param float  $stroke Stroke width.
+ * @param string $class  Extra class.
+ */
+function voyage_icon( $name, $size = 18, $stroke = 1.75, $class = '' ) {
+	$paths = array(
+		'brand'    => '<path d="m6 17 5-5-5-5"></path><path d="m13 17 5-5-5-5"></path>',
+		'arrow'    => '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>',
+		'mail'     => '<rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>',
+		'copy'     => '<rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>',
+		'download' => '<path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path>',
+		'sun'      => '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>',
+		'moon'     => '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>',
+		'plug'     => '<path d="M12 22v-5"></path><path d="M9 8V2"></path><path d="M15 8V2"></path><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path>',
+		'cart'     => '<circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>',
+		'server'   => '<rect width="20" height="8" x="2" y="2" rx="2"></rect><rect width="20" height="8" x="2" y="14" rx="2"></rect><path d="M6 6h.01"></path><path d="M6 18h.01"></path>',
+		'workflow' => '<rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect>',
+		'sparkles' => '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>',
+		'shield'   => '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path>',
+	);
+	if ( ! isset( $paths[ $name ] ) ) {
+		return;
+	}
+	printf(
+		'<svg class="%1$s" width="%2$d" height="%2$d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="%3$s" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%4$s</svg>',
+		esc_attr( $class ),
+		(int) $size,
+		esc_attr( (string) $stroke ),
+		$paths[ $name ] // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup above.
+	);
+}
+
+/**
+ * Fallback for the primary menu: the design's in-page section links.
+ */
+function voyage_nav_fallback() {
+	echo '<ul class="v-nav__links">';
+	foreach ( voyage_content( 'nav' ) as $id => $label ) {
+		printf( '<li><a href="%s">%s</a></li>', esc_url( voyage_anchor( $id ) ), esc_html( $label ) );
+	}
+	echo '</ul>';
+}

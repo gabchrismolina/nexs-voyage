@@ -27,6 +27,9 @@
 #      Optional: SPACESHIP_KNOWN_HOSTS (the server's host key line, to pin it) and
 #      the repository variable SITE_URL (checked after each deploy).
 # Until the secrets exist the deploy job is skipped with a notice, not failed.
+#
+# Dry run: Actions > CI/CD > Run workflow on main with "Dry run" ticked does the whole
+# deploy (SSH, upload, unpack, checks) except the swap, so the live theme is untouched.
 
 name: CI/CD
 
@@ -36,6 +39,11 @@ on:
     tags: [ 'v*' ]
   pull_request:
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: connect, upload and unpack on the server, but leave the live theme untouched'
+        type: boolean
+        default: false
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -129,6 +137,7 @@ jobs:
       SSH_PORT: ${{ secrets.SPACESHIP_PORT }}
       SSH_USER: ${{ secrets.SPACESHIP_USER }}
       THEMES_PATH: ${{ secrets.SPACESHIP_THEMES_PATH }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'yes' || 'no' }}
     steps:
       - name: Check the deploy settings
         id: ready
@@ -185,13 +194,14 @@ jobs:
           ssh $SSH_ARGS "$remote" 'mkdir -p "$HOME/.nexs-deploy/nexs-voyage" && cat > "$HOME/.nexs-deploy/nexs-voyage/nexs-voyage.zip"' \
             < artifact/nexs-voyage.zip
 
-          ssh $SSH_ARGS "$remote" "sh -s -- $(printf '%q' "$THEMES_PATH") ${GITHUB_SHA::7}" <<'REMOTE'
+          ssh $SSH_ARGS "$remote" "sh -s -- $(printf '%q' "$THEMES_PATH") ${GITHUB_SHA::7} $DRY_RUN" <<'REMOTE'
           set -eu
           themes="$1"
           case "$themes" in /*) ;; *) themes="$HOME/$themes" ;; esac
           stage="$HOME/.nexs-deploy/nexs-voyage"
           target="$themes/nexs-voyage"
           [ -d "$themes" ] || { echo "Themes folder not found: $themes" >&2; exit 1; }
+          [ -w "$themes" ] || { echo "Themes folder isn't writable by $(id -un): $themes" >&2; exit 1; }
 
           # Unpack outside wp-content/themes, so WordPress never sees a half-copied theme.
           rm -rf "$stage/unpacked" && mkdir -p "$stage/unpacked"
@@ -204,6 +214,18 @@ jobs:
           new="$stage/unpacked/nexs-voyage"
           [ -f "$new/style.css" ] && [ -f "$new/index.php" ] || { echo "The upload doesn't contain the theme." >&2; exit 1; }
           printf 'Deployed by GitHub Actions from commit %s at %s. Changes here are replaced on the next deploy.\n' "$2" "$(date -u +%FT%TZ)" > "$new/.nexs-generated"
+
+          if [ "$3" = yes ]; then
+            echo "Dry run: the package for $2 unpacked and checks out ($(grep -m1 '^Version:' "$new/style.css" | tr -d '\r'))."
+            if [ -d "$target" ]; then
+              echo "Would replace $target ($(head -n1 "$target/.nexs-generated" 2>/dev/null || echo 'not deployed by CI yet'))."
+            else
+              echo "Would create $target."
+            fi
+            rm -rf "$stage/unpacked" "$stage/nexs-voyage.zip"
+            echo "Dry run finished. The live theme was not changed."
+            exit 0
+          fi
 
           # Swap in with two renames; the old copy is kept for a rollback.
           rm -rf "$stage/previous"

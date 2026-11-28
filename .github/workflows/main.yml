@@ -173,7 +173,16 @@ jobs:
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
           if [ -n "$KNOWN_HOSTS" ]; then
-            printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+            # ssh looks the server up as "host" on port 22 and "[host]:port" otherwise. Keep only the
+            # key type + key from each pasted line and file them under exactly that name, so a line
+            # written as plain "host", with an IP vs hostname, or hashed, still pins the same keys.
+            if [ "$port" = 22 ]; then entry="$SSH_HOST"; else entry="[$SSH_HOST]:$port"; fi
+            printf '%s\n' "$KNOWN_HOSTS" | tr -d '\r' | awk -v h="$entry" '
+              /^[[:space:]]*(#|$)/ || $1 ~ /^@/ { next }
+              $1 ~ /^(ssh-|ecdsa-|sk-)/ { print h, $1, $2; next }
+              $2 ~ /^(ssh-|ecdsa-|sk-)/ { print h, $2, $3 }
+            ' > ~/.ssh/known_hosts
+            echo "Pinned host key types: $(awk '{print $2}' ~/.ssh/known_hosts | tr '\n' ' ')"
           else
             echo "::notice::SPACESHIP_KNOWN_HOSTS isn't set, so the server's host key is trusted on first use."
             ssh-keyscan -p "$port" -T 15 "$SSH_HOST" > ~/.ssh/known_hosts 2>/dev/null

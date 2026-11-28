@@ -205,11 +205,23 @@ jobs:
 
           ssh $SSH_ARGS "$remote" "sh -s -- $(printf '%q' "$THEMES_PATH") ${GITHUB_SHA::7} $DRY_RUN" <<'REMOTE'
           set -eu
-          themes="$1"
+          # Forgive pasting slips: surrounding spaces/newlines, a leading ~/ and a trailing /.
+          themes=$(printf '%s' "$1" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e 's#^~/##' -e 's#/*$##')
           case "$themes" in /*) ;; *) themes="$HOME/$themes" ;; esac
           stage="$HOME/.nexs-deploy/nexs-voyage"
           target="$themes/nexs-voyage"
-          [ -d "$themes" ] || { echo "Themes folder not found: $themes" >&2; exit 1; }
+          if [ ! -d "$themes" ]; then
+            echo "Themes folder not found: $themes" >&2
+            # Name the right value: list the WordPress themes folders that do exist on this account.
+            found=$(find "$HOME" -maxdepth 4 -type d -path '*/wp-content/themes' -not -path "$HOME/.*" 2>/dev/null | sed "s#^$HOME/##" | sort)
+            if [ -n "$found" ]; then
+              echo "WordPress themes folders on this account (use one as SPACESHIP_THEMES_PATH):" >&2
+              printf '%s\n' "$found" | sed 's/^/  /' >&2
+            else
+              echo "No wp-content/themes folder within 4 levels of $HOME. Is WordPress installed on this account?" >&2
+            fi
+            exit 1
+          fi
           [ -w "$themes" ] || { echo "Themes folder isn't writable by $(id -un): $themes" >&2; exit 1; }
 
           # Unpack outside wp-content/themes, so WordPress never sees a half-copied theme.

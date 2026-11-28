@@ -1,280 +1,261 @@
-name: Nexs Voyage CI/CD
+# CI/CD for the Nexs Voyage theme.
+#
+# Every push to main and every pull request:
+#   - PHP syntax check on each supported PHP version (7.4 is the minimum, per style.css).
+#   - Package the theme as nexs-voyage.zip (no .git, .github or dev files) and check
+#     it is a valid theme.
+#   - Upload the ZIP as a workflow artifact.
+#
+# Pushing a version tag (v2.1.0) also publishes a GitHub Release with the ZIP,
+# after checking the tag matches the version in style.css and functions.php.
+#
+# Every push to main (or Actions > CI/CD > Run workflow on main) also deploys the
+# theme to the Spaceship hosting account over SSH, into
+# wp-content/themes/nexs-voyage. The previous copy is kept in
+# ~/.nexs-deploy/nexs-voyage/previous for a rollback. Setup, once:
+#   1. cPanel > Manage Shell > Enable SSH access.
+#   2. Reuse the nexs-ai-chatbot deploy key, or make one for this repo:
+#        ssh-keygen -t ed25519 -N "" -f spaceship_deploy -C "nexs-voyage CI"
+#      cPanel > SSH Access > Manage SSH Keys > Import Key: paste spaceship_deploy.pub,
+#      then Authorize it.
+#   3. Repository secrets (Settings > Secrets and variables > Actions):
+#        SPACESHIP_SSH_KEY      contents of spaceship_deploy (the private half)
+#        SPACESHIP_HOST         e.g. server12.shared.spaceship.host
+#        SPACESHIP_PORT         the SSH port shown in cPanel (22 if empty)
+#        SPACESHIP_USER         the cPanel username
+#        SPACESHIP_THEMES_PATH  e.g. public_html/wp-content/themes (relative to home)
+#      Optional: SPACESHIP_KNOWN_HOSTS (the server's host key line, to pin it) and
+#      the repository variable SITE_URL (checked after each deploy).
+# Until the secrets exist the deploy job is skipped with a notice, not failed.
+
+name: CI/CD
 
 on:
   push:
-    branches: [main]
+    branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
-    branches: [main]
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
-concurrency:
-  group: nexs-voyage-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
-  build:
-    name: Validate and Package Theme
+  php-lint:
+    name: PHP ${{ matrix.php }} syntax
     runs-on: ubuntu-latest
-
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '7.4', '8.1', '8.2', '8.3', '8.4' ]
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup PHP 8.3
-        uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: ${{ matrix.php }}
           coverage: none
+          tools: none
 
-      - name: Validate PHP syntax
+      - name: Lint PHP files
         run: |
-          find . -type f -name '*.php' \
-            -not -path './vendor/*' \
-            -not -path './node_modules/*' \
-            -print0 | xargs -0 -r -n1 php -l
+          find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -print0 \
+            | xargs -0 -n1 -P4 php -l > lint.log || { grep -v '^No syntax errors' lint.log; exit 1; }
+          echo "$(wc -l < lint.log) files OK"
 
-      - name: Validate theme structure
+  build:
+    name: Package theme
+    runs-on: ubuntu-latest
+    needs: php-lint
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build nexs-voyage.zip
         run: |
-          test -f style.css
-
-          if grep -qiE '^[[:space:]]*Template:' style.css; then
-            echo "WordPress child theme detected."
-          elif [ -f index.php ]; then
-            echo "Classic WordPress theme detected."
-          elif [ -f templates/index.html ]; then
-            echo "Block WordPress theme detected."
-          else
-            echo "Missing required theme template."
-            exit 1
-          fi
-
-      - name: Check Node project
-        id: node_check
-        run: |
-          if [ -f package.json ]; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Setup Node.js
-        if: steps.node_check.outputs.exists == 'true'
-        uses: actions/setup-node@v4
-        with:
-          node-version: '25.2.1'
-
-      - name: Install and build frontend assets
-        if: steps.node_check.outputs.exists == 'true'
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            echo "package-lock.json is required."
-            exit 1
-          fi
-
-          npm run build --if-present
-
-      - name: Package Nexs Voyage
-        run: |
-          mkdir -p package/nexs-voyage
-          mkdir -p output
-
-          rsync -a ./ package/nexs-voyage/ \
+          set -e
+          mkdir -p dist/nexs-voyage
+          rsync -a ./ dist/nexs-voyage/ \
             --exclude='.git/' \
             --exclude='.github/' \
+            --exclude='dist/' \
             --exclude='node_modules/' \
-            --exclude='package/' \
-            --exclude='output/' \
+            --exclude='tests/' \
             --exclude='.env' \
             --exclude='.env.*' \
             --exclude='.DS_Store' \
             --exclude='.gitignore' \
-            --exclude='tests/' \
+            --exclude='.gitattributes' \
             --exclude='README.md' \
             --exclude='package.json' \
             --exclude='package-lock.json'
+          (cd dist && zip -qr nexs-voyage.zip nexs-voyage)
 
-          test -f package/nexs-voyage/style.css
-
-          tar -czf output/nexs-voyage.tar.gz \
-            -C package nexs-voyage
-
-      - name: Verify theme archive
+      - name: Check theme contents
         run: |
-          test -s output/nexs-voyage.tar.gz
-          tar -tzf output/nexs-voyage.tar.gz \
-            | grep -qx 'nexs-voyage/style.css'
+          set -e
+          list=$(unzip -Z1 dist/nexs-voyage.zip)
+          for f in style.css index.php functions.php front-page.php assets/css/voyage.css assets/js/voyage.js; do
+            echo "$list" | grep -qx "nexs-voyage/$f" || { echo "::error::nexs-voyage/$f is missing from the ZIP"; exit 1; }
+          done
+          if echo "$list" | grep -qE '^nexs-voyage/\.(git|github)/'; then
+            echo "::error::.git or .github is in the ZIP"; exit 1
+          fi
+          grep -qE '^Theme Name:' dist/nexs-voyage/style.css || { echo "::error file=style.css::No Theme Name header"; exit 1; }
+          ls -lh dist/nexs-voyage.zip
 
-      - name: Upload theme artifact
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: nexs-voyage-theme
-          path: output/nexs-voyage.tar.gz
+          name: nexs-voyage-${{ github.sha }}
+          path: dist/nexs-voyage.zip
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
 
   deploy:
-    name: Deploy Theme to Spaceship
-    needs: build
+    name: Deploy to Spaceship
     runs-on: ubuntu-latest
-
-    # Initially allow manual deployment only.
-    if: >
-      github.event_name == 'workflow_dispatch' &&
-      github.ref == 'refs/heads/main'
-
+    needs: build
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    environment: production
+    # One deploy at a time, never cancelled half-way.
     concurrency:
-      group: nexs-voyage-production
+      group: deploy-spaceship-nexs-voyage
       cancel-in-progress: false
-
+    env:
+      SSH_HOST: ${{ secrets.SPACESHIP_HOST }}
+      SSH_PORT: ${{ secrets.SPACESHIP_PORT }}
+      SSH_USER: ${{ secrets.SPACESHIP_USER }}
+      THEMES_PATH: ${{ secrets.SPACESHIP_THEMES_PATH }}
     steps:
-      - name: Download theme artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: nexs-voyage-theme
-          path: deployment
-
-      - name: Configure SSH
+      - name: Check the deploy settings
+        id: ready
         env:
-          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          KEY: ${{ secrets.SPACESHIP_SSH_KEY }}
         run: |
-          mkdir -p "$HOME/.ssh"
-          chmod 700 "$HOME/.ssh"
-
-          printf '%s\n' "$SSH_KEY" \
-            > "$HOME/.ssh/deploy_key"
-
-          printf '%s\n' "$KNOWN_HOSTS" \
-            > "$HOME/.ssh/known_hosts"
-
-          chmod 600 "$HOME/.ssh/deploy_key"
-          chmod 600 "$HOME/.ssh/known_hosts"
-
-      - name: Test Spaceship connection
-        env:
-          HOST: ${{ secrets.SSH_HOST }}
-          USER: ${{ secrets.SSH_USER }}
-          PORT: ${{ secrets.SSH_PORT }}
-        run: |
-          ssh -i "$HOME/.ssh/deploy_key" \
-            -o IdentitiesOnly=yes \
-            -o StrictHostKeyChecking=yes \
-            -o BatchMode=yes \
-            -p "$PORT" "$USER@$HOST" \
-            'echo "Spaceship connection successful"'
-
-      - name: Upload theme archive
-        env:
-          HOST: ${{ secrets.SSH_HOST }}
-          USER: ${{ secrets.SSH_USER }}
-          PORT: ${{ secrets.SSH_PORT }}
-        run: |
-          scp -i "$HOME/.ssh/deploy_key" \
-            -o IdentitiesOnly=yes \
-            -o StrictHostKeyChecking=yes \
-            -P "$PORT" \
-            deployment/nexs-voyage.tar.gz \
-            "$USER@$HOST:nexs-voyage-$GITHUB_SHA.tar.gz"
-
-      - name: Deploy theme
-        env:
-          HOST: ${{ secrets.SSH_HOST }}
-          USER: ${{ secrets.SSH_USER }}
-          PORT: ${{ secrets.SSH_PORT }}
-        run: |
-          ssh -i "$HOME/.ssh/deploy_key" \
-            -o IdentitiesOnly=yes \
-            -o StrictHostKeyChecking=yes \
-            -o BatchMode=yes \
-            -p "$PORT" "$USER@$HOST" \
-            "bash -s -- '$GITHUB_SHA'" <<'REMOTE'
-          set -euo pipefail
-
-          SHA="$1"
-
-          THEMES="$HOME/public_html/wp-content/themes"
-          TARGET="$THEMES/nexs-voyage"
-          ARCHIVE="$HOME/nexs-voyage-$SHA.tar.gz"
-          BACKUPS="$HOME/nexs-voyage-backups"
-
-          test -d "$THEMES"
-          test -s "$ARCHIVE"
-
-          # Never replace a symbolic link or
-          # an unexpected non-directory target.
-          if [ -L "$TARGET" ]; then
-            echo "ERROR: Theme target is a symlink."
-            exit 1
-          fi
-
-          if [ -e "$TARGET" ] && [ ! -d "$TARGET" ]; then
-            echo "ERROR: Unexpected theme target."
-            exit 1
-          fi
-
-          mkdir -p "$BACKUPS"
-
-          STAGING="$(mktemp -d \
-            "$THEMES/.nexs-voyage-stage.XXXXXXXX")"
-
-          trap 'rm -rf "$STAGING"' EXIT
-
-          # Archive is generated by the trusted
-          # GitHub build job.
-          tar -xzf "$ARCHIVE" -C "$STAGING"
-
-          NEW="$STAGING/nexs-voyage"
-
-          test -f "$NEW/style.css"
-
-          if ! grep -qiE '^[[:space:]]*Template:' \
-             "$NEW/style.css"; then
-            if [ ! -f "$NEW/index.php" ] && \
-               [ ! -f "$NEW/templates/index.html" ]; then
-              echo "ERROR: Invalid theme package."
-              exit 1
-            fi
-          fi
-
-          BACKUP=""
-
-          if [ -d "$TARGET" ]; then
-            BACKUP="$BACKUPS/$(date +%Y%m%d%H%M%S)-$SHA"
-            mv "$TARGET" "$BACKUP"
-          fi
-
-          if mv "$NEW" "$TARGET"; then
-            echo "Theme deployed."
+          missing=""
+          [ -n "$KEY" ] || missing="$missing SPACESHIP_SSH_KEY"
+          [ -n "$SSH_HOST" ] || missing="$missing SPACESHIP_HOST"
+          [ -n "$SSH_USER" ] || missing="$missing SPACESHIP_USER"
+          [ -n "$THEMES_PATH" ] || missing="$missing SPACESHIP_THEMES_PATH"
+          if [ -n "$missing" ]; then
+            echo "::notice::Not deployed: missing secrets:$missing. See the setup notes at the top of main.yml."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
           else
-            echo "Deployment failed."
-
-            if [ -n "$BACKUP" ]; then
-              mv "$BACKUP" "$TARGET"
-            fi
-
-            exit 1
+            echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
 
-          test -f "$TARGET/style.css"
+      - uses: actions/download-artifact@v4
+        if: steps.ready.outputs.ok == 'true'
+        with:
+          name: nexs-voyage-${{ github.sha }}
+          path: artifact
 
-          rm -f "$ARCHIVE"
+      - name: Set up SSH
+        if: steps.ready.outputs.ok == 'true'
+        env:
+          KEY: ${{ secrets.SPACESHIP_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SPACESHIP_KNOWN_HOSTS }}
+        run: |
+          set -e
+          port="${SSH_PORT:-22}"
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          if [ -n "$KNOWN_HOSTS" ]; then
+            printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            echo "::notice::SPACESHIP_KNOWN_HOSTS isn't set, so the server's host key is trusted on first use."
+            ssh-keyscan -p "$port" -T 15 "$SSH_HOST" > ~/.ssh/known_hosts 2>/dev/null
+          fi
+          [ -s ~/.ssh/known_hosts ] || { echo "::error::Couldn't read the SSH host key of $SSH_HOST:$port. Is SSH enabled and the port right?"; exit 1; }
+          echo "SSH_ARGS=-i $HOME/.ssh/deploy -p $port -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20 -o BatchMode=yes" >> "$GITHUB_ENV"
 
-          echo "Deployment successful."
-          echo "Commit: $SHA"
-          echo "Backup: $BACKUP"
+      - name: Upload and install
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          set -e
+          test -f artifact/nexs-voyage.zip
+          remote="$SSH_USER@$SSH_HOST"
+
+          # Plain ssh + cat works even where the jailed shell has no scp/sftp.
+          # The theme gets its own folder under ~/.nexs-deploy so it never clashes with
+          # the nexs-ai-chatbot deploy's files on the same account.
+          ssh $SSH_ARGS "$remote" 'mkdir -p "$HOME/.nexs-deploy/nexs-voyage" && cat > "$HOME/.nexs-deploy/nexs-voyage/nexs-voyage.zip"' \
+            < artifact/nexs-voyage.zip
+
+          ssh $SSH_ARGS "$remote" "sh -s -- $(printf '%q' "$THEMES_PATH") ${GITHUB_SHA::7}" <<'REMOTE'
+          set -eu
+          themes="$1"
+          case "$themes" in /*) ;; *) themes="$HOME/$themes" ;; esac
+          stage="$HOME/.nexs-deploy/nexs-voyage"
+          target="$themes/nexs-voyage"
+          [ -d "$themes" ] || { echo "Themes folder not found: $themes" >&2; exit 1; }
+
+          # Unpack outside wp-content/themes, so WordPress never sees a half-copied theme.
+          rm -rf "$stage/unpacked" && mkdir -p "$stage/unpacked"
+          if command -v unzip > /dev/null 2>&1; then
+            unzip -q "$stage/nexs-voyage.zip" -d "$stage/unpacked"
+          else
+            php -r '$z = new ZipArchive(); if ( true !== $z->open( $argv[1] ) || ! $z->extractTo( $argv[2] ) ) { fwrite( STDERR, "Could not unzip\n" ); exit( 1 ); } $z->close();' \
+              "$stage/nexs-voyage.zip" "$stage/unpacked"
+          fi
+          new="$stage/unpacked/nexs-voyage"
+          [ -f "$new/style.css" ] && [ -f "$new/index.php" ] || { echo "The upload doesn't contain the theme." >&2; exit 1; }
+          printf 'Deployed by GitHub Actions from commit %s at %s. Changes here are replaced on the next deploy.\n' "$2" "$(date -u +%FT%TZ)" > "$new/.nexs-generated"
+
+          # Swap in with two renames; the old copy is kept for a rollback.
+          rm -rf "$stage/previous"
+          if [ -e "$target" ] || [ -L "$target" ]; then mv "$target" "$stage/previous"; fi
+          mv "$new" "$target"
+          rm -rf "$stage/unpacked" "$stage/nexs-voyage.zip"
+          echo "Deployed $2 to $target"
           REMOTE
 
-      - name: Deployment summary
+      - name: Check the site responds
+        if: steps.ready.outputs.ok == 'true' && vars.SITE_URL != ''
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
         run: |
-          {
-            echo "## Nexs Voyage Deployment"
-            echo ""
-            echo "Theme deployed to Spaceship."
-            echo ""
-            echo "Commit: $GITHUB_SHA"
-          } >> "$GITHUB_STEP_SUMMARY"
+          code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 30 "$SITE_URL")
+          echo "$SITE_URL answered HTTP $code"
+          [ "$code" -lt 500 ] || { echo "::error::The site answers HTTP $code after the deploy. Roll back with: mv ~/.nexs-deploy/nexs-voyage/previous over the theme folder."; exit 1; }
+
+      - name: Remove the key
+        if: always() && steps.ready.outputs.ok == 'true'
+        run: rm -f ~/.ssh/deploy
+
+  release:
+    name: GitHub Release
+    runs-on: ubuntu-latest
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches the theme version
+        run: |
+          set -e
+          tag="${GITHUB_REF_NAME#v}"
+          found=$(grep -m1 -E '^Version:' style.css | sed -E 's/^Version:[[:space:]]*//' | tr -d '\r')
+          [ "$found" = "$tag" ] || { echo "::error file=style.css::Version is '$found' but the tag is v$tag"; exit 1; }
+          grep -q "define( 'VOYAGE_VERSION', '$tag' );" functions.php \
+            || { echo "::error file=functions.php::VOYAGE_VERSION isn't $tag"; exit 1; }
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: nexs-voyage-${{ github.sha }}
+          path: dist
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/nexs-voyage.zip \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes \
+            $([[ "$GITHUB_REF_NAME" == *-* ]] && echo --prerelease)

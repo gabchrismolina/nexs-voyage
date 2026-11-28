@@ -44,6 +44,31 @@
 			<?php if ( voyage_mod( 'email' ) ) : ?>
 				<a href="<?php echo esc_url( voyage_anchor( 'contact' ) ); ?>" class="v-btn v-btn--primary v-btn--pill"><?php esc_html_e( 'Email me', 'nexs-voyage' ); ?></a>
 			<?php endif; ?>
+			<button type="button" class="v-icon-btn v-menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="voyage-mobile-menu"
+				aria-label="<?php esc_attr_e( 'Open menu', 'nexs-voyage' ); ?>"
+				data-label-open="<?php esc_attr_e( 'Open menu', 'nexs-voyage' ); ?>"
+				data-label-close="<?php esc_attr_e( 'Close menu', 'nexs-voyage' ); ?>">
+				<?php voyage_icon( 'menu', 18, 1.75, 'v-menu-toggle__open' ); ?>
+				<?php voyage_icon( 'close', 18, 1.75, 'v-menu-toggle__close' ); ?>
+			</button>
 		</div>
 	</nav>
+
+	<?php // Small screens: the links move into this panel, opened by the menu button. ?>
+	<div id="voyage-mobile-menu" class="v-menu" hidden>
+		<?php
+		wp_nav_menu(
+			array(
+				'theme_location' => 'primary',
+				'container'      => false,
+				'menu_class'     => 'v-menu__links',
+				'depth'          => 1,
+				'fallback_cb'    => 'voyage_nav_fallback',
+			)
+		);
+		?>
+		<?php if ( voyage_mod( 'email' ) ) : ?>
+			<a href="<?php echo esc_url( voyage_anchor( 'contact' ) ); ?>" class="v-menu__cta"><?php esc_html_e( 'Email me', 'nexs-voyage' ); ?></a>
+		<?php endif; ?>
+	</div>
 </header>

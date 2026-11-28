@@ -56,7 +56,7 @@ function voyage_default_content() {
 			'prompt'      => '~/nexs-origin',
 			'command'     => 'whoami',
 			'title'       => 'I engineer {PHP, WordPress & AI} systems businesses run on every day.',
-			'lede'        => 'Six years of custom plugins and themes, WooCommerce, Laravel backends, API integrations and AI workflow automation — shipped and maintained in production.',
+			'lede'        => 'Over a decade of custom plugins and themes, WooCommerce, Laravel backends, API integrations and AI workflow automation — shipped and maintained in production.',
 			'primary'     => 'Start a project',
 			'secondary'   => 'View case studies',
 			'visual_chip' => 'ai workflow · running',
@@ -64,7 +64,7 @@ function voyage_default_content() {
 		),
 
 		'stats'          => array(
-			array( 'value' => '6{+}', 'label' => 'years in production PHP' ),
+			array( 'value' => '10{+}', 'label' => 'years in production PHP' ),
 			array( 'value' => '3', 'label' => 'ecosystems: WP, Laravel, AI' ),
 		),
 
@@ -80,7 +80,7 @@ function voyage_default_content() {
 			'experience'     => array(
 				'eyebrow' => '02 — experience',
 				'title'   => "Where I've shipped",
-				'intro'   => 'From agency builds to independent consulting — always close to production.',
+				'intro'   => 'A decade across WordPress, Magento and Laravel — from agency e‑commerce to AI automation.',
 			),
 			'work'           => array(
 				'eyebrow' => '03 — selected work',
@@ -106,8 +106,8 @@ function voyage_default_content() {
 		'expertise'      => array(
 			array(
 				'icon'  => 'plug',
-				'title' => 'WordPress plugins & themes',
-				'body'  => 'Bespoke plugins, block themes and Gutenberg blocks built to WordPress standards — no page-builder bloat.',
+				'title' => 'WordPress Plugin',
+				'body'  => 'Custom plugins that extend WordPress cleanly — admin tools, custom post types, Gutenberg blocks and integrations, built to core coding standards.',
 				'stack' => array( 'gutenberg', 'acf', 'rest-api', 'multisite' ),
 			),
 			array(
@@ -143,44 +143,66 @@ function voyage_default_content() {
 			),
 		),
 
-		// The first role gets the glowing "current" dot.
+		// The first role gets the glowing "current" dot. stack: the mono tech line under the summary.
 		'experience'     => array(
 			array(
-				'dates'   => '2023 — now',
-				'role'    => 'Independent Developer',
-				'org'     => 'Nexs Origin · Remote',
-				'summary' => 'Custom plugins, WooCommerce builds, Laravel services and AI automation for e‑commerce, SaaS and professional-services clients.',
+				'dates'   => 'Aug 2024 — Nov 2026',
+				'role'    => 'Software Engineer',
+				'org'     => 'ProNexis · Contract · Remote',
+				'summary' => 'Built AI-powered workflow automation for inbound BPO operations with ConnexAI and Laravel — intelligent routing, AI endpoints, Twilio voice integrations, and migration of legacy PHP apps to Laravel.',
+				'stack'   => 'laravel · connexai · twilio · rest apis · mysql',
 			),
 			array(
-				'dates'   => '2021 — 2023',
-				'role'    => 'Senior WordPress Developer',
-				'org'     => 'Company name · City',
-				'summary' => 'Led plugin architecture and WooCommerce integrations for agency clients; owned code review and deployments.',
+				'dates'   => 'Nov 2019 — Nov 2026',
+				'role'    => 'Senior PHP | WordPress Plugin Developer',
+				'org'     => 'Tickera · Contract · Remote',
+				'summary' => 'Owned development of Tickera, a WordPress event-ticketing platform and its add-on ecosystem — seating charts, Gutenberg blocks, barcode validation, custom checkout, and integrations with WooCommerce, Mailchimp, Firebase and 15+ payment gateways.',
+				'stack'   => 'php · wordpress · woocommerce · stripe · paypal · react',
 			),
 			array(
-				'dates'   => '2020 — 2021',
-				'role'    => 'Laravel Developer',
-				'org'     => 'Company name · City',
-				'summary' => 'Built backend applications and REST APIs, integrated payment and CRM providers, maintained production systems.',
+				'dates'   => 'Sep 2016 — Aug 2024',
+				'role'    => 'Full Stack PHP Developer',
+				'org'     => 'Freelance',
+				'summary' => 'Full-stack e-commerce and CMS builds on Magento, WooCommerce, Laravel, HubSpot, Joomla and Drupal — data migrations, Laravel system development and Linux DevOps.',
+				'stack'   => 'magento · laravel · vue · hubspot · aws · docker',
 			),
 			array(
-				'dates'   => '2019 — 2020',
+				'dates'   => 'Feb 2019 — Aug 2019',
+				'role'    => 'Ecommerce Web Development Team Lead',
+				'org'     => 'Cryllis Inc. · Metro Davao',
+				'summary' => 'Led Magento 1.9x & 2.x development across three teams, introduced Agile, integrated Mailchimp, Mandrill and Neto, and automated reseller datafeeds with Laravel on AWS.',
+				'stack'   => 'magento · laravel · aws · agile',
+			),
+			array(
+				'dates'   => 'Sep 2016 — Feb 2019',
+				'role'    => 'Magento Developer',
+				'org'     => 'Cryllis Inc. · Philippines',
+				'summary' => 'Magento modules and themes, marketplace integrations with Neto, eBay, Catch, Kogan and CrazySales, plus Redis and Varnish performance tuning and AWS server maintenance.',
+				'stack'   => 'magento · php · ebay api · redis · varnish',
+			),
+			array(
+				'dates'   => 'Oct 2015 — Sep 2016',
 				'role'    => 'PHP Developer',
-				'org'     => 'Company name · City',
-				'summary' => 'Custom PHP and WordPress builds — themes, small plugins and site migrations.',
+				'org'     => 'Sharesource · Philippines',
+				'summary' => 'Recovered and hardened hacked WordPress, Drupal, CodeIgniter and Joomla sites, and built WordPress plugins and themes.',
+				'stack'   => 'wordpress · drupal · joomla · security',
+			),
+			array(
+				'dates'   => 'Jun 2013 — Jun 2018',
+				'role'    => 'Game Hardware / Software Engineer',
+				'org'     => 'ABS-CBN · Davao, Philippines',
+				'summary' => 'Microcontroller programming, logic-circuit design and game software upgrades (VB 6.0 to .NET), integrating software with circuitry, sensors and stage lighting.',
+				'stack'   => 'microc · .net · proteus · flash',
 			),
 		),
 
-		// The first case renders wide with problem / build / result; the rest render as cards with `summary`.
+		// Equal cards in a responsive grid.
 		'cases'          => array(
 			array(
 				'category' => 'woocommerce',
 				'year'     => '2025',
 				'title'    => 'Subscription store migration for a D2C coffee brand',
-				'problem'  => 'Legacy subscriptions failing renewals; support buried in manual fixes.',
-				'build'    => 'WooCommerce Subscriptions, a custom renewal-retry plugin and Stripe webhooks.',
-				'result'   => 'Failed renewals cut sharply; zero-downtime cutover.',
-				'summary'  => 'WooCommerce Subscriptions with a custom renewal-retry plugin and Stripe webhooks — failed renewals cut sharply, zero-downtime cutover.',
+				'summary'  => 'Moved failing legacy subscriptions to WooCommerce Subscriptions with a custom renewal-retry plugin and Stripe webhooks — zero-downtime cutover.',
 				'tags'     => array( 'WooCommerce', 'Stripe', 'Custom plugin' ),
 				'image'    => 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1400&q=80&auto=format&fit=crop',
 				'alt'      => 'Coffee subscription store',
@@ -189,9 +211,6 @@ function voyage_default_content() {
 				'category' => 'ai automation',
 				'year'     => '2025',
 				'title'    => 'Inbound lead triage with an LLM pipeline',
-				'problem'  => 'Sales was hand-sorting hundreds of form submissions a week across three tools.',
-				'build'    => 'A Laravel service that classifies, enriches and routes leads into the CRM with drafted replies.',
-				'result'   => 'Hours of weekly manual triage removed.',
 				'summary'  => 'A Laravel service that classifies, enriches and routes leads into the CRM with drafted replies — removing hours of weekly manual triage.',
 				'tags'     => array( 'Laravel', 'OpenAI', 'HubSpot' ),
 				'image'    => 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80&auto=format&fit=crop',
@@ -201,9 +220,6 @@ function voyage_default_content() {
 				'category' => 'wordpress plugin',
 				'year'     => '2024',
 				'title'    => 'Booking & ERP sync for a multi-site clinic group',
-				'problem'  => 'Appointments on eight sites never matched the back-office system.',
-				'build'    => 'A custom multisite plugin with two-way ERP sync, queued retries and an admin audit log.',
-				'result'   => 'One source of truth across every location.',
 				'summary'  => 'A multisite plugin with two-way ERP sync, queued retries and an audit log — one source of truth across every location.',
 				'tags'     => array( 'Multisite', 'REST API', 'Action Scheduler' ),
 				'image'    => 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80&auto=format&fit=crop',
@@ -211,7 +227,7 @@ function voyage_default_content() {
 			),
 		),
 
-		// The first quote renders large. avatar: attachment ID or URL; empty shows initials.
+		// Equal cards in a responsive grid. avatar: attachment ID or URL; empty shows initials.
 		'testimonials'   => array(
 			array(
 				'quote'  => "Our checkout had been fragile for years. Nexs Origin rebuilt it in weeks — and it simply hasn't broken since.",

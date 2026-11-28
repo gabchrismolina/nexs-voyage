@@ -32,6 +32,9 @@ $voyage_cv    = voyage_mod( 'cv' );
 					</div>
 					<div class="v-role__org"><?php echo esc_html( $voyage_role['org'] ); ?></div>
 					<p><?php echo esc_html( $voyage_role['summary'] ); ?></p>
+					<?php if ( ! empty( $voyage_role['stack'] ) ) : ?>
+						<div class="v-role__stack"><?php echo esc_html( $voyage_role['stack'] ); ?></div>
+					<?php endif; ?>
 				</li>
 			<?php endforeach; ?>
 		</ol>

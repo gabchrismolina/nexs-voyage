@@ -1,6 +1,6 @@
 <?php
 /**
- * Testimonials: one large lead quote beside a stack of smaller ones.
+ * Testimonials: equal quote cards in a responsive grid.
  *
  * @package Voyage
  */
@@ -10,7 +10,6 @@ $voyage_quotes = voyage_content( 'testimonials' );
 if ( ! $voyage_quotes ) {
 	return;
 }
-$voyage_lead = array_shift( $voyage_quotes );
 
 /**
  * Avatar image, or the person's initials when none is set.
@@ -44,21 +43,11 @@ $voyage_person = static function ( $quote ) {
 	</div>
 
 	<div class="v-quotes">
-		<figure class="v-quote v-quote--lead" data-reveal>
-			<div class="v-quote__mark" aria-hidden="true">&ldquo;</div>
-			<blockquote><?php echo esc_html( $voyage_lead['quote'] ); ?></blockquote>
-			<figcaption><?php $voyage_person( $voyage_lead ); ?></figcaption>
-		</figure>
-
-		<?php if ( $voyage_quotes ) : ?>
-			<div class="v-quotes__side">
-				<?php foreach ( $voyage_quotes as $voyage_quote ) : ?>
-					<figure class="v-quote v-quote--small" data-reveal>
-						<blockquote>&ldquo;<?php echo esc_html( $voyage_quote['quote'] ); ?>&rdquo;</blockquote>
-						<figcaption><?php $voyage_person( $voyage_quote ); ?></figcaption>
-					</figure>
-				<?php endforeach; ?>
-			</div>
-		<?php endif; ?>
+		<?php foreach ( $voyage_quotes as $voyage_quote ) : ?>
+			<figure class="v-quote" data-reveal>
+				<blockquote>&ldquo;<?php echo esc_html( $voyage_quote['quote'] ); ?>&rdquo;</blockquote>
+				<figcaption><?php $voyage_person( $voyage_quote ); ?></figcaption>
+			</figure>
+		<?php endforeach; ?>
 	</div>
 </section>

@@ -251,6 +251,11 @@ img { max-width: 100%; }
 .v-role__org { font-size: 14px; color: var(--muted); margin-top: 2px; }
 .v-role p { margin: 12px 0 0; font-size: 15px; color: var(--muted); text-wrap: pretty; }
 .v-role__stack { margin-top: 14px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.v-role__points { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.v-role__points li { display: flex; gap: 12px; font-size: 15px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.v-role__points li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 9px; border-radius: 2px; background: var(--accent); }
+.v-role__skills { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px; }
+.v-role__skills span { font-family: var(--font-mono); font-size: 11px; padding: 3px 9px; border-radius: 7px; background: var(--panel2); color: var(--muted); }
 
 /* ── case studies ───────────────────────────────────────────────────── */
 .v-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; align-items: stretch; }

@@ -31,8 +31,22 @@ $voyage_cv    = voyage_mod( 'cv' );
 						<span class="v-role__dates"><?php echo esc_html( $voyage_role['dates'] ); ?></span>
 					</div>
 					<div class="v-role__org"><?php echo esc_html( $voyage_role['org'] ); ?></div>
-					<p><?php echo esc_html( $voyage_role['summary'] ); ?></p>
-					<?php if ( ! empty( $voyage_role['stack'] ) ) : ?>
+					<?php if ( ! empty( $voyage_role['points'] ) ) : ?>
+						<ul class="v-role__points">
+							<?php foreach ( $voyage_role['points'] as $voyage_point ) : ?>
+								<li><?php echo esc_html( $voyage_point ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					<?php elseif ( ! empty( $voyage_role['summary'] ) ) : ?>
+						<p><?php echo esc_html( $voyage_role['summary'] ); ?></p>
+					<?php endif; ?>
+					<?php if ( ! empty( $voyage_role['skills'] ) ) : ?>
+						<div class="v-role__skills">
+							<?php foreach ( $voyage_role['skills'] as $voyage_skill ) : ?>
+								<span><?php echo esc_html( $voyage_skill ); ?></span>
+							<?php endforeach; ?>
+						</div>
+					<?php elseif ( ! empty( $voyage_role['stack'] ) ) : ?>
 						<div class="v-role__stack"><?php echo esc_html( $voyage_role['stack'] ); ?></div>
 					<?php endif; ?>
 				</li>

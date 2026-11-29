@@ -42,7 +42,7 @@
 				<?php voyage_icon( 'moon', 17, 1.75, 'v-moon' ); ?>
 			</button>
 			<?php if ( voyage_mod( 'email' ) ) : ?>
-				<a href="<?php echo esc_url( voyage_anchor( 'contact' ) ); ?>" class="v-btn v-btn--primary v-btn--pill"><?php esc_html_e( 'Email me', 'nexs-voyage' ); ?></a>
+				<a href="<?php echo esc_url( 'mailto:' . voyage_mod( 'email' ) ); ?>" class="v-btn v-btn--primary v-btn--pill"><?php esc_html_e( 'Email me', 'nexs-voyage' ); ?></a>
 			<?php endif; ?>
 			<button type="button" class="v-icon-btn v-menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="voyage-mobile-menu"
 				aria-label="<?php esc_attr_e( 'Open menu', 'nexs-voyage' ); ?>"
@@ -68,7 +68,7 @@
 		);
 		?>
 		<?php if ( voyage_mod( 'email' ) ) : ?>
-			<a href="<?php echo esc_url( voyage_anchor( 'contact' ) ); ?>" class="v-menu__cta"><?php esc_html_e( 'Email me', 'nexs-voyage' ); ?></a>
+			<a href="<?php echo esc_url( 'mailto:' . voyage_mod( 'email' ) ); ?>" class="v-menu__cta"><?php esc_html_e( 'Email me', 'nexs-voyage' ); ?></a>
 		<?php endif; ?>
 	</div>
 </header>

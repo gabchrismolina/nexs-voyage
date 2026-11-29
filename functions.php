@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VOYAGE_VERSION', '2.8.0' );
+define( 'VOYAGE_VERSION', '2.9.0' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/customizer.php';
@@ -46,7 +46,7 @@ function voyage_assets() {
 	);
 	wp_enqueue_style( 'voyage', $uri . '/assets/css/voyage.css', array( 'voyage-fonts' ), VOYAGE_VERSION );
 
-	// Theme toggle and copy button live on every page; the canvas/reveal code no-ops without its markup.
+	// Theme toggle and mobile menu live on every page; the canvas/reveal code no-ops without its markup.
 	wp_enqueue_script(
 		'voyage',
 		$uri . '/assets/js/voyage.js',

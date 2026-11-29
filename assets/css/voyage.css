@@ -86,11 +86,6 @@ img { max-width: 100%; }
 .v-btn--ghost:hover { background: var(--panel2); color: var(--ink); }
 .v-btn--pill { height: 38px; padding: 0 18px; gap: 8px; border-radius: 999px; font-family: var(--font-body); font-weight: 500; font-size: 14px; box-shadow: 0 0 24px -4px var(--glow); }
 .v-btn--small { padding: 10px 16px; gap: 8px; border-radius: 10px; font-family: var(--font-body); font-size: 14px; }
-.v-btn--email {
-  padding: 16px 24px; gap: 12px; border-radius: 14px; font-size: clamp(16px, 1.8vw, 20px);
-  box-shadow: 0 0 40px -6px var(--glow); word-break: break-all;
-}
-.v-btn--copy { padding: 16px 20px; gap: 8px; border-radius: 14px; font-family: var(--font-body); min-width: 140px; }
 
 /* ── header ─────────────────────────────────────────────────────────── */
 .v-header {
@@ -263,12 +258,8 @@ img { max-width: 100%; }
 .v-role__skills { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px; }
 .v-role__skills span { font-family: var(--font-mono); font-size: 11px; padding: 3px 9px; border-radius: 7px; background: var(--panel2); color: var(--muted); }
 
-/* ── case studies & testimonials (v-card, like expertise) ──────────────── */
-.v-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+/* ── pills ──────────────────────────────────────────────────────────── */
 .v-pill { font-family: var(--font-mono); font-size: 11px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-.v-card blockquote { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink); text-wrap: pretty; }
-.v-card__by { margin-top: auto; padding-top: 6px; font-size: 14px; line-height: 1.4; color: var(--muted); }
-.v-card__by strong { display: block; font-family: var(--font-display); font-weight: 600; color: var(--ink); }
 
 /* ── featured project + screenshot gallery ───────────────────────────── */
 .v-muted { color: var(--muted); }
@@ -364,22 +355,6 @@ img { max-width: 100%; }
 }
 .v-lightbox__bar button:hover { background: oklch(1 0 0 / 0.08); }
 .v-lightbox__img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 12px; box-shadow: 0 30px 80px -20px oklch(0 0 0 / 0.6); }
-
-/* ── contact ────────────────────────────────────────────────────────── */
-.v-contact { padding-bottom: 80px; }
-.v-contact__panel {
-  position: relative; overflow: hidden; padding: clamp(36px, 6vw, 80px);
-  border: 1px solid color-mix(in oklch, var(--accent) 35%, transparent); border-radius: 32px;
-  background:
-    radial-gradient(700px circle at 85% 0%, color-mix(in oklch, var(--accent) 18%, transparent), transparent 60%),
-    radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 22px 22px,
-    var(--panel);
-  display: flex; flex-direction: column; gap: 28px;
-}
-.v-contact__title { margin: 0; max-width: 880px; font-family: var(--font-display); font-weight: 600; font-size: clamp(38px, 5.6vw, 76px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
-.v-contact__intro { margin: 0; max-width: 520px; font-size: 18px; color: var(--muted); }
-.v-social { display: flex; gap: 24px; flex-wrap: wrap; padding-top: 8px; font-family: var(--font-mono); font-size: 14px; }
-.v-social a { text-decoration: none; }
 
 /* ── footer ─────────────────────────────────────────────────────────── */
 .v-footer { border-top: 1px solid var(--line); }

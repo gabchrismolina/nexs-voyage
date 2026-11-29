@@ -16,7 +16,9 @@ $voyage_stats = voyage_content( 'stats' );
 			<h1 class="v-hero__title"><?php echo voyage_accent( $voyage_hero['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></h1>
 			<p class="v-hero__lede"><?php echo esc_html( $voyage_hero['lede'] ); ?></p>
 			<div class="v-actions">
-				<a href="#contact" class="v-btn v-btn--primary"><?php echo esc_html( $voyage_hero['primary'] ); ?> <?php voyage_icon( 'arrow', 16, 2 ); ?></a>
+				<?php if ( voyage_mod( 'email' ) ) : ?>
+					<a href="<?php echo esc_url( 'mailto:' . voyage_mod( 'email' ) ); ?>" class="v-btn v-btn--primary"><?php echo esc_html( $voyage_hero['primary'] ); ?> <?php voyage_icon( 'arrow', 16, 2 ); ?></a>
+				<?php endif; ?>
 				<a href="#work" class="v-btn v-btn--ghost"><?php echo esc_html( $voyage_hero['secondary'] ); ?></a>
 			</div>
 		</div>

@@ -1,4 +1,4 @@
-/* Voyage v3 — theme toggle, mobile menu, copy email, scroll reveal, project gallery and the hero "AI network" canvas. */
+/* Voyage v3 — theme toggle, mobile menu, scroll reveal, project gallery and the hero "AI network" canvas. */
 ( function () {
 	var root = document.documentElement;
 	var reduced = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
@@ -31,21 +31,7 @@
 		if ( wide.addEventListener ) { wide.addEventListener( 'change', onWide ); } else if ( wide.addListener ) { wide.addListener( onWide ); }
 	}
 
-	/* ── clicks: menu, theme toggle, copy email ───────────────────── */
-	function legacyCopy( text ) {
-		var ta = document.createElement( 'textarea' );
-		ta.value = text;
-		ta.setAttribute( 'readonly', '' );
-		ta.style.position = 'fixed';
-		ta.style.opacity = '0';
-		document.body.appendChild( ta );
-		ta.select();
-		var ok = false;
-		try { ok = document.execCommand( 'copy' ); } catch ( e ) {}
-		document.body.removeChild( ta );
-		return ok ? Promise.resolve() : Promise.reject();
-	}
-
+	/* ── clicks: menu, theme toggle ───────────────────────────────── */
 	document.addEventListener( 'click', function ( event ) {
 		if ( menu ) {
 			if ( event.target.closest( '[data-menu-toggle]' ) ) {
@@ -63,27 +49,7 @@
 			root.setAttribute( 'data-theme', next );
 			try { localStorage.setItem( 'voyage-theme', next ); } catch ( e ) {}
 			if ( redrawCanvas ) { redrawCanvas(); }
-			return;
 		}
-
-		var btn = event.target.closest( '[data-copy-email]' );
-		if ( ! btn ) {
-			return;
-		}
-		var email = btn.getAttribute( 'data-copy-email' );
-		var label = btn.querySelector( '.v-copy__label' );
-		// The Clipboard API only exists on HTTPS/localhost; fall back elsewhere (e.g. http dev sites).
-		var copy = navigator.clipboard && window.isSecureContext
-			? navigator.clipboard.writeText( email ).catch( function () { return legacyCopy( email ); } )
-			: legacyCopy( email );
-
-		copy.then( function () {
-			label.textContent = btn.getAttribute( 'data-copied' );
-			clearTimeout( btn._voyageTimer );
-			btn._voyageTimer = setTimeout( function () {
-				label.textContent = btn.getAttribute( 'data-label' );
-			}, 1600 );
-		} ).catch( function () {} );
 	} );
 
 	/* ── reveal on scroll (only for elements that start below the fold) ── */

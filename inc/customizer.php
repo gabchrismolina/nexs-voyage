@@ -2,7 +2,7 @@
 /**
  * Customizer settings (Appearance → Customize → Voyage). These mirror the
  * Claude Design component props — defaultTheme, motion, showPortrait, email —
- * plus the brand label and contact links.
+ * plus the brand label and the CV download link.
  *
  * @package Voyage
  */
@@ -21,8 +21,6 @@ function voyage_mod_defaults() {
 		'default_theme' => 'dark',
 		'motion'        => true,
 		'show_portrait' => true,
-		'linkedin'      => '',
-		'github'        => '',
 		'cv'            => '',
 	);
 }
@@ -140,27 +138,21 @@ function voyage_customize_register( $wp_customize ) {
 		);
 	}
 
-	foreach ( array(
-		'linkedin' => __( 'LinkedIn URL', 'nexs-voyage' ),
-		'github'   => __( 'GitHub URL', 'nexs-voyage' ),
-		'cv'       => __( 'CV download URL', 'nexs-voyage' ),
-	) as $key => $label ) {
-		$wp_customize->add_setting(
-			'voyage_' . $key,
-			array(
-				'default'           => '',
-				'sanitize_callback' => 'esc_url_raw',
-			)
-		);
-		$wp_customize->add_control(
-			'voyage_' . $key,
-			array(
-				'label'       => $label,
-				'description' => __( 'Leave empty to hide the link.', 'nexs-voyage' ),
-				'section'     => 'voyage',
-				'type'        => 'url',
-			)
-		);
-	}
+	$wp_customize->add_setting(
+		'voyage_cv',
+		array(
+			'default'           => '',
+			'sanitize_callback' => 'esc_url_raw',
+		)
+	);
+	$wp_customize->add_control(
+		'voyage_cv',
+		array(
+			'label'       => __( 'CV download URL', 'nexs-voyage' ),
+			'description' => __( 'Shown as a "Download CV" button in the Experience section. Leave empty to hide it.', 'nexs-voyage' ),
+			'section'     => 'voyage',
+			'type'        => 'url',
+		)
+	);
 }
 add_action( 'customize_register', 'voyage_customize_register' );

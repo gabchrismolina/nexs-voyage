@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Get one block of front-page content.
  *
- * @param string $key nav|hero|stats|stack|sections|expertise|experience|project|cases|testimonials.
+ * @param string $key nav|hero|stats|stack|sections|expertise|experience|projects.
  * @return array
  */
 function voyage_content( $key ) {
@@ -48,7 +48,6 @@ function voyage_default_content() {
 			'expertise'      => __( 'Expertise', 'nexs-voyage' ),
 			'experience'     => __( 'Experience', 'nexs-voyage' ),
 			'work'           => __( 'Work', 'nexs-voyage' ),
-			'testimonials'   => __( 'Testimonials', 'nexs-voyage' ),
 		),
 
 		'hero'           => array(
@@ -85,15 +84,6 @@ function voyage_default_content() {
 				'eyebrow' => '03 — projects',
 				'title'   => "Projects I've worked on",
 				'intro'   => 'The problem, the build, and what changed.',
-			),
-			'testimonials'   => array(
-				'eyebrow' => '04 — testimonials',
-				'title'   => 'Clients & colleagues',
-			),
-			'contact'        => array(
-				'eyebrow' => '06 — contact',
-				'title'   => 'Have a system that needs building — or fixing?',
-				'intro'   => "Tell me what you're working on. I reply within one business day.",
 			),
 		),
 
@@ -789,28 +779,6 @@ function voyage_default_content() {
 						),
 					),
 				),
-			),
-		),
-
-		// Quote cards, styled like the expertise cards. source: the pill in the top-right corner.
-		'testimonials'   => array(
-			array(
-				'quote'  => "Our checkout had been fragile for years. Nexs Origin rebuilt it in weeks — and it simply hasn't broken since.",
-				'name'   => 'Client name',
-				'title'  => 'Founder, Company',
-				'source' => 'client review',
-			),
-			array(
-				'quote'  => 'The developer you want on a production system — careful, communicative, and fast when something is on fire.',
-				'name'   => 'Colleague name',
-				'title'  => 'Engineering Lead, Company',
-				'source' => 'linkedin',
-			),
-			array(
-				'quote'  => 'The AI workflow paid for itself in the first month. Clear scoping, clean handover, zero surprises.',
-				'name'   => 'Client name',
-				'title'  => 'Operations Director, Company',
-				'source' => 'client review',
 			),
 		),
 	);

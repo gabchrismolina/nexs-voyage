@@ -1,6 +1,6 @@
 <?php
 /**
- * Testimonials: equal quote cards in a responsive grid.
+ * Testimonials: quote cards in a responsive grid, styled like the expertise cards.
  *
  * @package Voyage
  */
@@ -10,29 +10,6 @@ $voyage_quotes = voyage_content( 'testimonials' );
 if ( ! $voyage_quotes ) {
 	return;
 }
-
-/**
- * Avatar image, or the person's initials when none is set.
- *
- * @param array $quote Testimonial.
- */
-$voyage_person = static function ( $quote ) {
-	echo '<span class="v-person">';
-	if ( ! empty( $quote['avatar'] ) ) {
-		voyage_image( $quote['avatar'], '', 'v-avatar', 'thumbnail' );
-	} else {
-		$initials = '';
-		foreach ( array_slice( preg_split( '/\s+/', trim( $quote['name'] ) ), 0, 2 ) as $word ) {
-			$initials .= mb_strtoupper( mb_substr( $word, 0, 1 ) );
-		}
-		echo '<span class="v-avatar" aria-hidden="true">' . esc_html( $initials ) . '</span>';
-	}
-	echo '<span><span class="v-person__name">' . esc_html( $quote['name'] ) . '</span>' . esc_html( $quote['title'] ) . '</span>';
-	echo '</span>';
-	if ( ! empty( $quote['source'] ) ) {
-		echo '<span class="v-pill">' . esc_html( $quote['source'] ) . '</span>';
-	}
-};
 ?>
 <section id="testimonials" class="v-section" data-screen-label="Testimonials">
 	<div class="v-head">
@@ -44,10 +21,19 @@ $voyage_person = static function ( $quote ) {
 
 	<div class="v-quotes">
 		<?php foreach ( $voyage_quotes as $voyage_quote ) : ?>
-			<figure class="v-quote" data-reveal>
+			<article class="v-card" data-reveal>
+				<div class="v-card__top">
+					<span class="v-card__icon"><?php voyage_icon( 'quote', 22 ); ?></span>
+					<?php if ( ! empty( $voyage_quote['source'] ) ) : ?>
+						<span class="v-pill"><?php echo esc_html( $voyage_quote['source'] ); ?></span>
+					<?php endif; ?>
+				</div>
 				<blockquote>&ldquo;<?php echo esc_html( $voyage_quote['quote'] ); ?>&rdquo;</blockquote>
-				<figcaption><?php $voyage_person( $voyage_quote ); ?></figcaption>
-			</figure>
+				<div class="v-card__by">
+					<strong><?php echo esc_html( $voyage_quote['name'] ); ?></strong>
+					<?php echo esc_html( $voyage_quote['title'] ); ?>
+				</div>
+			</article>
 		<?php endforeach; ?>
 	</div>
 </section>

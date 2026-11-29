@@ -35,8 +35,7 @@
   --font-body: Manrope, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --admin-bar: var(--wp-admin--admin-bar--height, 0px);
-  --gutter: clamp(20px, 4vw, 64px);
-  --max: 1280px; /* centred column; the stack ticker and footer rule still run full width */
+  --gutter: clamp(20px, 4vw, 64px); /* full-width layout: side padding only, no max-width */
 }
 @media (max-width: 600px) { :root { --admin-bar: 0px; } } /* admin bar stops being fixed here */
 
@@ -68,9 +67,6 @@ img { max-width: 100%; }
 .v-panel { border: 1px solid var(--line); background: var(--panel); }
 .v-dots { border: 1px solid var(--line); background: radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 22px 22px, var(--panel); }
 .v-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-
-/* Centred 1280px column (padding included) for the header, sections and footer row. */
-.v-header, .v-hero, .v-section, .v-footer__inner { max-width: var(--max); margin-left: auto; margin-right: auto; }
 
 /* ── buttons ────────────────────────────────────────────────────────── */
 .v-btn {
@@ -167,10 +163,8 @@ img { max-width: 100%; }
 /* ── hero ───────────────────────────────────────────────────────────── */
 .v-hero { position: relative; padding: 48px var(--gutter) 0; }
 .v-hero__glow {
-  /* Spans the whole window so the glow doesn't stop at the 1280px column edge; the centre stays where
-     18% of the column would put it (max() picks the column-based spot once the window is wider than --max). */
-  position: absolute; top: -80px; left: 50%; width: 100vw; translate: -50% 0; height: 640px; pointer-events: none;
-  background: radial-gradient(620px circle at max(18%, calc(50% - var(--max) / 2 + var(--max) * 0.18)) 10%, color-mix(in oklch, var(--accent) 16%, transparent), transparent 65%);
+  position: absolute; inset: -80px 0 auto 0; height: 640px; pointer-events: none;
+  background: radial-gradient(620px circle at 18% 10%, color-mix(in oklch, var(--accent) 16%, transparent), transparent 65%);
 }
 .v-hero__grid { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 16px; }
 .v-hero__main { flex: 1 1 640px; min-width: 0; padding: clamp(28px, 4vw, 52px); border-radius: 24px; display: flex; flex-direction: column; gap: 28px; }
@@ -263,36 +257,12 @@ img { max-width: 100%; }
 .v-role__skills { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px; }
 .v-role__skills span { font-family: var(--font-mono); font-size: 11px; padding: 3px 9px; border-radius: 7px; background: var(--panel2); color: var(--muted); }
 
-/* ── case studies ───────────────────────────────────────────────────── */
-.v-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; align-items: stretch; }
-.v-case { min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 24px; background: var(--panel); overflow: hidden; }
-.v-case:hover { border-color: color-mix(in oklch, var(--accent) 45%, transparent); box-shadow: 0 24px 60px -28px var(--glow); }
-.v-case__media {
-  position: relative; overflow: hidden; aspect-ratio: 16 / 9; margin: 16px 16px 0; border-radius: 14px; border: 1px solid var(--line);
-  background: repeating-linear-gradient(135deg, transparent 0 10px, var(--line) 10px 11px), var(--bg);
-}
-.v-case__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.v-case__body { flex: 1; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
-.v-case__meta { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.v-case__meta span:first-child { color: var(--accent-text); }
-.v-case h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.025em; }
-.v-case p { margin: 0; font-size: 15px; color: var(--muted); }
-.v-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
-.v-chips span { font-family: var(--font-mono); font-size: 12px; padding: 4px 10px; border-radius: 8px; background: var(--panel2); color: var(--muted); }
-
-/* ── testimonials ───────────────────────────────────────────────────── */
-.v-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; align-items: stretch; }
-.v-quote { margin: 0; padding: 28px; border: 1px solid var(--line); border-radius: 24px; background: var(--panel); display: flex; flex-direction: column; gap: 20px; }
-.v-quote blockquote { margin: 0; flex: 1; font-size: 16px; line-height: 1.6; text-wrap: pretty; }
-.v-quote figcaption { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--muted); line-height: 1.4; }
-.v-person { display: flex; align-items: center; gap: 12px; }
-.v-person__name { display: block; color: var(--ink); font-weight: 600; }
-.v-avatar {
-  width: 42px; height: 42px; flex: none; border-radius: 50%; object-fit: cover; border: 1px solid var(--line);
-  display: grid; place-items: center; background: var(--panel2);
-  font-family: var(--font-display); font-weight: 600; font-size: 14px; color: var(--muted);
-}
+/* ── case studies & testimonials (v-card, like expertise) ──────────────── */
+.v-cases, .v-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
 .v-pill { font-family: var(--font-mono); font-size: 11px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.v-card blockquote { margin: 0; font-size: 16px; line-height: 1.6; color: var(--ink); text-wrap: pretty; }
+.v-card__by { margin-top: auto; padding-top: 6px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+.v-card__by strong { display: block; font-family: var(--font-display); font-weight: 600; color: var(--ink); }
 
 /* ── certifications ─────────────────────────────────────────────────── */
 .v-certs { border: 1px solid var(--line); border-radius: 24px; background: var(--panel); overflow: hidden; }
@@ -335,7 +305,7 @@ a.v-cert:hover { background: var(--panel2); color: var(--ink); }
 @keyframes voyage-pulse { 0%, 100% { box-shadow: 0 0 0 0 oklch(0.82 0.17 155 / .6); } 70% { box-shadow: 0 0 0 8px oklch(0.82 0.17 155 / 0); } }
 @keyframes voyage-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 
-.v-card, .v-case, [data-reveal] {
+.v-card, [data-reveal] {
   transition: opacity .7s ease, translate .7s cubic-bezier(.2, .7, .2, 1), border-color .25s, box-shadow .25s, transform .25s;
 }
 [data-reveal].is-pending { opacity: 0; translate: 0 24px; }

@@ -5,7 +5,7 @@
  *     add_filter( 'voyage_content_cases', function ( $cases ) { ... return $cases; } );
  *
  * Text wrapped in {braces} renders in the accent colour (titles and stat values).
- * Image fields take a Media Library attachment ID or a full URL; empty shows the hatched placeholder.
+ * Card icons are names from voyage_icon() in functions.php (plug, cart, server, workflow, sparkles, shield, quote).
  *
  * @package Voyage
  */
@@ -279,59 +279,53 @@ function voyage_default_content() {
 			),
 		),
 
-		// Equal cards in a responsive grid.
+		// Case-study cards, styled like the expertise cards. icon: see voyage_icon(); stack: the mono line at the bottom.
 		'cases'          => array(
 			array(
+				'icon'     => 'cart',
 				'category' => 'woocommerce',
 				'year'     => '2025',
 				'title'    => 'Subscription store migration for a D2C coffee brand',
 				'summary'  => 'Moved failing legacy subscriptions to WooCommerce Subscriptions with a custom renewal-retry plugin and Stripe webhooks — zero-downtime cutover.',
-				'tags'     => array( 'WooCommerce', 'Stripe', 'Custom plugin' ),
-				'image'    => 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1400&q=80&auto=format&fit=crop',
-				'alt'      => 'Coffee subscription store',
+				'stack'    => array( 'woocommerce', 'stripe', 'custom plugin' ),
 			),
 			array(
+				'icon'     => 'sparkles',
 				'category' => 'ai automation',
 				'year'     => '2025',
 				'title'    => 'Inbound lead triage with an LLM pipeline',
 				'summary'  => 'A Laravel service that classifies, enriches and routes leads into the CRM with drafted replies — removing hours of weekly manual triage.',
-				'tags'     => array( 'Laravel', 'OpenAI', 'HubSpot' ),
-				'image'    => 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80&auto=format&fit=crop',
-				'alt'      => 'Lead triage dashboard',
+				'stack'    => array( 'laravel', 'openai', 'hubspot' ),
 			),
 			array(
+				'icon'     => 'plug',
 				'category' => 'wordpress plugin',
 				'year'     => '2024',
 				'title'    => 'Booking & ERP sync for a multi-site clinic group',
 				'summary'  => 'A multisite plugin with two-way ERP sync, queued retries and an audit log — one source of truth across every location.',
-				'tags'     => array( 'Multisite', 'REST API', 'Action Scheduler' ),
-				'image'    => 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80&auto=format&fit=crop',
-				'alt'      => 'Clinic booking system',
+				'stack'    => array( 'multisite', 'rest-api', 'action scheduler' ),
 			),
 		),
 
-		// Equal cards in a responsive grid. avatar: attachment ID or URL; empty shows initials.
+		// Quote cards, styled like the expertise cards. source: the pill in the top-right corner.
 		'testimonials'   => array(
 			array(
 				'quote'  => "Our checkout had been fragile for years. Nexs Origin rebuilt it in weeks — and it simply hasn't broken since.",
 				'name'   => 'Client name',
 				'title'  => 'Founder, Company',
 				'source' => 'client review',
-				'avatar' => '',
 			),
 			array(
 				'quote'  => 'The developer you want on a production system — careful, communicative, and fast when something is on fire.',
 				'name'   => 'Colleague name',
 				'title'  => 'Engineering Lead, Company',
 				'source' => 'linkedin',
-				'avatar' => '',
 			),
 			array(
 				'quote'  => 'The AI workflow paid for itself in the first month. Clear scoping, clean handover, zero surprises.',
 				'name'   => 'Client name',
 				'title'  => 'Operations Director, Company',
 				'source' => 'client review',
-				'avatar' => '',
 			),
 		),
 

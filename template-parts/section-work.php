@@ -1,6 +1,6 @@
 <?php
 /**
- * Selected work: equal case-study cards in a responsive grid.
+ * Selected work: case-study cards in a responsive grid, styled like the expertise cards.
  *
  * @package Voyage
  */
@@ -21,27 +21,21 @@ $voyage_cases = voyage_content( 'cases' );
 
 	<div class="v-cases">
 		<?php foreach ( $voyage_cases as $voyage_case ) : ?>
-			<article class="v-case" data-reveal>
-				<div class="v-case__media">
-					<?php voyage_image( isset( $voyage_case['image'] ) ? $voyage_case['image'] : '', isset( $voyage_case['alt'] ) ? $voyage_case['alt'] : '' ); ?>
-				</div>
-				<div class="v-case__body">
-					<div class="v-case__meta">
-						<span><?php echo esc_html( $voyage_case['category'] ); ?></span>
-						<span><?php echo esc_html( $voyage_case['year'] ); ?></span>
-					</div>
-					<h3><?php echo esc_html( $voyage_case['title'] ); ?></h3>
-					<?php if ( ! empty( $voyage_case['summary'] ) ) : ?>
-						<p><?php echo esc_html( $voyage_case['summary'] ); ?></p>
-					<?php endif; ?>
-					<?php if ( ! empty( $voyage_case['tags'] ) ) : ?>
-						<div class="v-chips">
-							<?php foreach ( $voyage_case['tags'] as $voyage_tag ) : ?>
-								<span><?php echo esc_html( $voyage_tag ); ?></span>
-							<?php endforeach; ?>
-						</div>
+			<?php $voyage_meta = implode( ' · ', array_filter( array( $voyage_case['category'] ?? '', $voyage_case['year'] ?? '' ) ) ); ?>
+			<article class="v-card" data-reveal>
+				<div class="v-card__top">
+					<span class="v-card__icon"><?php voyage_icon( $voyage_case['icon'] ?? 'workflow', 22 ); ?></span>
+					<?php if ( $voyage_meta ) : ?>
+						<span class="v-pill"><?php echo esc_html( $voyage_meta ); ?></span>
 					<?php endif; ?>
 				</div>
+				<h3><?php echo esc_html( $voyage_case['title'] ); ?></h3>
+				<?php if ( ! empty( $voyage_case['summary'] ) ) : ?>
+					<p><?php echo esc_html( $voyage_case['summary'] ); ?></p>
+				<?php endif; ?>
+				<?php if ( ! empty( $voyage_case['stack'] ) ) : ?>
+					<div class="v-card__stack"><?php echo esc_html( implode( ' · ', (array) $voyage_case['stack'] ) ); ?></div>
+				<?php endif; ?>
 			</article>
 		<?php endforeach; ?>
 	</div>

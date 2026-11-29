@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VOYAGE_VERSION', '2.6.0' );
+define( 'VOYAGE_VERSION', '2.7.0' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/customizer.php';
@@ -154,6 +154,23 @@ function voyage_image( $image, $alt = '', $class = '', $size = 'large' ) {
 }
 
 /**
+ * URL for an image given as a theme-relative path, an attachment ID or a full URL.
+ *
+ * @param int|string $image Theme path (e.g. assets/images/x.jpg), attachment ID or URL.
+ * @param string     $size  Image size for attachments.
+ * @return string URL, or '' when there is none.
+ */
+function voyage_image_url( $image, $size = 'full' ) {
+	if ( is_numeric( $image ) && (int) $image > 0 ) {
+		return (string) wp_get_attachment_image_url( (int) $image, $size );
+	}
+	if ( ! is_string( $image ) || '' === $image ) {
+		return '';
+	}
+	return preg_match( '#^(https?:)?//#', $image ) ? $image : get_theme_file_uri( $image );
+}
+
+/**
  * Inline SVG icons (Lucide-style, matching the design).
  *
  * @param string $name   Icon name.
@@ -178,6 +195,9 @@ function voyage_icon( $name, $size = 18, $stroke = 1.75, $class = '' ) {
 		'menu'     => '<path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path>',
 		'close'    => '<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>',
 		'quote'    => '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path>',
+		'prev'     => '<path d="m15 18-6-6 6-6"></path>',
+		'next'     => '<path d="m9 18 6-6-6-6"></path>',
+		'expand'   => '<path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path>',
 		'shield'   => '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path>',
 	);
 	if ( ! isset( $paths[ $name ] ) ) {

@@ -1,6 +1,6 @@
 <?php
 /**
- * Selected work: case-study cards in a responsive grid, styled like the expertise cards.
+ * Projects: a featured project with a screenshot gallery, then case-study cards styled like the expertise cards.
  *
  * @package Voyage
  */
@@ -18,6 +18,8 @@ $voyage_cases = voyage_content( 'cases' );
 			<p class="v-head__intro"><?php echo esc_html( $voyage_head['intro'] ); ?></p>
 		<?php endif; ?>
 	</div>
+
+	<?php get_template_part( 'template-parts/project-featured' ); ?>
 
 	<div class="v-cases">
 		<?php foreach ( $voyage_cases as $voyage_case ) : ?>

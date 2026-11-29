@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Get one block of front-page content.
  *
- * @param string $key nav|hero|stats|stack|sections|expertise|experience|cases|testimonials|certifications.
+ * @param string $key nav|hero|stats|stack|sections|expertise|experience|project|cases|testimonials.
  * @return array
  */
 function voyage_content( $key ) {
@@ -49,7 +49,6 @@ function voyage_default_content() {
 			'experience'     => __( 'Experience', 'nexs-voyage' ),
 			'work'           => __( 'Work', 'nexs-voyage' ),
 			'testimonials'   => __( 'Testimonials', 'nexs-voyage' ),
-			'certifications' => __( 'Certifications', 'nexs-voyage' ),
 		),
 
 		'hero'           => array(
@@ -58,7 +57,7 @@ function voyage_default_content() {
 			'title'       => 'I engineer {PHP, WordPress & AI} systems businesses run on every day.',
 			'lede'        => 'Over a decade of custom plugins and themes, WooCommerce, Laravel backends, API integrations and AI workflow automation — shipped and maintained in production.',
 			'primary'     => 'Start a project',
-			'secondary'   => 'View case studies',
+			'secondary'   => 'View projects',
 			'visual_chip' => 'ai workflow · running',
 			'status'      => 'Available for new work',
 		),
@@ -83,17 +82,13 @@ function voyage_default_content() {
 				'intro'   => 'A decade across WordPress, Magento and Laravel — from agency e‑commerce to AI automation.',
 			),
 			'work'           => array(
-				'eyebrow' => '03 — selected work',
-				'title'   => 'Case studies',
+				'eyebrow' => '03 — projects',
+				'title'   => "Projects I've worked on",
 				'intro'   => 'The problem, the build, and what changed.',
 			),
 			'testimonials'   => array(
 				'eyebrow' => '04 — testimonials',
 				'title'   => 'Clients & colleagues',
-			),
-			'certifications' => array(
-				'eyebrow' => '05 — certifications',
-				'title'   => 'Credentials',
 			),
 			'contact'        => array(
 				'eyebrow' => '06 — contact',
@@ -279,6 +274,193 @@ function voyage_default_content() {
 			),
 		),
 
+		// Featured project above the cards, with a screenshot gallery. Set to an empty array to hide it.
+		// shots[].image: theme-relative path, attachment ID or URL; shots[].thumb: optional small version for the strip.
+		'project'        => array(
+			'badge'      => 'featured',
+			'meta'       => 'wordpress plugin · ai · 2026',
+			'status'     => 'live',
+			'title'      => 'Nexs AI Chatbot for Booking',
+			'summary'    => 'A WordPress plugin that puts an AI booking assistant on any site. Visitors chat, ask questions from a knowledge base and book appointments — while the plugin, not the model, decides which actions actually run.',
+			'tags'       => array( 'PHP', 'WordPress', 'REST API', 'React', 'Groq', 'OpenAI', 'Claude', 'Gemini', 'Ollama', 'Google Calendar' ),
+			'highlights' => array(
+				array( 'title' => 'Bring-your-own-key AI', 'text' => 'six LLM providers, switchable without touching booking setup.' ),
+				array( 'title' => 'Guarded tool calling', 'text' => 'seven booking tools, each validated server-side before it runs.' ),
+				array( 'title' => 'Built-in calendar or Google', 'text' => 'real availability, buffers, notice rules and OTP-verified changes.' ),
+				array( 'title' => 'Full observability', 'text' => 'transcripts, tool traces, token usage and a booking funnel.' ),
+			),
+			'shots'      => array(
+				array(
+					'image'  => 'assets/images/nexs-ai/overview.jpg',
+					'thumb'  => 'assets/images/nexs-ai/thumbs/overview.jpg',
+					'group'  => 'Dashboard',
+					'title'  => 'Overview',
+					'desc'   => 'A morning snapshot of how the assistant is performing — conversations, confirmed bookings, conversion rate and live status, over 7, 30 or 90 days.',
+					'points' => array(
+						'Conversations vs. bookings chart by day',
+						'Connection health for the AI provider and calendar',
+						'Upcoming appointments, recent chats, tool success rate and LLM latency',
+					),
+				),
+				array(
+					'image'  => 'assets/images/nexs-ai/activity.jpg',
+					'thumb'  => 'assets/images/nexs-ai/thumbs/activity.jpg',
+					'group'  => 'Dashboard',
+					'title'  => 'Conversations & bookings',
+					'desc'   => 'Every chat in one inbox, with the full transcript, what the assistant did, and the appointment that resulted.',
+					'points' => array(
+						'Filter by Booked, Collecting, Handoff, Failed or test chats',
+						'Toggle tool-call traces inline with the transcript',
+						'Customer panel with booking state and one-click GDPR export',
+					),
+				),
+				array(
+					'image'  => 'assets/images/nexs-ai/analytics.jpg',
+					'thumb'  => 'assets/images/nexs-ai/thumbs/analytics.jpg',
+					'group'  => 'Dashboard',
+					'title'  => 'Logs & analytics',
+					'desc'   => 'Operational health at a glance, with plain-English explanations when something goes wrong.',
+					'points' => array(
+						'LLM requests, tool executions, API errors, failed bookings and tokens',
+						'Response time, conversation funnel and token usage by model',
+						'Filterable event log — sandbox activity is kept out',
+					),
+				),
+				array(
+					'image'  => 'assets/images/nexs-ai/calendar.jpg',
+					'thumb'  => 'assets/images/nexs-ai/thumbs/calendar.jpg',
+					'group'  => 'Dashboard',
+					'title'  => 'Appointments calendar',
+					'desc'   => 'Every appointment the assistant books lands in a built-in WordPress calendar, colour-coded by service.',
+					'points' => array(
+						'Month and week views with a service legend',
+						'Upcoming, pending, past and cancelled lists with booking references',
+						'Booked slots are blocked for other visitors automatically',
+					),
+				),
+				array(
+					'image'  => 'assets/images/nexs-ai/ai-model.jpg',
+					'thumb'  => 'assets/images/nexs-ai/thumbs/ai-model.jpg',
+					'group'  => 'Assistant',
+					'title'  => 'AI model',
+					'desc'   => 'Bring your own API key. The model writes replies and requests tools — the plugin decides what actually runs.',
+					'points' => array(
+						'Groq, Gemini, Ollama, OpenAI, Claude and DeepSeek',
+						'Model tiers with capability badges: tool calling, structured output, streaming, reasoning',
+						'Encrypted key storage, connection and tool-calling tests, fallback behaviour',
+					),
+				),
+				array(
+					'image'  => 'assets/images/nexs-ai/conversation.jpg',
+					'thumb'  => 'assets/images/nexs-ai/thumbs/conversation.jpg',
+					'group'  => 'Assistant',
+					'title'  => 'Conversation design',
+					'desc'   => 'Shape how the assistant talks, what it collects and when it hands off to a person — with a live widget preview.',
+					'points' => array(
+						'Name, greeting, tone presets and a variable-aware system prompt',
+						'Required customer fields, confirmation emails and fallback replies',
+						'Human handoff by trigger phrase, farewell rules and transcript retention',
+					),
+				),
+				array(
+					'image'  => 'assets/images/nexs-ai/variables.jpg',
+					'thumb'  => 'assets/images/nexs-ai/thumbs/variables.jpg',
+					'group'  => 'Assistant',
+					'title'  => 'Variables',
+					'desc'   => 'Typed, structured memory the assistant carries through a conversation and reuses in prompts and tool calls.',
+					'points' => array(
+						'System, customer and booking scopes with clear sources',
+						'Per-variable control over what the AI can see and set',
+						'Resolved-context preview with sensitive values redacted',
+					),
+				),
+				array(
+					'image'  => 'assets/images/nexs-ai/faq.jpg',
+					'thumb'  => 'assets/images/nexs-ai/thumbs/faq.jpg',
+					'group'  => 'Knowledge base',
+					'title'  => 'FAQs',
+					'desc'   => 'Curated answers the assistant can quote — informing replies without ever overriding booking rules.',
+					'points' => array(
+						'Categorised FAQs with search and filters',
+						'Enable or disable individual answers',
+						'Usage count shows which answers actually get used',
+					),
+				),
+				array(
+					'image'  => 'assets/images/nexs-ai/documents.jpg',
+					'thumb'  => 'assets/images/nexs-ai/thumbs/documents.jpg',
+					'group'  => 'Knowledge base',
+					'title'  => 'Documents & sources',
+					'desc'   => 'Upload price lists, policies and service guides so the assistant can answer from your own material.',
+					'points' => array(
+						'PDF, DOCX, TXT and Markdown uploads',
+						'Source list with per-document management',
+						'Website-content indexing planned as an add-on',
+					),
+				),
+				array(
+					'image'  => 'assets/images/nexs-ai/retrieval.jpg',
+					'thumb'  => 'assets/images/nexs-ai/thumbs/retrieval.jpg',
+					'group'  => 'Knowledge base',
+					'title'  => 'Retrieval test',
+					'desc'   => 'Ask a question a visitor might ask and see exactly which FAQs and passages the assistant would use.',
+					'points' => array(
+						'Tune passages per answer',
+						'Minimum relevance threshold — below it, the assistant says it doesn’t know',
+						'Selectable search method',
+					),
+				),
+				array(
+					'image'  => 'assets/images/nexs-ai/tools.jpg',
+					'thumb'  => 'assets/images/nexs-ai/thumbs/tools.jpg',
+					'group'  => 'Tools',
+					'title'  => 'Tools & functions',
+					'desc'   => 'The actions the AI can request mid-conversation. Every request is validated, and only enabled, approved tools run.',
+					'points' => array(
+						'Seven built-in tools: services, details, open times, book, look up, reschedule, cancel',
+						'Read-only vs. changes-bookings labels on every tool',
+						'Rules set in plain fields — no code or JSON schema editing',
+					),
+				),
+				array(
+					'image'  => 'assets/images/nexs-ai/integrations.jpg',
+					'thumb'  => 'assets/images/nexs-ai/thumbs/integrations.jpg',
+					'group'  => 'Booking',
+					'title'  => 'Calendar & integrations',
+					'desc'   => 'The booking provider is decoupled from the AI provider, so either can change without reconfiguring the other.',
+					'points' => array(
+						'Built-in calendar or Google Calendar with busy-time sync',
+						'API connections so custom tools can call a CRM',
+						'HTTPS-only, private-network blocking and server-side encrypted credentials',
+					),
+				),
+				array(
+					'image'  => 'assets/images/nexs-ai/hours.jpg',
+					'thumb'  => 'assets/images/nexs-ai/thumbs/hours.jpg',
+					'group'  => 'Booking',
+					'title'  => 'Hours & services',
+					'desc'   => 'The rules that decide which slots exist — the AI can only offer times that pass them and are free.',
+					'points' => array(
+						'Visual weekly hours with split shifts',
+						'Services with duration, buffer and price',
+						'Notice, horizon, timezone, OTP-verified changes and optional staff approval',
+					),
+				),
+				array(
+					'image'  => 'assets/images/nexs-ai/widget.jpg',
+					'thumb'  => 'assets/images/nexs-ai/thumbs/widget.jpg',
+					'group'  => 'Booking',
+					'title'  => 'Widget designer',
+					'desc'   => 'A full-screen editor for the chat widget with an interactive desktop and mobile preview.',
+					'points' => array(
+						'Brand colour, avatar, launcher icon, size, position and theme',
+						'Visibility rules: pages, mobile, auto-open, business hours only',
+						'Shortcode for embedding the chat inline in any page or post',
+					),
+				),
+			),
+		),
+
 		// Case-study cards, styled like the expertise cards. icon: see voyage_icon(); stack: the mono line at the bottom.
 		'cases'          => array(
 			array(
@@ -327,14 +509,6 @@ function voyage_default_content() {
 				'title'  => 'Operations Director, Company',
 				'source' => 'client review',
 			),
-		),
-
-		// url: verification link; empty renders the row without "verify ↗".
-		'certifications' => array(
-			array( 'year' => '2024', 'name' => 'Laravel Certified Developer', 'issuer' => 'Laravel', 'url' => '' ),
-			array( 'year' => '2023', 'name' => 'Certification name', 'issuer' => 'Issuing body', 'url' => '' ),
-			array( 'year' => '2022', 'name' => 'Certification name', 'issuer' => 'Issuing body', 'url' => '' ),
-			array( 'year' => '2021', 'name' => 'Certification name', 'issuer' => 'Issuing body', 'url' => '' ),
 		),
 	);
 }

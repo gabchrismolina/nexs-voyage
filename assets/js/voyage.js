@@ -74,7 +74,7 @@
 
 	/* ── project screenshot gallery + full-screen view ──────────────── */
 	[].forEach.call( document.querySelectorAll( '[data-gallery]' ), function ( g ) {
-		var tabs = [].slice.call( g.querySelectorAll( '[role="tab"]' ) );
+		var panels = [].slice.call( g.querySelectorAll( '[data-gallery-shot]' ) );
 		var stage = g.querySelector( '[data-gallery-image]' );
 		var openLink = g.querySelector( '[data-gallery-open]' );
 		var box = g.querySelector( '[data-gallery-lightbox]' );
@@ -82,11 +82,11 @@
 		var count = g.querySelector( '[data-gallery-count]' );
 		var title = g.querySelector( '[data-gallery-title]' );
 		var nextTitle = g.querySelector( '[data-gallery-next-title]' );
-		var strip = g.querySelector( '[role="tablist"]' );
-		// One entry per screenshot; a single-shot gallery has no tabs, so read it from the stage.
-		var shots = tabs.length ? tabs.map( function ( t ) {
-			return { full: t.getAttribute( 'data-full' ), alt: t.getAttribute( 'data-alt' ), title: t.getAttribute( 'data-title' ) };
-		} ) : [ { full: openLink.getAttribute( 'href' ), alt: stage.alt, title: box ? box.getAttribute( 'aria-label' ) : '' } ];
+		// One entry per screenshot, read from its text panel.
+		var shots = panels.map( function ( p ) {
+			return { full: p.getAttribute( 'data-full' ), alt: p.getAttribute( 'data-alt' ), title: p.getAttribute( 'data-title' ) };
+		} );
+		if ( ! shots.length || ! stage || ! openLink ) { return; }
 		var n = shots.length, cur = 0;
 
 		function num( i ) { return ( i < 9 ? '0' : '' ) + ( i + 1 ); }
@@ -101,38 +101,20 @@
 			box.scrollTop = 0;
 		}
 
-		function show( i, focusTab ) {
+		function show( i ) {
 			cur = ( i + n ) % n;
-			tabs.forEach( function ( t, k ) {
-				var on = k === cur;
-				t.setAttribute( 'aria-selected', on ? 'true' : 'false' );
-				t.tabIndex = on ? 0 : -1;
-				var panel = document.getElementById( t.getAttribute( 'aria-controls' ) );
-				if ( panel ) { panel.hidden = ! on; }
-			} );
+			panels.forEach( function ( p, k ) { p.hidden = k !== cur; } );
 			stage.src = shots[ cur ].full;
 			stage.alt = shots[ cur ].alt;
 			openLink.setAttribute( 'href', shots[ cur ].full );
 			if ( nextTitle ) { nextTitle.textContent = shots[ ( cur + 1 ) % n ].title; }
 			if ( box && box.open ) { syncBox(); }
-			var tab = tabs[ cur ];
-			if ( tab && strip ) {
-				if ( focusTab ) { tab.focus( { preventScroll: true } ); }
-				// Centre the selected thumbnail in the strip (the strip is the thumbnails' offsetParent).
-				var left = Math.max( 0, tab.offsetLeft - ( strip.clientWidth - tab.offsetWidth ) / 2 );
-				if ( strip.scrollTo ) { strip.scrollTo( { left: left, behavior: reduced ? 'auto' : 'smooth' } ); } else { strip.scrollLeft = left; }
-			}
 		}
 
 		g.addEventListener( 'click', function ( event ) {
 			var step = event.target.closest( '[data-gallery-step]' );
 			if ( step ) {
 				show( cur + parseInt( step.getAttribute( 'data-gallery-step' ), 10 ) );
-				return;
-			}
-			var tab = event.target.closest( '[role="tab"]' );
-			if ( tab ) {
-				show( tabs.indexOf( tab ) );
 				return;
 			}
 			// Without <dialog> support the link simply opens the image.
@@ -154,16 +136,6 @@
 			box.addEventListener( 'keydown', function ( event ) {
 				if ( event.key === 'ArrowRight' ) { show( cur + 1 ); }
 				if ( event.key === 'ArrowLeft' ) { show( cur - 1 ); }
-			} );
-		}
-
-		if ( strip ) {
-			strip.addEventListener( 'keydown', function ( event ) {
-				var to = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: n - 1 }[ event.key ];
-				if ( to !== undefined ) {
-					event.preventDefault();
-					show( to, true );
-				}
 			} );
 		}
 	} );

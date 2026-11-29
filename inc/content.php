@@ -266,7 +266,7 @@ function voyage_default_content() {
 
 		// Featured projects, each with a screenshot gallery. Remove an entry to hide it.
 		// key: unique slug used for element IDs; kind: the solid badge; meta: the outlined badge.
-		// shots[].image: theme-relative path, attachment ID or URL; shots[].thumb: optional small version for the strip.
+		// shots[].image: theme-relative path, attachment ID or URL.
 		'projects'       => array(
 			array(
 				'key'        => 'nexs',
@@ -284,7 +284,6 @@ function voyage_default_content() {
 				'shots'      => array(
 					array(
 						'image'  => 'assets/images/nexs-ai/overview.jpg',
-						'thumb'  => 'assets/images/nexs-ai/thumbs/overview.jpg',
 						'group'  => 'Dashboard',
 						'title'  => 'Overview',
 						'desc'   => 'A morning snapshot of how the assistant is performing — conversations, confirmed bookings, conversion rate and live status, over 7, 30 or 90 days.',
@@ -296,7 +295,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/nexs-ai/activity.jpg',
-						'thumb'  => 'assets/images/nexs-ai/thumbs/activity.jpg',
 						'group'  => 'Dashboard',
 						'title'  => 'Conversations & bookings',
 						'desc'   => 'Every chat in one inbox, with the full transcript, what the assistant did, and the appointment that resulted.',
@@ -308,7 +306,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/nexs-ai/analytics.jpg',
-						'thumb'  => 'assets/images/nexs-ai/thumbs/analytics.jpg',
 						'group'  => 'Dashboard',
 						'title'  => 'Logs & analytics',
 						'desc'   => 'Operational health at a glance, with plain-English explanations when something goes wrong.',
@@ -320,7 +317,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/nexs-ai/calendar.jpg',
-						'thumb'  => 'assets/images/nexs-ai/thumbs/calendar.jpg',
 						'group'  => 'Dashboard',
 						'title'  => 'Appointments calendar',
 						'desc'   => 'Every appointment the assistant books lands in a built-in WordPress calendar, colour-coded by service.',
@@ -332,7 +328,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/nexs-ai/ai-model.jpg',
-						'thumb'  => 'assets/images/nexs-ai/thumbs/ai-model.jpg',
 						'group'  => 'Assistant',
 						'title'  => 'AI model',
 						'desc'   => 'Bring your own API key. The model writes replies and requests tools — the plugin decides what actually runs.',
@@ -344,7 +339,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/nexs-ai/conversation.jpg',
-						'thumb'  => 'assets/images/nexs-ai/thumbs/conversation.jpg',
 						'group'  => 'Assistant',
 						'title'  => 'Conversation design',
 						'desc'   => 'Shape how the assistant talks, what it collects and when it hands off to a person — with a live widget preview.',
@@ -356,7 +350,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/nexs-ai/variables.jpg',
-						'thumb'  => 'assets/images/nexs-ai/thumbs/variables.jpg',
 						'group'  => 'Assistant',
 						'title'  => 'Variables',
 						'desc'   => 'Typed, structured memory the assistant carries through a conversation and reuses in prompts and tool calls.',
@@ -368,7 +361,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/nexs-ai/faq.jpg',
-						'thumb'  => 'assets/images/nexs-ai/thumbs/faq.jpg',
 						'group'  => 'Knowledge base',
 						'title'  => 'FAQs',
 						'desc'   => 'Curated answers the assistant can quote — informing replies without ever overriding booking rules.',
@@ -380,7 +372,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/nexs-ai/documents.jpg',
-						'thumb'  => 'assets/images/nexs-ai/thumbs/documents.jpg',
 						'group'  => 'Knowledge base',
 						'title'  => 'Documents & sources',
 						'desc'   => 'Upload price lists, policies and service guides so the assistant can answer from your own material.',
@@ -392,7 +383,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/nexs-ai/retrieval.jpg',
-						'thumb'  => 'assets/images/nexs-ai/thumbs/retrieval.jpg',
 						'group'  => 'Knowledge base',
 						'title'  => 'Retrieval test',
 						'desc'   => 'Ask a question a visitor might ask and see exactly which FAQs and passages the assistant would use.',
@@ -404,7 +394,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/nexs-ai/tools.jpg',
-						'thumb'  => 'assets/images/nexs-ai/thumbs/tools.jpg',
 						'group'  => 'Tools',
 						'title'  => 'Tools & functions',
 						'desc'   => 'The actions the AI can request mid-conversation. Every request is validated, and only enabled, approved tools run.',
@@ -416,7 +405,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/nexs-ai/integrations.jpg',
-						'thumb'  => 'assets/images/nexs-ai/thumbs/integrations.jpg',
 						'group'  => 'Booking',
 						'title'  => 'Calendar & integrations',
 						'desc'   => 'The booking provider is decoupled from the AI provider, so either can change without reconfiguring the other.',
@@ -428,7 +416,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/nexs-ai/hours.jpg',
-						'thumb'  => 'assets/images/nexs-ai/thumbs/hours.jpg',
 						'group'  => 'Booking',
 						'title'  => 'Hours & services',
 						'desc'   => 'The rules that decide which slots exist — the AI can only offer times that pass them and are free.',
@@ -440,7 +427,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/nexs-ai/widget.jpg',
-						'thumb'  => 'assets/images/nexs-ai/thumbs/widget.jpg',
 						'group'  => 'Booking',
 						'title'  => 'Widget designer',
 						'desc'   => 'A full-screen editor for the chat widget with an interactive desktop and mobile preview.',
@@ -468,7 +454,6 @@ function voyage_default_content() {
 				'shots'      => array(
 					array(
 						'image'  => 'assets/images/ereseller/marketplaces.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/marketplaces.jpg',
 						'group'  => 'Marketplaces',
 						'title'  => 'Marketplaces',
 						'desc'   => 'Connect the store to external sales channels — each keeps its own settings.',
@@ -480,7 +465,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/datafeed.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/datafeed.jpg',
 						'group'  => 'Datafeed',
 						'title'  => 'Reseller datafeed',
 						'desc'   => 'Map product data to a file, deliver it by webhook, or let resellers fetch it.',
@@ -492,7 +476,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/ebay-overview.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/ebay-overview.jpg',
 						'group'  => 'eBay',
 						'title'  => 'eBay overview',
 						'desc'   => 'Account status, sync health and a setup checklist for the eBay channel.',
@@ -504,7 +487,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/ebay-listings.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/ebay-listings.jpg',
 						'group'  => 'eBay',
 						'title'  => 'eBay listings',
 						'desc'   => 'Every store product published to eBay, with its live listing ID and sync state.',
@@ -516,7 +498,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/ebay-categories.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/ebay-categories.jpg',
 						'group'  => 'eBay',
 						'title'  => 'Category mapping',
 						'desc'   => 'Map each store category to an eBay category once — products inherit it.',
@@ -528,7 +509,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/ebay-specifics.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/ebay-specifics.jpg',
 						'group'  => 'eBay',
 						'title'  => 'Item specifics',
 						'desc'   => 'Fill eBay’s per-category item specifics from product attributes, fields or fixed values.',
@@ -540,7 +520,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/ebay-pricing.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/ebay-pricing.jpg',
 						'group'  => 'eBay',
 						'title'  => 'Pricing rule',
 						'desc'   => 'Turn store prices into eBay prices to cover fees without touching the store.',
@@ -552,7 +531,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/ebay-policies.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/ebay-policies.jpg',
 						'group'  => 'eBay',
 						'title'  => 'Business policies',
 						'desc'   => 'Default fulfilment, return and payment policies pulled from the eBay account.',
@@ -564,7 +542,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/ebay-sync-settings.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/ebay-sync-settings.jpg',
 						'group'  => 'eBay',
 						'title'  => 'Sync settings',
 						'desc'   => 'The store is the source of truth — choose what’s pushed to eBay and when.',
@@ -576,7 +553,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/ebay-sync-history.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/ebay-sync-history.jpg',
 						'group'  => 'eBay',
 						'title'  => 'Sync history',
 						'desc'   => 'A readable log of every change sent to eBay, grouped by day.',
@@ -588,7 +564,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/ebay-connection.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/ebay-connection.jpg',
 						'group'  => 'eBay',
 						'title'  => 'eBay connection',
 						'desc'   => 'OAuth connection status, API health and account permissions.',
@@ -600,7 +575,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/shop.png',
-						'thumb'  => 'assets/images/ereseller/thumbs/shop.jpg',
 						'group'  => 'Storefront',
 						'title'  => 'Shop & filters',
 						'desc'   => 'The storefront product grid, with a filter sidebar buyers can actually use.',
@@ -612,7 +586,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/product.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/product.jpg',
 						'group'  => 'Storefront',
 						'title'  => 'Product page',
 						'desc'   => 'A full product page with gallery, rich description, specification table and customer ratings.',
@@ -624,7 +597,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/cart.png',
-						'thumb'  => 'assets/images/ereseller/thumbs/cart.jpg',
 						'group'  => 'Storefront',
 						'title'  => 'Cart',
 						'desc'   => 'A clean cart with live totals and the reassurance buyers look for before checkout.',
@@ -636,7 +608,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/checkout.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/checkout.jpg',
 						'group'  => 'Storefront',
 						'title'  => 'Checkout',
 						'desc'   => 'A five-step checkout: contact, billing, shipping method, order notes and payment.',
@@ -648,7 +619,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/stripe-checkout.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/stripe-checkout.jpg',
 						'group'  => 'Storefront',
 						'title'  => 'Stripe-hosted payment',
 						'desc'   => 'Optional Stripe-hosted checkout for card, Apple Pay and Link payments.',
@@ -660,7 +630,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/analytics.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/analytics.jpg',
 						'group'  => 'Store admin',
 						'title'  => 'Analytics',
 						'desc'   => 'Sales performance at a glance, with a revenue chart and a searchable transaction log.',
@@ -672,7 +641,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/orders.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/orders.jpg',
 						'group'  => 'Store admin',
 						'title'  => 'Order management',
 						'desc'   => 'Every order in one place — track payment, review customers and manage fulfilment.',
@@ -684,7 +652,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/customers.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/customers.jpg',
 						'group'  => 'Store admin',
 						'title'  => 'Customers',
 						'desc'   => 'Accounts created at checkout, with order history and lifetime spend.',
@@ -696,7 +663,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/edit-product.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/edit-product.jpg',
 						'group'  => 'Store admin',
 						'title'  => 'Product editor',
 						'desc'   => 'A custom product-data panel built into the WordPress editor.',
@@ -708,7 +674,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/reviews.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/reviews.jpg',
 						'group'  => 'Store admin',
 						'title'  => 'Product reviews',
 						'desc'   => 'Moderate star ratings and written reviews from the product page.',
@@ -720,7 +685,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/discounts.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/discounts.jpg',
 						'group'  => 'Store admin',
 						'title'  => 'Discount codes',
 						'desc'   => 'Create promo codes with clear rules for value, eligibility and limits.',
@@ -732,7 +696,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/settings-general.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/settings-general.jpg',
 						'group'  => 'Settings',
 						'title'  => 'General settings',
 						'desc'   => 'Store-wide pricing, charges, currency formatting and storefront behaviour.',
@@ -744,7 +707,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/settings-payments.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/settings-payments.jpg',
 						'group'  => 'Settings',
 						'title'  => 'Payment methods',
 						'desc'   => 'Configure every payment option buyers can choose at checkout.',
@@ -756,7 +718,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/settings-shipping.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/settings-shipping.jpg',
 						'group'  => 'Settings',
 						'title'  => 'Shipping',
 						'desc'   => 'Shipping methods, zones, in-store pickup and shipping classes.',
@@ -768,7 +729,6 @@ function voyage_default_content() {
 					),
 					array(
 						'image'  => 'assets/images/ereseller/settings-emails.jpg',
-						'thumb'  => 'assets/images/ereseller/thumbs/settings-emails.jpg',
 						'group'  => 'Settings',
 						'title'  => 'Transactional emails',
 						'desc'   => 'Choose which order updates to send and personalise every message.',

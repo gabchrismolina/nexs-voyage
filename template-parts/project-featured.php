@@ -1,6 +1,6 @@
 <?php
 /**
- * Featured project: intro, highlights, and a screenshot gallery with thumbnails and a full-screen view.
+ * Featured project card: intro, highlights, and a screenshot gallery with prev/next and a full-screen view.
  * Rendered once per entry in voyage_content( 'projects' ); the gallery is driven by assets/js/voyage.js.
  *
  * @package Voyage
@@ -20,12 +20,10 @@ foreach ( (array) ( $voyage_project['shots'] ?? array() ) as $voyage_shot ) {
 	if ( ! $voyage_full ) {
 		continue;
 	}
-	$voyage_thumb   = voyage_image_url( $voyage_shot['thumb'] ?? '', 'medium' );
 	$voyage_shots[] = array_merge(
 		$voyage_shot,
 		array(
 			'full'  => $voyage_full,
-			'small' => $voyage_thumb ? $voyage_thumb : $voyage_full,
 			/* translators: 1: project name, 2: screen name. */
 			'alt'   => sprintf( __( '%1$s — %2$s screen', 'nexs-voyage' ), $voyage_project['title'], $voyage_shot['title'] ),
 			'num'   => sprintf( '%02d', count( $voyage_shots ) + 1 ),
@@ -81,8 +79,10 @@ $voyage_first = $voyage_shots ? $voyage_shots[0] : null;
 				</div>
 
 				<div class="v-gallery__info">
+					<div class="v-gallery__panels" aria-live="polite">
 					<?php foreach ( $voyage_shots as $voyage_i => $voyage_shot ) : ?>
-						<div class="v-gallery__panel" id="<?php echo esc_attr( $voyage_id . '-shot-' . $voyage_i ); ?>" role="tabpanel" aria-labelledby="<?php echo esc_attr( $voyage_id . '-tab-' . $voyage_i ); ?>"<?php echo $voyage_i ? ' hidden' : ''; ?>>
+						<div class="v-gallery__panel" id="<?php echo esc_attr( $voyage_id . '-shot-' . $voyage_i ); ?>" data-gallery-shot
+							data-full="<?php echo esc_url( $voyage_shot['full'] ); ?>" data-alt="<?php echo esc_attr( $voyage_shot['alt'] ); ?>" data-title="<?php echo esc_attr( $voyage_shot['title'] ); ?>"<?php echo $voyage_i ? ' hidden' : ''; ?>>
 							<div class="v-gallery__meta"><span><?php echo esc_html( $voyage_shot['group'] ?? '' ); ?></span><span><?php echo esc_html( $voyage_shot['num'] . ' / ' . $voyage_total ); ?></span></div>
 							<h4><?php echo esc_html( $voyage_shot['title'] ); ?></h4>
 							<?php if ( ! empty( $voyage_shot['desc'] ) ) : ?>
@@ -97,6 +97,7 @@ $voyage_first = $voyage_shots ? $voyage_shots[0] : null;
 							<?php endif; ?>
 						</div>
 					<?php endforeach; ?>
+					</div>
 
 					<?php if ( count( $voyage_shots ) > 1 ) : ?>
 						<div class="v-gallery__nav">
@@ -109,22 +110,6 @@ $voyage_first = $voyage_shots ? $voyage_shots[0] : null;
 					<?php endif; ?>
 				</div>
 			</div>
-
-			<?php if ( count( $voyage_shots ) > 1 ) : ?>
-				<div class="v-gallery__thumbs" role="tablist" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: project name. */ __( '%s screens', 'nexs-voyage' ), $voyage_project['title'] ) ); ?>">
-					<?php foreach ( $voyage_shots as $voyage_i => $voyage_shot ) : ?>
-						<button type="button" class="v-thumb" role="tab" id="<?php echo esc_attr( $voyage_id . '-tab-' . $voyage_i ); ?>" aria-controls="<?php echo esc_attr( $voyage_id . '-shot-' . $voyage_i ); ?>"
-							aria-selected="<?php echo $voyage_i ? 'false' : 'true'; ?>" tabindex="<?php echo $voyage_i ? '-1' : '0'; ?>"
-							data-full="<?php echo esc_url( $voyage_shot['full'] ); ?>" data-alt="<?php echo esc_attr( $voyage_shot['alt'] ); ?>" data-title="<?php echo esc_attr( $voyage_shot['title'] ); ?>">
-							<span class="v-thumb__img"><img src="<?php echo esc_url( $voyage_shot['small'] ); ?>" alt="" loading="lazy" decoding="async"></span>
-							<span class="v-thumb__label">
-								<span class="v-thumb__meta"><?php echo esc_html( $voyage_shot['num'] . ' · ' . ( $voyage_shot['group'] ?? '' ) ); ?></span>
-								<span class="v-thumb__title"><?php echo esc_html( $voyage_shot['title'] ); ?></span>
-							</span>
-						</button>
-					<?php endforeach; ?>
-				</div>
-			<?php endif; ?>
 
 			<dialog class="v-lightbox" data-gallery-lightbox aria-label="<?php echo esc_attr( $voyage_first['title'] ); ?>">
 				<div class="v-lightbox__bar">

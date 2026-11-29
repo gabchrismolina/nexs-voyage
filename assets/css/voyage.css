@@ -35,7 +35,8 @@
   --font-body: Manrope, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --admin-bar: var(--wp-admin--admin-bar--height, 0px);
-  --gutter: clamp(20px, 4vw, 64px); /* full-width layout: side padding only, no max-width */
+  --gutter: clamp(20px, 4vw, 64px);
+  --max: 1600px; /* centred column; the stack ticker and footer rule still run full width */
 }
 @media (max-width: 600px) { :root { --admin-bar: 0px; } } /* admin bar stops being fixed here */
 
@@ -67,6 +68,9 @@ img { max-width: 100%; }
 .v-panel { border: 1px solid var(--line); background: var(--panel); }
 .v-dots { border: 1px solid var(--line); background: radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 22px 22px, var(--panel); }
 .v-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Centred column (padding included) for the header, sections and footer row. */
+.v-header, .v-hero, .v-section, .v-footer__inner { max-width: var(--max); margin-left: auto; margin-right: auto; }
 
 /* ── buttons ────────────────────────────────────────────────────────── */
 .v-btn {
@@ -163,8 +167,10 @@ img { max-width: 100%; }
 /* ── hero ───────────────────────────────────────────────────────────── */
 .v-hero { position: relative; padding: 48px var(--gutter) 0; }
 .v-hero__glow {
-  position: absolute; inset: -80px 0 auto 0; height: 640px; pointer-events: none;
-  background: radial-gradient(620px circle at 18% 10%, color-mix(in oklch, var(--accent) 16%, transparent), transparent 65%);
+  /* Spans the whole window so the glow doesn't stop at the column edge; the centre stays where 18% of
+     the column would put it (max() picks the column-based spot once the window is wider than --max). */
+  position: absolute; top: -80px; left: 50%; width: 100vw; translate: -50% 0; height: 640px; pointer-events: none;
+  background: radial-gradient(620px circle at max(18%, calc(50% - var(--max) / 2 + var(--max) * 0.18)) 10%, color-mix(in oklch, var(--accent) 16%, transparent), transparent 65%);
 }
 .v-hero__grid { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 16px; }
 .v-hero__main { flex: 1 1 640px; min-width: 0; padding: clamp(28px, 4vw, 52px); border-radius: 24px; display: flex; flex-direction: column; gap: 28px; }

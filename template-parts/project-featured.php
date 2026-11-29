@@ -1,15 +1,17 @@
 <?php
 /**
  * Featured project: intro, highlights, and a screenshot gallery with thumbnails and a full-screen view.
- * Content comes from voyage_content( 'project' ); the gallery is driven by assets/js/voyage.js.
+ * Rendered once per entry in voyage_content( 'projects' ); the gallery is driven by assets/js/voyage.js.
  *
  * @package Voyage
  */
 
-$voyage_project = voyage_content( 'project' );
+$voyage_project = $args['project'] ?? array();
 if ( empty( $voyage_project['title'] ) ) {
 	return;
 }
+// Prefix for element IDs, so several galleries can share a page.
+$voyage_id = 'voyage-' . sanitize_title( $voyage_project['key'] ?? ( 'project-' . (int) ( $args['index'] ?? 0 ) ) );
 
 // Resolve the screenshots once; skip any without an image.
 $voyage_shots = array();
@@ -37,14 +39,14 @@ $voyage_first = $voyage_shots ? $voyage_shots[0] : null;
 	<div class="v-project__intro">
 		<div class="v-project__main">
 			<div class="v-project__badges">
-				<?php if ( ! empty( $voyage_project['badge'] ) ) : ?>
-					<span class="v-pill v-pill--solid"><?php echo esc_html( $voyage_project['badge'] ); ?></span>
+				<?php if ( ! empty( $voyage_project['kind'] ) ) : ?>
+					<span class="v-pill v-pill--solid"><?php echo esc_html( $voyage_project['kind'] ); ?></span>
 				<?php endif; ?>
 				<?php if ( ! empty( $voyage_project['meta'] ) ) : ?>
 					<span class="v-pill"><?php echo esc_html( $voyage_project['meta'] ); ?></span>
 				<?php endif; ?>
-				<?php if ( ! empty( $voyage_project['status'] ) ) : ?>
-					<span class="v-pill v-pill--live"><span class="v-pill__dot" aria-hidden="true"></span><?php echo esc_html( $voyage_project['status'] ); ?></span>
+				<?php if ( $voyage_shots ) : ?>
+					<span class="v-pill v-pill--live"><span class="v-pill__dot" aria-hidden="true"></span><?php echo esc_html( sprintf( /* translators: %d: number of screenshots. */ _n( '%d screen', '%d screens', count( $voyage_shots ), 'nexs-voyage' ), count( $voyage_shots ) ) ); ?></span>
 				<?php endif; ?>
 			</div>
 			<h3 class="v-project__title"><?php echo esc_html( $voyage_project['title'] ); ?></h3>
@@ -80,7 +82,7 @@ $voyage_first = $voyage_shots ? $voyage_shots[0] : null;
 
 				<div class="v-gallery__info">
 					<?php foreach ( $voyage_shots as $voyage_i => $voyage_shot ) : ?>
-						<div class="v-gallery__panel" id="voyage-shot-<?php echo (int) $voyage_i; ?>" role="tabpanel" aria-labelledby="voyage-tab-<?php echo (int) $voyage_i; ?>"<?php echo $voyage_i ? ' hidden' : ''; ?>>
+						<div class="v-gallery__panel" id="<?php echo esc_attr( $voyage_id . '-shot-' . $voyage_i ); ?>" role="tabpanel" aria-labelledby="<?php echo esc_attr( $voyage_id . '-tab-' . $voyage_i ); ?>"<?php echo $voyage_i ? ' hidden' : ''; ?>>
 							<div class="v-gallery__meta"><span><?php echo esc_html( $voyage_shot['group'] ?? '' ); ?></span><span><?php echo esc_html( $voyage_shot['num'] . ' / ' . $voyage_total ); ?></span></div>
 							<h4><?php echo esc_html( $voyage_shot['title'] ); ?></h4>
 							<?php if ( ! empty( $voyage_shot['desc'] ) ) : ?>
@@ -111,7 +113,7 @@ $voyage_first = $voyage_shots ? $voyage_shots[0] : null;
 			<?php if ( count( $voyage_shots ) > 1 ) : ?>
 				<div class="v-gallery__thumbs" role="tablist" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: project name. */ __( '%s screens', 'nexs-voyage' ), $voyage_project['title'] ) ); ?>">
 					<?php foreach ( $voyage_shots as $voyage_i => $voyage_shot ) : ?>
-						<button type="button" class="v-thumb" role="tab" id="voyage-tab-<?php echo (int) $voyage_i; ?>" aria-controls="voyage-shot-<?php echo (int) $voyage_i; ?>"
+						<button type="button" class="v-thumb" role="tab" id="<?php echo esc_attr( $voyage_id . '-tab-' . $voyage_i ); ?>" aria-controls="<?php echo esc_attr( $voyage_id . '-shot-' . $voyage_i ); ?>"
 							aria-selected="<?php echo $voyage_i ? 'false' : 'true'; ?>" tabindex="<?php echo $voyage_i ? '-1' : '0'; ?>"
 							data-full="<?php echo esc_url( $voyage_shot['full'] ); ?>" data-alt="<?php echo esc_attr( $voyage_shot['alt'] ); ?>" data-title="<?php echo esc_attr( $voyage_shot['title'] ); ?>">
 							<span class="v-thumb__img"><img src="<?php echo esc_url( $voyage_shot['small'] ); ?>" alt="" loading="lazy" decoding="async"></span>

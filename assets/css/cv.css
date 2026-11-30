@@ -30,8 +30,8 @@ body.v-cv-body {
 }
 .v-cv-body .v-cv-toolbar__back { padding: 0 16px; border: 1px solid oklch(0 0 0 / 0.2); color: var(--cv-ink); font-weight: 500; }
 .v-cv-body .v-cv-toolbar__back:hover { background: #fff; text-decoration: none; }
-.v-cv-toolbar__print { padding: 0 18px; border: 0; background: var(--cv-ink); color: #fff; font-weight: 600; }
-.v-cv-toolbar__print:hover { background: oklch(0.28 0 0); }
+.v-cv-toolbar__print { padding: 0 18px; border: 0; background: oklch(0.82 0.17 155); color: oklch(0.2 0.04 155); font-weight: 600; }
+.v-cv-toolbar__print:hover { filter: brightness(1.05); }
 .v-cv-toolbar__print svg { flex: none; }
 
 /* print frame (see page-templates/cv.php): a plain block on screen */

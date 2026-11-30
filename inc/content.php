@@ -744,13 +744,13 @@ function voyage_default_content() {
 				'key'        => 'voiceai',
 				'kind'       => 'AI workflow automation',
 				'meta'       => 'voice ai · bpo · 2026',
-				'title'      => 'Inbound AI Voice Agent for BPO',
-				'summary'    => 'Inbound call automation for a BPO handling many home-service brands. Every brand’s calls reach an AI agent that books appointments, answers from configured FAQs and knowledge-base documents, and escalates to a live agent — delivered on ConnexAI’s drag-and-drop CRM (Athena) and built from scratch on Twilio ConversationRelay.',
-				'tags'       => array( 'ConnexAI', 'Twilio ConversationRelay', 'Node.js', 'WebSockets', 'LangChain', 'LangGraph', 'Deepgram Flux', 'ElevenLabs', 'Google Calendar', 'GoHighLevel', 'Service Minder', 'Google Address Validation' ),
+				'title'      => 'Athena — Inbound AI Voice Agent for BPO',
+				'summary'    => 'Inbound call automation for a BPO handling many home-service brands. Every brand’s calls reach an AI agent that books appointments, answers from configured FAQs and knowledge-base documents, and escalates to a live agent — built on ConnexAI’s drag-and-drop CRM workflows, with every call tracked in its dashboard.',
+				'tags'       => array( 'ConnexAI', 'Athena AI Agent', 'Drag-and-drop workflows', 'CRM', 'Google Calendar', 'GoHighLevel', 'Service Minder', 'Google Address Validation' ),
 				'highlights' => array(
-					array( 'title' => 'Athena on ConnexAI', 'text' => 'drag-and-drop journeys for booking, FAQ answers and human escalation, tracked in the CRM.' ),
-					array( 'title' => 'Custom Twilio voice stack', 'text' => 'a Node WebSocket server with LangChain and LangGraph orchestrating the LLM and tools.' ),
-					array( 'title' => 'Real-time speech', 'text' => 'Deepgram Flux speech-to-text and ElevenLabs text-to-speech through ConversationRelay.' ),
+					array( 'title' => 'Drag-and-drop journeys', 'text' => 'booking, cancellation, rescheduling and out-of-coverage flows per brand.' ),
+					array( 'title' => 'FAQ & knowledge base', 'text' => 'Athena answers from each brand’s configured FAQs and documents.' ),
+					array( 'title' => 'Live-agent escalation', 'text' => 'transfers to a person or queue, with every outcome dispositioned in the CRM.' ),
 					array( 'title' => 'Booking & validation', 'text' => 'Google Calendar, GoHighLevel and Service Minder, with addresses checked by Google Address Validation.' ),
 				),
 				'shots'      => array(
@@ -831,6 +831,22 @@ function voyage_default_content() {
 							'Filter by brand and environment',
 						),
 					),
+				),
+			),
+			array(
+				'key'        => 'twilio',
+				'kind'       => 'AI workflow automation',
+				'meta'       => 'voice ai · custom build · 2026',
+				'title'      => 'Twilio ConversationRelay Voice Agent',
+				'summary'    => 'A from-scratch inbound voice agent for the same BPO brands. Twilio ConversationRelay streams each call to a Node WebSocket server, where LangChain and LangGraph drive the LLM and its tools to book appointments, answer questions and hand off to a live agent.',
+				'tags'       => array( 'Twilio ConversationRelay', 'Node.js', 'WebSockets', 'LangChain', 'LangGraph', 'Claude', 'Deepgram Flux', 'ElevenLabs', 'Google Address Validation' ),
+				'highlights' => array(
+					array( 'title' => 'Custom voice stack', 'text' => 'a Node WebSocket server connecting Twilio calls to the LLM in real time.' ),
+					array( 'title' => 'LangChain & LangGraph', 'text' => 'agent graph handling conversation state, tools and booking steps.' ),
+					array( 'title' => 'Real-time speech', 'text' => 'Deepgram Flux speech-to-text and ElevenLabs text-to-speech through ConversationRelay.' ),
+					array( 'title' => 'Operator visibility', 'text' => 'live turns, tool calls, latency and per-call cost, plus per-brand agent setup.' ),
+				),
+				'shots'      => array(
 					array(
 						'image'  => 'assets/images/voice-ai/operator-dashboard.png',
 						'group'  => 'Twilio ConversationRelay',

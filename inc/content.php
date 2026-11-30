@@ -96,6 +96,7 @@ function voyage_default_content() {
 			array( 'key' => 'wp', 'label' => __( 'WordPress plugins', 'nexs-voyage' ), 'kinds' => array( 'WordPress plugin' ) ),
 			array( 'key' => 'ai', 'label' => __( 'Automation', 'nexs-voyage' ), 'kinds' => array( 'AI workflow automation', 'Workflow automation' ) ),
 			array( 'key' => 'magento', 'label' => __( 'Magento stores', 'nexs-voyage' ), 'kinds' => array( 'Magento 2 store' ) ),
+			array( 'key' => 'hubspot', 'label' => __( 'HubSpot websites', 'nexs-voyage' ), 'kinds' => array( 'HubSpot website' ) ),
 		),
 
 		// icon: plug|cart|server|workflow|sparkles|shield. featured: highlighted card with a "focus" badge.
@@ -1081,6 +1082,98 @@ function voyage_default_content() {
 							'Year → month → invoice folder discovery in Google Drive',
 							'Insert, duplicate-skip and review-exception branches',
 							'Read-back verification with audit and exception logs',
+						),
+					),
+				),
+			),
+			array(
+				'key'        => 'sharesource',
+				'kind'       => 'HubSpot website',
+				'meta'       => 'corporate · workforce solutions',
+				'title'      => 'Sharesource',
+				'summary'    => 'A corporate service website built from scratch on HubSpot for an ethical offshoring company — showcasing global talent recruitment and remote workforce solutions, from recruitment and candidate screening to onboarding, employee management, professional development and operational support.',
+				'tags'       => array( 'HubSpot CMS', 'HubL', 'Custom modules', 'HubSpot Forms', 'JavaScript', 'jQuery', 'HTML / CSS' ),
+				'highlights' => array(
+					array( 'title' => 'Built from scratch', 'text' => 'theme, templates and page layouts developed on HubSpot CMS.' ),
+					array( 'title' => 'Custom modules', 'text' => 'carousels, map reveal, job filters, interview stepper and tabbed forms — one per page need.' ),
+					array( 'title' => 'Editor-friendly', 'text' => 'marketing can rebuild and reorder pages without touching code.' ),
+				),
+				'shots'      => array(
+					array(
+						'image'  => 'assets/images/sharesource/hero-carousel.gif',
+						'group'  => 'Homepage',
+						'title'  => 'Hero testimonial carousel',
+						'desc'   => 'The homepage opens on a rotating carousel of client stories, each pairing a video still with a quote.',
+						'points' => array(
+							'Autoplaying slides with stacked card transitions',
+							'Client quotes overlaid on each slide',
+							'Primary call to action and B Corp badge alongside',
+						),
+					),
+					array(
+						'image'  => 'assets/images/sharesource/homepage-scroll.gif',
+						'group'  => 'Homepage',
+						'title'  => 'Growing pains & section fades',
+						'desc'   => 'Sections fade in as visitors scroll, leading from common hiring problems to the solutions page.',
+						'points' => array(
+							'Scroll-triggered fade-in on each section',
+							'Icon list of five workforce pain points',
+							'Link through to how Sharesource solves them',
+						),
+					),
+					array(
+						'image'  => 'assets/images/sharesource/global-map.gif',
+						'group'  => 'Homepage',
+						'title'  => 'Global hubs map reveal',
+						'desc'   => 'An impact section flows into a dark map that reveals Sharesource’s offshore hubs around the world.',
+						'points' => array(
+							'B Corp impact story with a link to Our Impact',
+							'Animated reveal of each strategically placed hub',
+							'Built as a reusable HubSpot module',
+						),
+					),
+					array(
+						'image'  => 'assets/images/sharesource/job-filters.gif',
+						'group'  => 'Careers',
+						'title'  => 'Job listings & filters',
+						'desc'   => 'Open roles are filtered by department and location, with more loading on demand.',
+						'points' => array(
+							'Department and location dropdown filters',
+							'Job cards showing level, location and work type',
+							'Load more pagination',
+						),
+					),
+					array(
+						'image'  => 'assets/images/sharesource/interview-stepper.gif',
+						'group'  => 'Careers',
+						'title'  => '4-step interview process',
+						'desc'   => 'An interactive stepper walks candidates through each interview stage and what to expect.',
+						'points' => array(
+							'Clickable steps with previous and next controls',
+							'Per-step details, tips and illustration',
+							'Progress dots synced to the active step',
+						),
+					),
+					array(
+						'image'  => 'assets/images/sharesource/impact-carousel.gif',
+						'group'  => 'Our Impact',
+						'title'  => 'Impact photo carousel',
+						'desc'   => 'A coverflow-style carousel showcasing the company’s corporate social responsibility programmes.',
+						'points' => array(
+							'Centred active slide with stacked neighbours',
+							'Caption per programme',
+							'Arrow and dot navigation',
+						),
+					),
+					array(
+						'image'  => 'assets/images/sharesource/contact-tabs.gif',
+						'group'  => 'Contact',
+						'title'  => 'Contact form tabs',
+						'desc'   => 'One contact module with separate forms for businesses and jobseekers, switched by tabs.',
+						'points' => array(
+							'Tabbed HubSpot forms for each audience',
+							'reCAPTCHA and privacy consent',
+							'Client logo wall and team photo alongside',
 						),
 					),
 				),

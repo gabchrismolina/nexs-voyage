@@ -7,7 +7,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VOYAGE_VERSION', '2.21.4' );
+define( 'VOYAGE_VERSION', '2.22.0' );
+define( 'VOYAGE_CV_TEMPLATE', 'page-templates/cv.php' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/customizer.php';
@@ -45,6 +46,12 @@ function voyage_assets() {
 		array(),
 		null // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts URL is versioned by its query.
 	);
+	// The printable CV page is a standalone document with its own styles and no site chrome.
+	if ( is_page_template( VOYAGE_CV_TEMPLATE ) ) {
+		wp_enqueue_style( 'voyage-cv', $uri . '/assets/css/cv.css', array( 'voyage-fonts' ), VOYAGE_VERSION );
+		return;
+	}
+
 	wp_enqueue_style( 'voyage', $uri . '/assets/css/voyage.css', array( 'voyage-fonts' ), VOYAGE_VERSION );
 
 	// Theme toggle and mobile menu live on every page; the canvas/reveal code no-ops without its markup.
@@ -112,6 +119,37 @@ add_filter( 'body_class', 'voyage_body_class' );
  */
 function voyage_anchor( $id ) {
 	return is_front_page() ? '#' . $id : home_url( '/#' . $id );
+}
+
+/**
+ * Where "Download CV" points: the Customizer URL if set, else the first published page using the CV template.
+ *
+ * @return string URL, or '' when there is no CV.
+ */
+function voyage_cv_url() {
+	$url = voyage_mod( 'cv' );
+	if ( $url ) {
+		return $url;
+	}
+	$pages = get_pages(
+		array(
+			'meta_key'    => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- small, cached lookup.
+			'meta_value'  => VOYAGE_CV_TEMPLATE, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			'number'      => 1,
+			'post_status' => 'publish',
+		)
+	);
+	return $pages ? (string) get_permalink( $pages[0] ) : '';
+}
+
+/**
+ * Escape text and turn **starred** parts into <strong>.
+ *
+ * @param string $text Plain text.
+ * @return string Safe HTML.
+ */
+function voyage_strong( $text ) {
+	return preg_replace( '/\*\*(.+?)\*\*/', '<strong>$1</strong>', esc_html( $text ) );
 }
 
 /**

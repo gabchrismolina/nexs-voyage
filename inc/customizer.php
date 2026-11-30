@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 function voyage_mod_defaults() {
 	return array(
 		'brand'         => 'nexs/origin',
-		'email'         => 'hello@nexsorigin.com',
+		'email'         => 'gabchrismolina@gmail.com',
 		'location'      => 'Davao, 8000, Philippines',
 		'default_theme' => 'dark',
 		'motion'        => true,
@@ -166,8 +166,8 @@ function voyage_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'voyage_cv',
 		array(
-			'label'       => __( 'CV download URL', 'nexs-voyage' ),
-			'description' => __( 'Shown as a "Download CV" button in the Experience section. Leave empty to hide it.', 'nexs-voyage' ),
+			'label'       => __( 'CV URL', 'nexs-voyage' ),
+			'description' => __( 'Where the "Download CV" button in the Experience section points. Leave empty to use the page that has the "CV" template; with neither, the button is hidden.', 'nexs-voyage' ),
 			'section'     => 'voyage',
 			'type'        => 'url',
 		)

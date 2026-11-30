@@ -7,7 +7,7 @@
 
 $voyage_head  = voyage_content( 'sections' )['experience'];
 $voyage_roles = voyage_content( 'experience' );
-$voyage_cv    = voyage_mod( 'cv' );
+$voyage_cv    = voyage_cv_url();
 ?>
 <section id="experience" class="v-section" data-screen-label="Experience">
 	<div class="v-exp">
@@ -18,7 +18,7 @@ $voyage_cv    = voyage_mod( 'cv' );
 				<p><?php echo esc_html( $voyage_head['intro'] ); ?></p>
 			<?php endif; ?>
 			<?php if ( $voyage_cv ) : ?>
-				<a href="<?php echo esc_url( $voyage_cv ); ?>" class="v-btn v-btn--ghost v-btn--small"><?php voyage_icon( 'download', 16 ); ?><?php esc_html_e( 'Download CV', 'nexs-voyage' ); ?></a>
+				<a href="<?php echo esc_url( $voyage_cv ); ?>" class="v-btn v-btn--ghost v-btn--small" target="_blank" rel="noopener"><?php voyage_icon( 'download', 16 ); ?><?php esc_html_e( 'Download CV', 'nexs-voyage' ); ?><span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'nexs-voyage' ); ?></span></a>
 			<?php endif; ?>
 		</div>
 

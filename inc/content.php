@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Get one block of front-page content.
  *
- * @param string $key nav|hero|stats|stack|sections|project_filters|expertise|experience|projects|reviews.
+ * @param string $key nav|hero|stats|stack|sections|project_filters|expertise|experience|projects|reviews|cv.
  * @return array
  */
 function voyage_content( $key ) {
@@ -1206,6 +1206,139 @@ function voyage_default_content() {
 				'role'   => 'Marketing Consultant · Sharesource',
 				'avatar' => 'assets/images/reviews/janna-romano.png',
 				'url'    => 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7077462287799762944/',
+			),
+		),
+
+		// Printable CV (page template "CV"). Email and location come from the Customizer. **text** renders bold in skills.
+		'cv'             => array(
+			'name'     => 'Gabriel Molina',
+			'headline' => 'Software Engineer · PHP, WordPress, Magento, Laravel & AI Workflow Automation',
+			'photo'    => 'assets/images/cv/gabriel-molina.png',
+			'linkedin' => 'https://www.linkedin.com/in/nexs-gabriel-molina/',
+			'summary'  => 'Software engineer with 10+ years building and maintaining production systems — custom WordPress plugins and themes, WooCommerce and Magento 2 stores, HubSpot websites, Laravel backends, API integrations and AI workflow automation. Long-term owner of a commercial WordPress ticketing platform, with recent work on AI voice agents and LLM tool-calling for BPO operations.',
+			'skills'   => array(
+				array( 'label' => 'Languages', 'text' => 'PHP, JavaScript, SQL, HTML, CSS' ),
+				array( 'label' => 'Platforms & CMS', 'text' => 'WordPress, WooCommerce, Gutenberg, Magento 1.9 / 2.4, HubSpot CMS (HubL), Joomla, Drupal' ),
+				array( 'label' => 'Frameworks', 'text' => 'Laravel, Backpack, Livewire, Node.js, React, Redux, Vue.js, React Native, Knockout JS, jQuery, RequireJS, Tailwind, Bootstrap' ),
+				array( 'label' => 'AI & automation', 'text' => '**Anthropic (Claude)**, **OpenAI (GPT)**, Gemini, Groq, Ollama, ConnexAI Athena, Twilio ConversationRelay, LangChain, LangGraph, Deepgram, ElevenLabs, n8n, AI assistants (Claude, Codex, Junie)' ),
+				array( 'label' => 'Integrations', 'text' => 'REST & GraphQL APIs, webhooks, OAuth, Stripe, PayPal, Braintree, Authorize.Net (15+ gateways), eBay API, Mailchimp, Firebase, Google Calendar, Algolia' ),
+				array( 'label' => 'Infrastructure', 'text' => 'MySQL, Redis, Varnish, RabbitMQ, AWS, Docker, Linux servers, Git, Postman' ),
+			),
+			'jobs'     => array(
+				array(
+					'role'   => 'Software Engineer',
+					'org'    => 'ProNexis',
+					'dates'  => 'Aug 2024 — Nov 2026 · Contract · Remote',
+					'points' => array(
+						'Built AI-powered workflow automation for inbound BPO operations with ConnexAI and Laravel — intelligent routing and backend AI processing.',
+						'Developed AI endpoints that orchestrate booking, contact capture and calendar availability across many home-service brands.',
+						'Built a custom Twilio ConversationRelay voice agent on Node.js, LangChain and LangGraph, backed by Laravel runtime endpoints.',
+						'Migrated legacy native PHP applications to Laravel; designed RESTful APIs, custom business modules and enterprise enhancements.',
+						'Performance optimisation, debugging and maintenance of production applications.',
+					),
+				),
+				array(
+					'role'   => 'Senior PHP | WordPress Plugin Developer',
+					'org'    => 'Tickera',
+					'dates'  => 'Nov 2019 — Nov 2026 · Contract · Remote',
+					'points' => array(
+						'Own the development, maintenance and evolution of Tickera, a WordPress event-ticketing platform, and its add-on ecosystem.',
+						'Designed advanced features: interactive seating charts, ticket design tools, Gutenberg blocks, barcode scanning and validation, serial ticket codes, custom checkout fields.',
+						'Built and maintain integrations with WooCommerce, Mailchimp, Firebase and 15+ payment gateways including Stripe, PayPal, Authorize.Net, Braintree, PayU and 2Checkout.',
+						'Resolve complex issues across the plugin and its integrations to keep pace with evolving WordPress and WooCommerce releases.',
+					),
+				),
+				array(
+					'role'   => 'Full Stack PHP Developer',
+					'org'    => 'Freelance',
+					'dates'  => 'Sep 2016 — Aug 2024',
+					'points' => array(
+						'Full stack development across Magento, WordPress / WooCommerce, Laravel, HubSpot, Joomla and Drupal, plus system integration and automation.',
+						'Data migrations including Magento 1.9 → 2.x and WordPress custom post types.',
+						'Laravel systems with Backpack, AdminLTE and Vue.js; DevOps for Linux-based servers.',
+					),
+				),
+				array(
+					'role'   => 'E-commerce Web Development Team Lead',
+					'org'    => 'Cryllis Inc.',
+					'dates'  => 'Feb 2019 — Aug 2019 · Davao',
+					'points' => array(
+						'Led Magento 1.9 / 2.x e-commerce development and server maintenance; integrated Mailchimp, Mandrill and Neto.',
+						'Introduced an Agile process across 3 development teams, increasing team deliverables.',
+						'Automated cross-platform processes with Laravel on AWS, including auto-generated reseller datafeeds.',
+					),
+				),
+				array(
+					'role'   => 'Magento Developer',
+					'org'    => 'Cryllis Inc.',
+					'dates'  => 'Sep 2016 — Feb 2019 · Philippines',
+					'points' => array(
+						'Magento module and theme customisation; integrations with Neto, eBay, Catch, Kogan and CrazySales.',
+						'eBay sale automation in native PHP via the eBay API; automated image processing for the graphics team.',
+						'Improved site speed with Redis, Varnish and image sprites; managed AWS servers, DNS, certificates and Elastic IPs.',
+					),
+				),
+				array(
+					'role'   => 'PHP Developer',
+					'org'    => 'Sharesource',
+					'dates'  => 'Oct 2015 — Sep 2016 · Philippines',
+					'points' => array(
+						'Recovered and cleaned compromised WordPress, Drupal, CodeIgniter and Joomla sites; hardened security with Sucuri and iThemes.',
+						'WordPress plugin and theme development; managed CMS sites and backups across AWS, HostGator and GoDaddy.',
+					),
+				),
+				array(
+					'role'   => 'Office Manager / Digital Specialist',
+					'org'    => 'Sharesource',
+					'dates'  => 'Oct 2014 — Oct 2015 · Philippines',
+					'points' => array(
+						'Oversaw day-to-day business operations and enforced office policies.',
+						'Organised company events, training and workshops.',
+						'Built employee relationships, collaboration and retention strategies.',
+						'Supported lead generation and grew the company’s social media accounts.',
+						'Liaising, coaching and staff evaluations.',
+					),
+				),
+				array(
+					'role'   => 'Administrative Support',
+					'org'    => 'Sharesource',
+					'dates'  => 'Jul 2013 — Oct 2014 · Philippines',
+					'points' => array(
+						'Database management, data entry and liaising.',
+						'Lead generation.',
+						'Maintained the company’s WordPress website.',
+						'Designed and implemented basic computer networks.',
+					),
+				),
+				array(
+					'role'   => 'Game Hardware / Software Engineer',
+					'org'    => 'ABS-CBN',
+					'dates'  => 'Jun 2013 — Jun 2018 · Davao, Philippines',
+					'points' => array(
+						'Computer interfacing with programmable integrated circuits, MicroC programming and PIC Simulator.',
+						'Electronics and logic circuit design in Proteus Designer.',
+						'Upgraded game software from VB 6.0 to .NET, with animated assets in Macromedia Flash.',
+						'Integrated game software with circuitry and sensors; implemented interface flooring and podium sequence lights.',
+						'Maintained external devices, computer software and hardware.',
+					),
+				),
+				array(
+					'role'   => 'Private Tutor',
+					'org'    => 'Baarde’s Learning Center',
+					'dates'  => 'Nov 2012 — Mar 2013 · Davao City',
+					'points' => array(
+						'Tutored Geometry and Chemistry.',
+					),
+				),
+			),
+			'projects' => array(
+				array( 'title' => 'Nexs AI Chatbot for Booking', 'text' => 'WordPress plugin: AI booking assistant with six LLM providers and guarded tool calling.' ),
+				array( 'title' => 'EReseller Hub', 'text' => 'WordPress e-commerce plugin with eBay publishing and reseller datafeeds.' ),
+				array( 'title' => 'Athena Inbound AI Voice Agent', 'text' => 'ConnexAI journeys for a multi-brand BPO, backed by a Laravel API.' ),
+				array( 'title' => 'Twilio ConversationRelay Voice Agent', 'text' => 'custom Node.js, LangChain and LangGraph voice stack.' ),
+				array( 'title' => 'Edisons & Mytopia', 'text' => 'Magento 2.4 retail stores with Algolia AI-powered search.' ),
+				array( 'title' => 'Sharesource', 'text' => 'corporate HubSpot website built from scratch with custom modules.' ),
+				array( 'title' => 'Drive Expense Sync', 'text' => 'n8n workflow syncing Google Drive invoices into a Sheets ledger.' ),
 			),
 		),
 	);

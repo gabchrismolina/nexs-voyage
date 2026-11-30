@@ -57,7 +57,7 @@ function voyage_default_content() {
 			// Typed out under the command: name in full colour, then the role.
 			'name'        => 'Gabriel Molina',
 			'role'        => 'Software Engineer',
-			'title'       => 'I engineer {PHP, WordPress & AI} systems that businesses rely on every day.',
+			'title'       => 'I engineer {PHP, WordPress & AI} systems businesses run on every day.',
 			'lede'        => 'Over a decade of custom plugins and themes, WooCommerce and Magento 2 stores, Laravel backends, API integrations and AI workflow automation — shipped and maintained in production.',
 			'primary'     => 'Start a project',
 			'secondary'   => 'View projects',

@@ -871,6 +871,110 @@ function voyage_default_content() {
 					),
 				),
 			),
+			array(
+				'key'        => 'edisons',
+				'kind'       => 'Magento 2 store',
+				'meta'       => 'e-commerce · retail',
+				'title'      => 'Edisons',
+				'summary'    => 'An e-commerce retailer specialising in machinery, tools, power equipment and outdoor equipment for residential, commercial and industrial use — built on Magento 2 with AI-powered product search.',
+				'tags'       => array( 'Magento 2', 'PHP', 'Algolia Search', 'RequireJS', 'jQuery' ),
+				'highlights' => array(
+					array( 'title' => 'AI-powered search', 'text' => 'Algolia query suggestions and instant product results across the catalogue.' ),
+					array( 'title' => 'Large catalogue', 'text' => 'layered filters, subcategory carousels and SEO content on every category.' ),
+					array( 'title' => 'Promotions', 'text' => 'campaign banners, countdowns, promo codes and was/now/RRP pricing.' ),
+					array( 'title' => 'Cart & checkout', 'text' => 'mini cart, postcode delivery estimates, free pickup and express PayPal.' ),
+				),
+				'shots'      => array(
+					array(
+						'image'  => 'assets/images/edisons/homepage.jpg',
+						'group'  => 'Storefront',
+						'title'  => 'Homepage',
+						'desc'   => 'A promotion-led homepage: hero campaigns, category shortcuts, deal tiles and curated product rails.',
+						'points' => array(
+							'Rotating campaign banners and deal tiles',
+							'Category carousel and brand strip',
+							'What’s new and hot offers product rails',
+						),
+					),
+					array(
+						'image'  => 'assets/images/edisons/categories.jpg',
+						'group'  => 'Navigation',
+						'title'  => 'Categories menu',
+						'desc'   => 'A slide-out category menu alongside a scrollable quick-link bar for the busiest departments.',
+						'points' => array(
+							'Icon-led top-level categories',
+							'Horizontal quick links with scroll controls',
+							'Campaign banner with live countdown',
+						),
+					),
+					array(
+						'image'  => 'assets/images/edisons/search.png',
+						'group'  => 'Search',
+						'title'  => 'AI-powered search',
+						'desc'   => 'Algolia search suggests queries and products as the shopper types, with prices and RRP savings inline.',
+						'points' => array(
+							'Instant query suggestions',
+							'Product results with was, now and RRP pricing',
+							'Jump to all matching products',
+						),
+					),
+					array(
+						'image'  => 'assets/images/edisons/category-listing.jpg',
+						'group'  => 'Catalogue',
+						'title'  => 'Category listing',
+						'desc'   => 'Category pages with layered filters, campaign badges and long-form SEO content below the grid.',
+						'points' => array(
+							'Filters for price, type, brand, power and cutting width',
+							'Shop-by-subcategory carousel',
+							'Buying guide and FAQs for search',
+						),
+					),
+					array(
+						'image'  => 'assets/images/edisons/product.jpg',
+						'group'  => 'Catalogue',
+						'title'  => 'Product page',
+						'desc'   => 'Detailed product pages with gallery, pricing, offers, specifications, rich content and spare parts.',
+						'points' => array(
+							'Was, now and RRP pricing with promo codes',
+							'Specifications and rich feature sections',
+							'Related products, reviews and spare parts',
+						),
+					),
+					array(
+						'image'  => 'assets/images/edisons/mini-cart.jpg',
+						'group'  => 'Checkout',
+						'title'  => 'Mini cart',
+						'desc'   => 'Adding to cart opens a review drawer so shoppers can adjust quantity or go straight to checkout.',
+						'points' => array(
+							'Quantity and remove controls',
+							'Order total at a glance',
+							'Express PayPal checkout',
+						),
+					),
+					array(
+						'image'  => 'assets/images/edisons/cart.jpg',
+						'group'  => 'Checkout',
+						'title'  => 'Shopping cart',
+						'desc'   => 'The cart estimates delivery by postcode and offers free warehouse pickup before checkout.',
+						'points' => array(
+							'Postcode delivery estimate',
+							'Standard delivery or free pickup',
+							'GST shown in the order total',
+						),
+					),
+					array(
+						'image'  => 'assets/images/edisons/checkout.png',
+						'group'  => 'Checkout',
+						'title'  => 'Checkout',
+						'desc'   => 'A streamlined checkout that moves from cart to shipping to payment with the order summary alongside.',
+						'points' => array(
+							'Delivery or pickup selection',
+							'Shipping address capture',
+							'Persistent order summary',
+						),
+					),
+				),
+			),
 		),
 	);
 }

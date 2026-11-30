@@ -148,7 +148,7 @@ function voyage_customize_register( $wp_customize ) {
 		'voyage_phone',
 		array(
 			'label'       => __( 'Phone', 'nexs-voyage' ),
-			'description' => __( 'Shown as a call button in the header, menu and footer, and on the CV. Leave empty to hide it.', 'nexs-voyage' ),
+			'description' => __( 'Shown as a call button in the header and menu, and on the CV. Leave empty to hide it.', 'nexs-voyage' ),
 			'section'     => 'voyage',
 			'type'        => 'tel',
 		)
@@ -165,7 +165,7 @@ function voyage_customize_register( $wp_customize ) {
 		'voyage_linkedin',
 		array(
 			'label'       => __( 'LinkedIn URL', 'nexs-voyage' ),
-			'description' => __( 'Shown as a LinkedIn button in the header, menu and footer, and on the CV. Leave empty to hide it.', 'nexs-voyage' ),
+			'description' => __( 'Shown as a LinkedIn button in the header and menu, and on the CV. Leave empty to hide it.', 'nexs-voyage' ),
 			'section'     => 'voyage',
 			'type'        => 'url',
 		)

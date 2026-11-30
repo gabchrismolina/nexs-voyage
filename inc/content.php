@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Get one block of front-page content.
  *
- * @param string $key nav|hero|stats|stack|sections|project_filters|expertise|experience|projects.
+ * @param string $key nav|hero|stats|stack|sections|project_filters|expertise|experience|projects|reviews.
  * @return array
  */
 function voyage_content( $key ) {
@@ -48,6 +48,7 @@ function voyage_default_content() {
 			'expertise'      => __( 'Expertise', 'nexs-voyage' ),
 			'experience'     => __( 'Experience', 'nexs-voyage' ),
 			'work'           => __( 'Work', 'nexs-voyage' ),
+			'reviews'        => __( 'Reviews', 'nexs-voyage' ),
 		),
 
 		'hero'           => array(
@@ -87,6 +88,11 @@ function voyage_default_content() {
 				'eyebrow' => '03 — projects',
 				'title'   => "Projects I've worked on",
 				'intro'   => 'The problem, the build, and what changed.',
+			),
+			'reviews'        => array(
+				'eyebrow' => '04 — reviews',
+				'title'   => 'What clients say',
+				'intro'   => 'Feedback from the clients and teams I’ve shipped with.',
 			),
 		),
 
@@ -1178,6 +1184,28 @@ function voyage_default_content() {
 						),
 					),
 				),
+			),
+		),
+
+		// Review cards. avatar: theme path, attachment ID or URL (initials show when it's missing). url: link to the original review.
+		'reviews'        => array(
+			array(
+				'source' => 'WordPress.org · Tickera',
+				'title'  => 'Superior support',
+				'quote'  => 'The support I received from the representatives at Tickera (namely Igor and Gabriel) is far better than that of other plugins. You have to communicate by email, but once they get to your ticket (about a business day), they are on it! And problems are resolved quickly and efficiently. I’ll admit, there’s a good bit that I needed tweaked for my specific theme, but it was no problem for their team to handle. Tickera is now integrated beautifully with my website, and I’m sure if anything else arises in the future they’ll be there to help me out.',
+				'name'   => 'tipsyhues',
+				'role'   => 'Tickera user · WordPress.org review',
+				'avatar' => 'assets/images/reviews/tipsyhues.png',
+				'url'    => 'https://wordpress.org/support/topic/superior-support-13/',
+			),
+			array(
+				'source' => 'LinkedIn · Sharesource',
+				'title'  => 'Incredible and patient developer',
+				'quote'  => 'Beyond thrilled to finally launch Sharesource’s new website! This project has been a true labor of love, and I couldn’t be happier to have worked on it alongside the amazing Uyen (Karen) Pham, Belinda Vesey-Brown, Lois Shuttleworth and our incredible and patient developer, Gabriel Molina.',
+				'name'   => 'Janna Romano',
+				'role'   => 'Marketing Consultant · Sharesource',
+				'avatar' => 'assets/images/reviews/janna-romano.png',
+				'url'    => 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7077462287799762944/',
 			),
 		),
 	);

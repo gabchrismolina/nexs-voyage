@@ -127,6 +127,56 @@
 		} );
 	} );
 
+	/* ── reviews carousel ────────────────────────────────────────────── */
+	[].forEach.call( document.querySelectorAll( '[data-reviews]' ), function ( wrap ) {
+		var track = wrap.querySelector( '[data-reviews-track]' );
+		var controls = wrap.querySelector( '[data-reviews-controls]' );
+		var dots = [].slice.call( wrap.querySelectorAll( '[data-reviews-dot]' ) );
+		var cards = track ? [].slice.call( track.children ) : [];
+		if ( ! track || ! cards.length ) { return; }
+		var cur = 0;
+		var timer = 0;
+
+		function atEnd() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
+		function mark( i ) {
+			cur = i;
+			dots.forEach( function ( d, k ) {
+				if ( k === i ) { d.setAttribute( 'aria-current', 'true' ); } else { d.removeAttribute( 'aria-current' ); }
+			} );
+		}
+		function go( i ) {
+			var k = ( ( i % cards.length ) + cards.length ) % cards.length;
+			track.scrollTo( { left: cards[ k ].offsetLeft - cards[ 0 ].offsetLeft, behavior: motion ? 'smooth' : 'auto' } );
+			mark( k );
+		}
+		// Controls only matter when the cards overflow the row.
+		function fit() { if ( controls ) { controls.hidden = track.scrollWidth <= track.clientWidth + 4; } }
+
+		wrap.addEventListener( 'click', function ( event ) {
+			var dot = event.target.closest( '[data-reviews-dot]' );
+			var step = event.target.closest( '[data-reviews-step]' );
+			if ( dot ) { go( parseInt( dot.getAttribute( 'data-reviews-dot' ), 10 ) ); }
+			if ( step ) {
+				var dir = parseInt( step.getAttribute( 'data-reviews-step' ), 10 );
+				go( dir > 0 && atEnd() ? 0 : cur + dir );
+			}
+		} );
+		track.addEventListener( 'scroll', function () {
+			clearTimeout( timer );
+			timer = setTimeout( function () {
+				var best = 0;
+				var bd = Infinity;
+				cards.forEach( function ( c, i ) {
+					var d = Math.abs( c.offsetLeft - cards[ 0 ].offsetLeft - track.scrollLeft );
+					if ( d < bd ) { bd = d; best = i; }
+				} );
+				mark( atEnd() ? cards.length - 1 : best );
+			}, 80 );
+		}, { passive: true } );
+		fit();
+		window.addEventListener( 'resize', fit );
+	} );
+
 	/* ── project screenshot gallery + full-screen view ──────────────── */
 	[].forEach.call( document.querySelectorAll( '[data-gallery]' ), function ( g ) {
 		var panels = [].slice.call( g.querySelectorAll( '[data-gallery-shot]' ) );

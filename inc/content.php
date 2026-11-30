@@ -877,7 +877,7 @@ function voyage_default_content() {
 				'meta'       => 'e-commerce · retail',
 				'title'      => 'Edisons',
 				'summary'    => 'An e-commerce retailer specialising in machinery, tools, power equipment and outdoor equipment for residential, commercial and industrial use — built on Magento 2 with AI-powered product search.',
-				'tags'       => array( 'Magento 2', 'PHP', 'Algolia Search', 'RequireJS', 'jQuery' ),
+				'tags'       => array( 'Magento 2.4', 'PHP', 'MySQL', 'Algolia Search', 'RequireJS', 'jQuery', 'Bootstrap', 'Redis / Varnish', 'REST / GraphQL', 'RabbitMQ' ),
 				'highlights' => array(
 					array( 'title' => 'AI-powered search', 'text' => 'Algolia query suggestions and instant product results across the catalogue.' ),
 					array( 'title' => 'Large catalogue', 'text' => 'layered filters, subcategory carousels and SEO content on every category.' ),
@@ -969,6 +969,77 @@ function voyage_default_content() {
 						'desc'   => 'A streamlined checkout that moves from cart to shipping to payment with the order summary alongside.',
 						'points' => array(
 							'Delivery or pickup selection',
+							'Shipping address capture',
+							'Persistent order summary',
+						),
+					),
+				),
+			),
+			array(
+				'key'        => 'mytopia',
+				'kind'       => 'Magento 2 store',
+				'meta'       => 'e-commerce · retail',
+				'title'      => 'Mytopia',
+				'summary'    => 'A multi-category e-commerce retailer specialising in home, lifestyle, fitness, leisure and recreational products — built on Magento 2 with AI-powered product search.',
+				'tags'       => array( 'Magento 2.4', 'PHP', 'MySQL', 'Algolia Search', 'RequireJS', 'jQuery', 'Bootstrap', 'Redis / Varnish', 'REST / GraphQL', 'RabbitMQ' ),
+				'highlights' => array(
+					array( 'title' => 'AI-powered search', 'text' => 'Algolia query suggestions and instant product results across every department.' ),
+					array( 'title' => 'Multi-category catalogue', 'text' => 'layered filters, subcategory shortcuts and SEO content on each category.' ),
+					array( 'title' => 'Bundles & promotions', 'text' => 'add-accessory bundles, promo countdowns and was/now/RRP pricing.' ),
+					array( 'title' => 'Flexible delivery', 'text' => 'postcode estimates with on-demand, courier, standard and free pickup.' ),
+				),
+				'shots'      => array(
+					array(
+						'image'  => 'assets/images/mytopia/homepage.jpg',
+						'group'  => 'Storefront',
+						'title'  => 'Homepage',
+						'desc'   => 'A promotion-led homepage spanning home, lifestyle, fitness and leisure — campaigns, category shortcuts and curated product rails.',
+						'points' => array(
+							'Pick-up-and-save campaign banners',
+							'Category carousel and department deal tiles',
+							'What’s new and hot offers product rails',
+						),
+					),
+					array(
+						'image'  => 'assets/images/mytopia/category-listing.jpg',
+						'group'  => 'Catalogue',
+						'title'  => 'Category listing',
+						'desc'   => 'Large category pages with layered filters, shop-by-subcategory shortcuts and SEO content below the grid.',
+						'points' => array(
+							'Filters for price, type, brand, power and colour',
+							'Shop-by-category carousel',
+							'Paginated grid with campaign badges',
+						),
+					),
+					array(
+						'image'  => 'assets/images/mytopia/product.jpg',
+						'group'  => 'Catalogue',
+						'title'  => 'Product page',
+						'desc'   => 'Product pages with gallery, offers, bundled accessories, specifications, reviews and spare parts.',
+						'points' => array(
+							'Add-accessory bundles with a combined price',
+							'Promo code countdown and was/now/RRP pricing',
+							'Specs, reviews, spare parts and sticky add-to-cart',
+						),
+					),
+					array(
+						'image'  => 'assets/images/mytopia/cart.jpg',
+						'group'  => 'Checkout',
+						'title'  => 'Shopping cart',
+						'desc'   => 'The cart estimates delivery by postcode across standard, on-demand, courier and pickup options.',
+						'points' => array(
+							'On-demand afternoon and tonight delivery',
+							'Zoom2u courier and free warehouse pickup',
+							'GST shown in the order total',
+						),
+					),
+					array(
+						'image'  => 'assets/images/mytopia/checkout.png',
+						'group'  => 'Checkout',
+						'title'  => 'Checkout',
+						'desc'   => 'A streamlined checkout from cart to shipping to payment, with the order summary alongside.',
+						'points' => array(
+							'Next-day delivery windows or pickup',
 							'Shipping address capture',
 							'Persistent order summary',
 						),

@@ -99,7 +99,9 @@ body.v-cv-body {
 @media print {
   html, body.v-cv-body { background: #fff; }
   html { margin-top: 0 !important; }
-  #wpadminbar, .v-cv-toolbar { display: none !important; }
+  /* Print the CV sheet only: hides the toolbar, admin bar and anything a host or plugin injects
+     (e.g. the hosting provider's badge, cookie banners, chat bubbles). */
+  #wpadminbar, .v-cv-toolbar, body.v-cv-body > :not(.v-cv), html > :not(head):not(body) { display: none !important; }
   .v-cv { width: auto; margin: 0; padding: 0 0.5in; border-radius: 0; box-shadow: none; }
   .v-cv__frame { display: table; width: 100%; border-collapse: collapse; }
   .v-cv__frame > tbody { display: table-row-group; }

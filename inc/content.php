@@ -1209,12 +1209,11 @@ function voyage_default_content() {
 			),
 		),
 
-		// Printable CV (page template "CV"). Email and location come from the Customizer. **text** renders bold in skills.
+		// Printable CV (page template "CV"). Email, phone, LinkedIn and location come from the Customizer. **text** renders bold in skills.
 		'cv'             => array(
 			'name'     => 'Gabriel Molina',
-			'headline' => 'Software Engineer · PHP, WordPress, Magento, Laravel & AI Workflow Automation',
+			'headline' => 'Software Engineer · PHP, WordPress, Laravel & AI Workflow Automation',
 			'photo'    => 'assets/images/cv/gabriel-molina.png',
-			'linkedin' => 'https://www.linkedin.com/in/nexs-gabriel-molina/',
 			'summary'  => 'Software engineer with 10+ years building and maintaining production systems — custom WordPress plugins and themes, WooCommerce and Magento 2 stores, HubSpot websites, Laravel backends, API integrations and AI workflow automation. Long-term owner of a commercial WordPress ticketing platform, with recent work on AI voice agents and LLM tool-calling for BPO operations.',
 			'skills'   => array(
 				array( 'label' => 'Languages', 'text' => 'PHP, JavaScript, SQL, HTML, CSS' ),

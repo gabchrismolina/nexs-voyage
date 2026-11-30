@@ -139,13 +139,22 @@ img { max-width: 100%; }
 .v-menu__links a::after { content: "→"; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .v-menu__links a:hover,
 .v-menu__links .current-menu-item > a { background: var(--panel2); color: var(--ink); }
-.v-menu__cta {
-  margin-top: 6px; display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 14px;
-  background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 16px; text-decoration: none;
+/* LinkedIn / call / email buttons (header, menu, footer) */
+.v-contact {
+  width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+  display: grid; place-items: center; text-decoration: none; transition: filter .2s;
 }
-.v-menu__cta:hover { color: var(--accent-ink); filter: brightness(1.08); }
+.v-contact:hover, .v-footer a.v-contact:hover { color: var(--accent-ink); filter: brightness(1.08); }
+.v-nav__contact { display: flex; gap: 8px; align-items: center; }
+.v-nav__sep { width: 1px; height: 20px; background: var(--line); margin: 0 6px 0 4px; }
+.v-menu__contact { display: flex; gap: 6px; margin-top: 6px; }
+.v-menu__contact:empty { display: none; }
+.v-contact--menu { flex: 1; width: auto; height: auto; min-height: 52px; border-radius: 14px; }
+.v-footer__contact { display: flex; align-items: center; gap: 8px; }
+.v-footer__contact:empty { display: none; }
+.v-footer a.v-contact--footer { width: 36px; height: 36px; border-radius: 10px; color: var(--accent-ink); }
 @media (max-width: 899.98px) {
-  .v-nav > .v-nav__links, .v-nav__tools .v-btn--pill { display: none; }
+  .v-nav > .v-nav__links, .v-nav__contact { display: none; }
   .v-menu-toggle { display: grid; }
 }
 @media (min-width: 900px) { .v-menu { display: none; } }
@@ -405,7 +414,7 @@ img { max-width: 100%; }
 .v-footer__location { font-style: normal; display: flex; align-items: center; gap: 6px; }
 .v-footer__inner {
   padding: 24px var(--gutter);
-  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap;
   font-family: var(--font-mono); font-size: 12px; color: var(--muted);
 }
 .v-footer a { text-decoration: none; color: var(--muted); }

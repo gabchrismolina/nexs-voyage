@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VOYAGE_VERSION', '2.22.0' );
+define( 'VOYAGE_VERSION', '2.23.0' );
 define( 'VOYAGE_CV_TEMPLATE', 'page-templates/cv.php' );
 
 require get_template_directory() . '/inc/content.php';
@@ -143,6 +143,54 @@ function voyage_cv_url() {
 }
 
 /**
+ * tel: URL for a phone number as typed (keeps digits and a leading +).
+ *
+ * @param string $phone Phone number.
+ * @return string
+ */
+function voyage_tel_url( $phone ) {
+	$digits = preg_replace( '/[^\d+]/', '', (string) $phone );
+	return $digits ? 'tel:' . $digits : '';
+}
+
+/**
+ * LinkedIn / call / email icon buttons (each only when set in the Customizer).
+ *
+ * @param string $class     Class for each link (size variant).
+ * @param int    $icon_size Icon size in px.
+ * @return string Safe HTML, or '' when none are set.
+ */
+function voyage_contact_links( $class = 'v-contact', $icon_size = 15 ) {
+	$links = array();
+	if ( voyage_mod( 'linkedin' ) ) {
+		$links[] = array( voyage_mod( 'linkedin' ), 'linkedin', __( 'LinkedIn', 'nexs-voyage' ), true );
+	}
+	$tel = voyage_tel_url( voyage_mod( 'phone' ) );
+	if ( $tel ) {
+		/* translators: %s: phone number. */
+		$links[] = array( $tel, 'phone', sprintf( __( 'Call %s', 'nexs-voyage' ), voyage_mod( 'phone' ) ), false );
+	}
+	if ( voyage_mod( 'email' ) ) {
+		/* translators: %s: email address. */
+		$links[] = array( 'mailto:' . voyage_mod( 'email' ), 'mail', sprintf( __( 'Email %s', 'nexs-voyage' ), voyage_mod( 'email' ) ), false );
+	}
+	ob_start();
+	foreach ( $links as $link ) {
+		list( $href, $icon, $label, $external ) = $link;
+		printf(
+			'<a class="%1$s" href="%2$s" aria-label="%3$s" title="%3$s"%4$s>',
+			esc_attr( $class ),
+			esc_url( $href, array( 'http', 'https', 'mailto', 'tel' ) ),
+			esc_attr( $external ? $label . ' ' . __( '(opens in a new tab)', 'nexs-voyage' ) : $label ),
+			$external ? ' target="_blank" rel="noopener"' : ''
+		);
+		voyage_icon( $icon, $icon_size );
+		echo '</a>';
+	}
+	return (string) ob_get_clean();
+}
+
+/**
  * Escape text and turn **starred** parts into <strong>.
  *
  * @param string $text Plain text.
@@ -222,6 +270,8 @@ function voyage_icon( $name, $size = 18, $stroke = 1.75, $class = '' ) {
 		'brand'    => '<path d="m6 17 5-5-5-5"></path><path d="m13 17 5-5-5-5"></path>',
 		'arrow'    => '<path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>',
 		'pin'      => '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle>',
+		'linkedin' => '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle>',
+		'phone'    => '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>',
 		'mail'     => '<rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>',
 		'copy'     => '<rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>',
 		'download' => '<path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path>',

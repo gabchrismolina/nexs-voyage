@@ -45,8 +45,11 @@ $voyage_name     = $voyage_cv['name'] ?? get_bloginfo( 'name' );
 			<?php if ( $voyage_email ) : ?>
 				<a href="<?php echo esc_url( 'mailto:' . $voyage_email ); ?>"><?php echo esc_html( $voyage_email ); ?></a>
 			<?php endif; ?>
-			<?php if ( ! empty( $voyage_cv['linkedin'] ) ) : ?>
-				<a href="<?php echo esc_url( $voyage_cv['linkedin'] ); ?>"><?php echo esc_html( untrailingslashit( preg_replace( '#^https?://(www\.)?#', '', $voyage_cv['linkedin'] ) ) ); ?></a>
+			<?php if ( voyage_tel_url( voyage_mod( 'phone' ) ) ) : ?>
+				<a href="<?php echo esc_url( voyage_tel_url( voyage_mod( 'phone' ) ), array( 'tel' ) ); ?>"><?php echo esc_html( voyage_mod( 'phone' ) ); ?></a>
+			<?php endif; ?>
+			<?php if ( voyage_mod( 'linkedin' ) ) : ?>
+				<a href="<?php echo esc_url( voyage_mod( 'linkedin' ) ); ?>"><?php echo esc_html( untrailingslashit( preg_replace( '#^https?://(www\.)?#', '', voyage_mod( 'linkedin' ) ) ) ); ?></a>
 			<?php endif; ?>
 			<?php if ( $voyage_location ) : ?>
 				<span><?php echo esc_html( $voyage_location ); ?></span>

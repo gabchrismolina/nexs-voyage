@@ -19,6 +19,8 @@ function voyage_mod_defaults() {
 		'brand'         => 'nexs/origin',
 		'email'         => 'gabchrismolina@gmail.com',
 		'location'      => 'Davao, 8000, Philippines',
+		'phone'         => '+63 975 790 4332',
+		'linkedin'      => 'https://www.linkedin.com/in/nexs-gabriel-molina/',
 		'default_theme' => 'dark',
 		'motion'        => true,
 		'show_portrait' => true,
@@ -132,6 +134,40 @@ function voyage_customize_register( $wp_customize ) {
 				'dark'  => __( 'Dark', 'nexs-voyage' ),
 				'light' => __( 'Light', 'nexs-voyage' ),
 			),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'voyage_phone',
+		array(
+			'default'           => $defaults['phone'],
+			'sanitize_callback' => 'sanitize_text_field',
+		)
+	);
+	$wp_customize->add_control(
+		'voyage_phone',
+		array(
+			'label'       => __( 'Phone', 'nexs-voyage' ),
+			'description' => __( 'Shown as a call button in the header, menu and footer, and on the CV. Leave empty to hide it.', 'nexs-voyage' ),
+			'section'     => 'voyage',
+			'type'        => 'tel',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'voyage_linkedin',
+		array(
+			'default'           => $defaults['linkedin'],
+			'sanitize_callback' => 'esc_url_raw',
+		)
+	);
+	$wp_customize->add_control(
+		'voyage_linkedin',
+		array(
+			'label'       => __( 'LinkedIn URL', 'nexs-voyage' ),
+			'description' => __( 'Shown as a LinkedIn button in the header, menu and footer, and on the CV. Leave empty to hide it.', 'nexs-voyage' ),
+			'section'     => 'voyage',
+			'type'        => 'url',
 		)
 	);
 

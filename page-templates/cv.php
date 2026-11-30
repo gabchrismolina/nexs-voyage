@@ -41,7 +41,7 @@ $voyage_name     = $voyage_cv['name'] ?? get_bloginfo( 'name' );
 	<header class="v-cv__head">
 		<div class="v-cv__id">
 			<?php if ( $voyage_photo ) : ?>
-				<img class="v-cv__photo" src="<?php echo esc_url( $voyage_photo ); ?>" alt="<?php echo esc_attr( $voyage_name ); ?>" width="84" height="84">
+				<img class="v-cv__photo" src="<?php echo esc_url( $voyage_photo ); ?>" alt="<?php echo esc_attr( $voyage_name ); ?>" width="96" height="96">
 			<?php endif; ?>
 			<div class="v-cv__titles">
 				<h1><?php echo esc_html( $voyage_name ); ?></h1>

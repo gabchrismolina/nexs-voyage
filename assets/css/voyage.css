@@ -343,7 +343,8 @@ img { max-width: 100%; }
 .v-lightbox__img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 12px; box-shadow: 0 30px 80px -20px oklch(0 0 0 / 0.6); }
 
 /* ── footer ─────────────────────────────────────────────────────────── */
-.v-footer { border-top: 1px solid var(--line); }
+.v-footer { margin-top: 120px; border-top: 1px solid var(--line); }
+.v-footer__location { font-style: normal; display: flex; align-items: center; gap: 6px; }
 .v-footer__inner {
   padding: 24px var(--gutter);
   display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;

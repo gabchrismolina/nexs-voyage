@@ -18,6 +18,7 @@ function voyage_mod_defaults() {
 	return array(
 		'brand'         => 'nexs/origin',
 		'email'         => 'hello@nexsorigin.com',
+		'location'      => 'Davao, 8000, Philippines',
 		'default_theme' => 'dark',
 		'motion'        => true,
 		'show_portrait' => true,
@@ -93,6 +94,23 @@ function voyage_customize_register( $wp_customize ) {
 			'label'   => __( 'Contact email', 'nexs-voyage' ),
 			'section' => 'voyage',
 			'type'    => 'email',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'voyage_location',
+		array(
+			'default'           => $defaults['location'],
+			'sanitize_callback' => 'sanitize_text_field',
+		)
+	);
+	$wp_customize->add_control(
+		'voyage_location',
+		array(
+			'label'       => __( 'Location', 'nexs-voyage' ),
+			'description' => __( 'Shown in the footer with a map pin. Leave empty to hide it.', 'nexs-voyage' ),
+			'section'     => 'voyage',
+			'type'        => 'text',
 		)
 	);
 

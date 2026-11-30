@@ -62,8 +62,8 @@ function voyage_default_content() {
 		),
 
 		'stats'          => array(
-			array( 'value' => '10{+}', 'label' => 'years in production PHP' ),
-			array( 'value' => '3', 'label' => 'ecosystems: WP, Laravel, AI' ),
+			array( 'value' => '10{+}', 'label' => 'years as a software engineer' ),
+			array( 'value' => '4', 'label' => 'core stacks: WordPress, Magento, Laravel, AI' ),
 		),
 
 		// Scrolling strip under the hero.

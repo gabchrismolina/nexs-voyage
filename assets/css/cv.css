@@ -38,6 +38,10 @@ body.v-cv-body {
 .v-cv-toolbar__print:hover { filter: brightness(1.05); }
 .v-cv-toolbar__print svg { flex: none; }
 
+/* print frame (see page-templates/cv.php): a plain block on screen */
+.v-cv__frame, .v-cv__frame > tbody, .v-cv__frame > tbody > tr, .v-cv__frame > tbody > tr > td { display: block; margin: 0; padding: 0; border: 0; }
+.v-cv__space { display: none; }
+
 /* sheet */
 .v-cv {
   width: min(100% - 32px, 8.5in); margin: 32px auto 48px; padding: 0.5in; background: #fff; border-radius: 6px;
@@ -91,11 +95,21 @@ body.v-cv-body {
 }
 
 /* print / Save as PDF */
-@page { size: letter; margin: 0.5in; }
+/* Zero page margins leave the browser no room for its header/footer (date, title, URL, page numbers).
+   The side margin is padding on the sheet; the top/bottom margin comes from the thead/tfoot spacers,
+   which browsers repeat on every printed page. */
+@page { size: letter; margin: 0; }
 @media print {
   html, body.v-cv-body { background: #fff; }
   html { margin-top: 0 !important; }
   #wpadminbar, .v-cv-toolbar { display: none !important; }
-  .v-cv { width: auto; margin: 0; padding: 0; border-radius: 0; box-shadow: none; }
+  .v-cv { width: auto; margin: 0; padding: 0 0.5in; border-radius: 0; box-shadow: none; }
+  .v-cv__frame { display: table; width: 100%; border-collapse: collapse; }
+  .v-cv__frame > tbody { display: table-row-group; }
+  .v-cv__frame > tbody > tr { display: table-row; }
+  .v-cv__frame > tbody > tr > td { display: table-cell; }
+  thead.v-cv__space { display: table-header-group; }
+  tfoot.v-cv__space { display: table-footer-group; }
+  .v-cv__space td { height: 0.5in; padding: 0; }
   .v-cv-body a { color: var(--cv-accent-text); }
 }

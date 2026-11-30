@@ -29,6 +29,15 @@ $voyage_name     = $voyage_cv['name'] ?? get_bloginfo( 'name' );
 </div>
 
 <main class="v-cv">
+	<?php
+	// Print layout: the page prints with zero margins so the browser has no room for its own header/footer
+	// (date, title, URL, page numbers). The repeating thead/tfoot spacers give every printed page its top
+	// and bottom margin instead; on screen they are hidden and the table behaves like a plain block.
+	?>
+	<table class="v-cv__frame" role="presentation">
+		<thead class="v-cv__space" aria-hidden="true"><tr><td></td></tr></thead>
+		<tfoot class="v-cv__space" aria-hidden="true"><tr><td></td></tr></tfoot>
+		<tbody><tr><td>
 	<header class="v-cv__head">
 		<div class="v-cv__id">
 			<?php if ( $voyage_photo ) : ?>
@@ -108,6 +117,8 @@ $voyage_name     = $voyage_cv['name'] ?? get_bloginfo( 'name' );
 			</div>
 		</section>
 	<?php endif; ?>
+		</td></tr></tbody>
+	</table>
 </main>
 
 <?php wp_footer(); ?>

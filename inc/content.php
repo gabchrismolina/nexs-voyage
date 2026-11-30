@@ -740,6 +740,121 @@ function voyage_default_content() {
 					),
 				),
 			),
+			array(
+				'key'        => 'voiceai',
+				'kind'       => 'AI workflow automation',
+				'meta'       => 'voice ai · bpo · 2026',
+				'title'      => 'Inbound AI Voice Agent for BPO',
+				'summary'    => 'Inbound call automation for a BPO handling many home-service brands. Every brand’s calls reach an AI agent that books appointments, answers from configured FAQs and knowledge-base documents, and escalates to a live agent — delivered on ConnexAI’s drag-and-drop CRM (Athena) and built from scratch on Twilio ConversationRelay.',
+				'tags'       => array( 'ConnexAI', 'Twilio ConversationRelay', 'Node.js', 'WebSockets', 'LangChain', 'LangGraph', 'Deepgram Flux', 'ElevenLabs', 'Google Calendar', 'GoHighLevel', 'Service Minder', 'Google Address Validation' ),
+				'highlights' => array(
+					array( 'title' => 'Athena on ConnexAI', 'text' => 'drag-and-drop journeys for booking, FAQ answers and human escalation, tracked in the CRM.' ),
+					array( 'title' => 'Custom Twilio voice stack', 'text' => 'a Node WebSocket server with LangChain and LangGraph orchestrating the LLM and tools.' ),
+					array( 'title' => 'Real-time speech', 'text' => 'Deepgram Flux speech-to-text and ElevenLabs text-to-speech through ConversationRelay.' ),
+					array( 'title' => 'Booking & validation', 'text' => 'Google Calendar, GoHighLevel and Service Minder, with addresses checked by Google Address Validation.' ),
+				),
+				'shots'      => array(
+					array(
+						'image'  => 'assets/images/voice-ai/agent-journey.png',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Brand agent journey',
+						'desc'   => 'Each brand gets its own Athena agent and main journey — instructions, reusable tools and actions wired into one drag-and-drop flow.',
+						'points' => array(
+							'Per-brand agent persona and receptionist role',
+							'Reusable tools: capture_contact, lead_questions, tool_trigger',
+							'Actions such as transfer_to_human and not_interested',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/main-flow.png',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Main call flow',
+						'desc'   => 'The routing behind every inbound call, from caller lookup to the outcome it ends on.',
+						'points' => array(
+							'Checks for an existing appointment and SMS context first',
+							'Agent intents branch to booking, cancellation, escalation and out-of-service',
+							'Every path ends on a tagged result for reporting',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/out-of-coverage.jpg',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Out-of-coverage handling',
+						'desc'   => 'When the address falls outside the service area, Athena offers a live agent instead of a dead end.',
+						'points' => array(
+							'Validated address and ZIP drive the coverage branch',
+							'Transfers or ends politely based on the caller’s choice',
+							'Result tags record why the call ended',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/escalation.png',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Existing appointments & escalation',
+						'desc'   => 'Callers with a booking can reschedule, cancel or reach a person — each handled as its own journey.',
+						'points' => array(
+							'Reschedule hands off to the booking journey',
+							'Cancellation is confirmed before it runs',
+							'Human agent escalation as a reusable journey',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/disposition.jpg',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Disposition workflow',
+						'desc'   => 'After each call, the outcome is dispositioned and synced back to the CRM automatically.',
+						'points' => array(
+							'Success, reschedule, cancellation, voicemail and not-interested branches',
+							'Transcript and conversation messages saved to the contact',
+							'SMS follow-ups and CRM updates per outcome',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/testing-recap.png',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Booking recap test',
+						'desc'   => 'The test console runs the flow end to end and finishes with a recap the caller can correct.',
+						'points' => array(
+							'Service, date, time and validated address read back',
+							'SMS preference recorded',
+							'Contact updated in the CRM',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/call-history.jpg',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Call history dashboard',
+						'desc'   => 'The CRM dashboard tracks every conversation per brand — results, journeys and durations.',
+						'points' => array(
+							'Top results and journeys by share of calls',
+							'Conversation log with result and timestamps',
+							'Filter by brand and environment',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/operator-dashboard.png',
+						'group'  => 'Twilio ConversationRelay',
+						'title'  => 'Voice agent operator',
+						'desc'   => 'A live operator view for the custom Twilio agent — every turn, tool call and cost as it happens.',
+						'points' => array(
+							'Duration, turns, tokens and first-word latency',
+							'Tool calls with status and timing',
+							'Estimated Twilio and LLM cost per call',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/brand-agent-setup.jpg',
+						'group'  => 'Twilio ConversationRelay',
+						'title'  => 'Brand voice agent setup',
+						'desc'   => 'Admins configure each brand’s agent — voice, greeting, instructions and booking rules — then test and publish.',
+						'points' => array(
+							'ElevenLabs voices with preview samples',
+							'Contact fields, pre-booking and intake questions',
+							'Offering-dates rules with a live call-flow summary',
+						),
+					),
+				),
+			),
 		),
 	);
 }

@@ -49,7 +49,7 @@ $voyage_first = $voyage_shots ? $voyage_shots[0] : null;
 			</div>
 			<h3 class="v-project__title"><?php echo esc_html( $voyage_project['title'] ); ?></h3>
 			<?php if ( ! empty( $voyage_project['summary'] ) ) : ?>
-				<p class="v-project__summary"><?php echo esc_html( $voyage_project['summary'] ); ?></p>
+				<p class="v-project__summary"><?php echo esc_html( $voyage_project['summary'] ); ?><?php if ( ! empty( $voyage_project['video'] ) ) : ?> <a class="v-project__video" href="<?php echo esc_url( $voyage_project['video'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Watch the walkthrough on YouTube', 'nexs-voyage' ); ?> ↗<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'nexs-voyage' ); ?></span></a><?php endif; ?></p>
 			<?php endif; ?>
 			<?php if ( ! empty( $voyage_project['tags'] ) ) : ?>
 				<div class="v-chips">

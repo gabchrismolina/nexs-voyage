@@ -1091,6 +1091,7 @@ function voyage_default_content() {
 				'kind'       => 'HubSpot website',
 				'meta'       => 'corporate · workforce solutions',
 				'title'      => 'Sharesource',
+				'video'      => 'https://www.youtube.com/watch?v=6S1FI-eA548',
 				'summary'    => 'A corporate service website built from scratch on HubSpot for an ethical offshoring company — showcasing global talent recruitment and remote workforce solutions, from recruitment and candidate screening to onboarding, employee management, professional development and operational support.',
 				'tags'       => array( 'HubSpot CMS', 'HubL', 'Custom modules', 'HubSpot Forms', 'JavaScript', 'jQuery', 'HTML / CSS' ),
 				'highlights' => array(

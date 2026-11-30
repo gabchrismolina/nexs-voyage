@@ -281,7 +281,7 @@ img { max-width: 100%; }
 .v-filter:hover { border-color: var(--accent); }
 .v-filter[aria-pressed="true"] { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
 .v-filter__count { font-family: var(--font-mono); font-size: 11px; opacity: .7; }
-.v-projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 16px; align-items: stretch; }
+.v-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr)); gap: 16px; align-items: stretch; }
 .v-project { min-width: 0; display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0; border: 1px solid var(--line); border-radius: 24px; background: var(--panel); overflow: hidden; }
 .v-project[hidden] { display: none; }
 .v-project__intro { display: flex; flex-direction: column; gap: 24px; padding: clamp(24px, 3vw, 36px); border-bottom: 1px solid var(--line); }

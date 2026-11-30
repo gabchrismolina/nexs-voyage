@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Get one block of front-page content.
  *
- * @param string $key nav|hero|stats|stack|sections|expertise|experience|projects.
+ * @param string $key nav|hero|stats|stack|sections|project_filters|expertise|experience|projects.
  * @return array
  */
 function voyage_content( $key ) {
@@ -85,6 +85,14 @@ function voyage_default_content() {
 				'title'   => "Projects I've worked on",
 				'intro'   => 'The problem, the build, and what changed.',
 			),
+		),
+
+		// Filter buttons above the projects. A project matches when its 'kind' is in 'kinds'; no 'kinds' = show all.
+		'project_filters' => array(
+			array( 'key' => 'all', 'label' => __( 'All', 'nexs-voyage' ) ),
+			array( 'key' => 'wp', 'label' => __( 'WordPress plugins', 'nexs-voyage' ), 'kinds' => array( 'WordPress plugin' ) ),
+			array( 'key' => 'ai', 'label' => __( 'Automation', 'nexs-voyage' ), 'kinds' => array( 'AI workflow automation', 'Workflow automation' ) ),
+			array( 'key' => 'magento', 'label' => __( 'Magento stores', 'nexs-voyage' ), 'kinds' => array( 'Magento 2 store' ) ),
 		),
 
 		// icon: plug|cart|server|workflow|sparkles|shield. featured: highlighted card with a "focus" badge.
@@ -746,12 +754,12 @@ function voyage_default_content() {
 				'meta'       => 'voice ai · bpo · 2026',
 				'title'      => 'Athena — Inbound AI Voice Agent for BPO',
 				'summary'    => 'Inbound call automation for a BPO handling many home-service brands. Every brand’s calls reach an AI agent that books appointments, answers from configured FAQs and knowledge-base documents, and escalates to a live agent — built on ConnexAI’s drag-and-drop CRM workflows, with every call tracked in its dashboard.',
-				'tags'       => array( 'ConnexAI', 'Athena AI Agent', 'Drag-and-drop workflows', 'CRM', 'Google Calendar', 'GoHighLevel', 'Service Minder', 'Google Address Validation' ),
+				'tags'       => array( 'ConnexAI', 'Athena AI Agent', 'Drag-and-drop workflows', 'CRM', 'Laravel API', 'PHP', 'Google Calendar', 'GoHighLevel', 'Service Minder', 'Google Address Validation' ),
 				'highlights' => array(
 					array( 'title' => 'Drag-and-drop journeys', 'text' => 'booking, cancellation, rescheduling and out-of-coverage flows per brand.' ),
 					array( 'title' => 'FAQ & knowledge base', 'text' => 'Athena answers from each brand’s configured FAQs and documents.' ),
 					array( 'title' => 'Live-agent escalation', 'text' => 'transfers to a person or queue, with every outcome dispositioned in the CRM.' ),
-					array( 'title' => 'Booking & validation', 'text' => 'Google Calendar, GoHighLevel and Service Minder, with addresses checked by Google Address Validation.' ),
+					array( 'title' => 'Laravel API backend', 'text' => 'endpoints for calendar availability, booking to Google Calendar, GoHighLevel and Service Minder, saving contacts and Google address validation.' ),
 				),
 				'shots'      => array(
 					array(
@@ -838,12 +846,13 @@ function voyage_default_content() {
 				'kind'       => 'AI workflow automation',
 				'meta'       => 'voice ai · custom build · 2026',
 				'title'      => 'Twilio ConversationRelay Voice Agent',
-				'summary'    => 'A from-scratch inbound voice agent for the same BPO brands. Twilio ConversationRelay streams each call to a Node WebSocket server, where LangChain and LangGraph drive the LLM and its tools to book appointments, answer questions and hand off to a live agent.',
-				'tags'       => array( 'Twilio ConversationRelay', 'Node.js', 'WebSockets', 'LangChain', 'LangGraph', 'Claude', 'Deepgram Flux', 'ElevenLabs', 'Google Address Validation' ),
+				'summary'    => 'A from-scratch inbound voice agent for the same BPO brands. Twilio ConversationRelay streams each call to a Node WebSocket server, where LangChain and LangGraph drive the LLM and its tools — backed by Laravel runtime endpoints — to book appointments, answer questions and hand off to a live agent.',
+				'tags'       => array( 'Twilio ConversationRelay', 'Node.js', 'WebSockets', 'LangChain', 'LangGraph', 'Claude', 'Deepgram Flux', 'ElevenLabs', 'Laravel runtime endpoints', 'PHP', 'Google Calendar', 'Google Address Validation' ),
 				'highlights' => array(
 					array( 'title' => 'Custom voice stack', 'text' => 'a Node WebSocket server connecting Twilio calls to the LLM in real time.' ),
 					array( 'title' => 'LangChain & LangGraph', 'text' => 'agent graph handling conversation state, tools and booking steps.' ),
 					array( 'title' => 'Real-time speech', 'text' => 'Deepgram Flux speech-to-text and ElevenLabs text-to-speech through ConversationRelay.' ),
+					array( 'title' => 'Laravel runtime endpoints', 'text' => 'agent tools call runtime endpoints that reuse the Laravel API’s methods to check availability, book to Google Calendar and save contact details.' ),
 					array( 'title' => 'Operator visibility', 'text' => 'live turns, tool calls, latency and per-call cost, plus per-brand agent setup.' ),
 				),
 				'shots'      => array(
@@ -1042,6 +1051,33 @@ function voyage_default_content() {
 							'Next-day delivery windows or pickup',
 							'Shipping address capture',
 							'Persistent order summary',
+						),
+					),
+				),
+			),
+			array(
+				'key'        => 'n8n',
+				'kind'       => 'Workflow automation',
+				'meta'       => 'bookkeeping · n8n',
+				'title'      => 'Drive Expense Sync',
+				'summary'    => 'An n8n workflow that finds invoice PDFs and images in nested Google Drive folders, reads bookkeeping data from structured filenames, and keeps a Google Sheets expense ledger in sync — without duplicates, with every write verified and logged.',
+				'tags'       => array( 'n8n', 'Google Drive API', 'Google Sheets API', 'OAuth2', 'JavaScript' ),
+				'highlights' => array(
+					array( 'title' => 'Filename parsing', 'text' => 'company, TIN, date, invoice number and amount validated from each file name.' ),
+					array( 'title' => 'Duplicate prevention', 'text' => 'TIN + invoice number matching, with optional Business Registry enrichment.' ),
+					array( 'title' => 'Verified writes', 'text' => 'inserted rows are read back before a success is logged to the audit sheet.' ),
+					array( 'title' => 'Safe removal sync', 'text' => 'expenses missing from Drive are deleted, with bulk-deletion safeguards and verification.' ),
+				),
+				'shots'      => array(
+					array(
+						'image'  => 'assets/images/n8n/workflow.png',
+						'group'  => 'n8n workflow',
+						'title'  => 'Invoice to Spreadsheet',
+						'desc'   => 'The full sync: discover invoices in Drive, parse and validate each filename, insert or skip, verify every write, and remove expenses whose invoices are gone.',
+						'points' => array(
+							'Year → month → invoice folder discovery in Google Drive',
+							'Insert, duplicate-skip and review-exception branches',
+							'Read-back verification with audit and exception logs',
 						),
 					),
 				),

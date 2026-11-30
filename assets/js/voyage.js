@@ -72,6 +72,22 @@
 		} );
 	}
 
+	/* ── project filters ─────────────────────────────────────────────── */
+	[].forEach.call( document.querySelectorAll( '[data-project-filters]' ), function ( bar ) {
+		var section = bar.closest( 'section' ) || document;
+		var buttons = [].slice.call( bar.querySelectorAll( '[data-project-filter]' ) );
+		var cards = [].slice.call( section.querySelectorAll( '[data-filters]' ) );
+		bar.addEventListener( 'click', function ( event ) {
+			var btn = event.target.closest( '[data-project-filter]' );
+			if ( ! btn ) { return; }
+			var key = btn.getAttribute( 'data-project-filter' );
+			buttons.forEach( function ( b ) { b.setAttribute( 'aria-pressed', b === btn ? 'true' : 'false' ); } );
+			cards.forEach( function ( card ) {
+				card.hidden = ( ' ' + card.getAttribute( 'data-filters' ) + ' ' ).indexOf( ' ' + key + ' ' ) < 0;
+			} );
+		} );
+	} );
+
 	/* ── project screenshot gallery + full-screen view ──────────────── */
 	[].forEach.call( document.querySelectorAll( '[data-gallery]' ), function ( g ) {
 		var panels = [].slice.call( g.querySelectorAll( '[data-gallery-shot]' ) );

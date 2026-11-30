@@ -33,7 +33,7 @@ foreach ( (array) ( $voyage_project['shots'] ?? array() ) as $voyage_shot ) {
 $voyage_total = sprintf( '%02d', count( $voyage_shots ) );
 $voyage_first = $voyage_shots ? $voyage_shots[0] : null;
 ?>
-<article class="v-project" data-reveal>
+<article class="v-project" data-reveal<?php echo empty( $args['filters'] ) ? '' : ' data-filters="' . esc_attr( implode( ' ', (array) $args['filters'] ) ) . '"'; ?>>
 	<div class="v-project__intro">
 		<div class="v-project__main">
 			<div class="v-project__badges">

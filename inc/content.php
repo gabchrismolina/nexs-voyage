@@ -755,17 +755,6 @@ function voyage_default_content() {
 				),
 				'shots'      => array(
 					array(
-						'image'  => 'assets/images/voice-ai/agent-journey.png',
-						'group'  => 'ConnexAI · Athena',
-						'title'  => 'Brand agent journey',
-						'desc'   => 'Each brand gets its own Athena agent and main journey — instructions, reusable tools and actions wired into one drag-and-drop flow.',
-						'points' => array(
-							'Per-brand agent persona and receptionist role',
-							'Reusable tools: capture_contact, lead_questions, tool_trigger',
-							'Actions such as transfer_to_human and not_interested',
-						),
-					),
-					array(
 						'image'  => 'assets/images/voice-ai/main-flow.png',
 						'group'  => 'ConnexAI · Athena',
 						'title'  => 'Main call flow',
@@ -774,6 +763,17 @@ function voyage_default_content() {
 							'Checks for an existing appointment and SMS context first',
 							'Agent intents branch to booking, cancellation, escalation and out-of-service',
 							'Every path ends on a tagged result for reporting',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/agent-journey.png',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Brand agent journey',
+						'desc'   => 'Each brand gets its own Athena agent and main journey — instructions, reusable tools and actions wired into one drag-and-drop flow.',
+						'points' => array(
+							'Per-brand agent persona and receptionist role',
+							'Reusable tools: capture_contact, lead_questions, tool_trigger',
+							'Actions such as transfer_to_human and not_interested',
 						),
 					),
 					array(

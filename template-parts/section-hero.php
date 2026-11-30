@@ -12,7 +12,15 @@ $voyage_stats = voyage_content( 'stats' );
 	<div class="v-hero__glow" aria-hidden="true"></div>
 	<div class="v-hero__grid">
 		<div class="v-hero__main v-dots" data-reveal>
-			<div class="v-prompt"><span class="v-accent"><?php echo esc_html( $voyage_hero['prompt'] ); ?></span> $ <?php echo esc_html( $voyage_hero['command'] ); ?><span class="v-cursor" aria-hidden="true"></span></div>
+			<div class="v-prompt" data-terminal>
+				<span class="v-prompt__line" aria-hidden="true"><span class="v-accent"><?php echo esc_html( $voyage_hero['prompt'] ); ?></span> $ <span data-term-cmd><?php echo esc_html( $voyage_hero['command'] ); ?></span><span class="v-cursor" data-term-cursor="cmd" hidden></span></span>
+				<?php if ( ! empty( $voyage_hero['name'] ) ) : ?>
+					<span class="v-prompt__out" aria-hidden="true"><span data-term-name><?php echo esc_html( $voyage_hero['name'] ); ?></span><span class="v-muted" data-term-role><?php echo esc_html( empty( $voyage_hero['role'] ) ? '' : ' · ' . $voyage_hero['role'] ); ?></span><span class="v-cursor" data-term-cursor="out"></span></span>
+					<span class="screen-reader-text"><?php echo esc_html( $voyage_hero['command'] . ': ' . $voyage_hero['name'] . ( empty( $voyage_hero['role'] ) ? '' : ', ' . $voyage_hero['role'] ) ); ?></span>
+				<?php else : ?>
+					<span class="screen-reader-text"><?php echo esc_html( $voyage_hero['prompt'] . ' $ ' . $voyage_hero['command'] ); ?></span>
+				<?php endif; ?>
+			</div>
 			<h1 class="v-hero__title"><?php echo voyage_accent( $voyage_hero['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></h1>
 			<p class="v-hero__lede"><?php echo esc_html( $voyage_hero['lede'] ); ?></p>
 			<div class="v-actions">

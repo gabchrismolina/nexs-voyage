@@ -169,8 +169,10 @@ img { max-width: 100%; }
 }
 .v-hero__grid { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 16px; }
 .v-hero__main { flex: 1 1 640px; min-width: 0; padding: clamp(28px, 4vw, 52px); border-radius: 24px; display: flex; flex-direction: column; gap: 28px; }
-.v-prompt { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
-.v-cursor { display: inline-block; width: 8px; height: 15px; background: var(--accent); margin-left: 6px; vertical-align: -2px; }
+.v-prompt { font-family: var(--font-mono); font-size: 13px; line-height: 1.7; color: var(--muted); display: flex; flex-direction: column; }
+.v-prompt__out { color: var(--ink); min-height: 1.7em; white-space: pre; }
+.v-cursor[hidden] { display: none; }
+.v-cursor { display: inline-block; width: 8px; height: 15px; background: var(--accent); margin-left: 2px; vertical-align: -2px; }
 .v-hero__title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(40px, 5.6vw, 76px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
 .v-hero .v-actions .v-btn { font-family: var(--font-body); font-weight: 400; }
 .v-hero__lede { margin: 0; max-width: 560px; font-size: 18px; color: var(--muted); text-wrap: pretty; }

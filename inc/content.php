@@ -53,8 +53,11 @@ function voyage_default_content() {
 		'hero'           => array(
 			'prompt'      => '~/nexs-origin',
 			'command'     => 'whoami',
+			// Typed out under the command: name in full colour, then the role.
+			'name'        => 'Gabriel Molina',
+			'role'        => 'Software Engineer',
 			'title'       => 'I engineer {PHP, WordPress & AI} systems businesses run on every day.',
-			'lede'        => 'Over a decade of custom plugins and themes, WooCommerce, Laravel backends, API integrations and AI workflow automation — shipped and maintained in production.',
+			'lede'        => 'Over a decade of custom plugins and themes, WooCommerce and Magento 2 stores, Laravel backends, API integrations and AI workflow automation — shipped and maintained in production.',
 			'primary'     => 'Start a project',
 			'secondary'   => 'View projects',
 			'visual_chip' => 'ai workflow · running',

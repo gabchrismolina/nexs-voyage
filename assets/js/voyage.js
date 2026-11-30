@@ -72,6 +72,45 @@
 		} );
 	}
 
+	/* ── hero terminal: type the command, then the output ─────────────── */
+	var term = document.querySelector( '[data-terminal]' );
+	if ( term && motion ) {
+		var tCmd = term.querySelector( '[data-term-cmd]' );
+		var tName = term.querySelector( '[data-term-name]' );
+		var tRole = term.querySelector( '[data-term-role]' );
+		var curCmd = term.querySelector( '[data-term-cursor="cmd"]' );
+		var curOut = term.querySelector( '[data-term-cursor="out"]' );
+		var cmdText = tCmd ? tCmd.textContent : '';
+		var nameText = tName ? tName.textContent : '';
+		var roleText = tRole ? tRole.textContent : '';
+		var outText = nameText + roleText;
+		var at = function ( ms, fn ) { setTimeout( fn, ms ); };
+		var t = 700;
+		if ( tCmd ) { tCmd.textContent = ''; }
+		if ( tName ) { tName.textContent = ''; }
+		if ( tRole ) { tRole.textContent = ''; }
+		if ( curCmd ) { curCmd.hidden = false; }
+		if ( curOut ) { curOut.hidden = true; }
+		cmdText.split( '' ).forEach( function ( c, i ) {
+			t += 90 + Math.random() * 70;
+			at( t, function () { tCmd.textContent = cmdText.slice( 0, i + 1 ); } );
+		} );
+		t += 520;
+		at( t, function () {
+			if ( curCmd ) { curCmd.hidden = true; }
+			if ( curOut ) { curOut.hidden = false; }
+		} );
+		t += 260;
+		outText.split( '' ).forEach( function ( c, i ) {
+			t += 28 + Math.random() * 30;
+			at( t, function () {
+				var shown = outText.slice( 0, i + 1 );
+				if ( tName ) { tName.textContent = shown.slice( 0, nameText.length ); }
+				if ( tRole ) { tRole.textContent = shown.slice( nameText.length ); }
+			} );
+		} );
+	}
+
 	/* ── project filters ─────────────────────────────────────────────── */
 	[].forEach.call( document.querySelectorAll( '[data-project-filters]' ), function ( bar ) {
 		var section = bar.closest( 'section' ) || document;

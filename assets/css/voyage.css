@@ -46,6 +46,9 @@ html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
 /* iOS Safari can still pan sideways past html's clip; clip the page wrappers too below 960px
    (nothing inside them is sticky at these widths — .v-exp__intro only sticks from 960px). */
 @media (max-width: 959.98px) { .v-main, .v-footer { overflow-x: hidden; } }
+/* Absolutely positioned descendants (e.g. .screen-reader-text) escape an overflow clip unless the clipping
+   box is also their containing block — so make the page wrappers positioned. */
+.v-main, .v-footer { position: relative; }
 *, *::before, *::after { box-sizing: border-box; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
@@ -370,6 +373,7 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 
 /* ── reviews ────────────────────────────────────────────────────────── */
 .v-reviews__track {
+  position: relative; /* keeps hidden screen-reader text in off-screen cards inside the scroll box */
   display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   padding: 4px 2px 8px; margin: -4px -2px 0; outline-offset: 4px;
 }

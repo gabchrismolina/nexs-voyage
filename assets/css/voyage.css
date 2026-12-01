@@ -43,6 +43,9 @@
 /* ── base ───────────────────────────────────────────────────────────── */
 html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
 @supports (overflow: clip) { html { overflow-x: clip; } } /* clip: no sideways scroll, and sticky elements keep working */
+/* iOS Safari can still pan sideways past html's clip; clip the page wrappers too below 960px
+   (nothing inside them is sticky at these widths — .v-exp__intro only sticks from 960px). */
+@media (max-width: 959.98px) { .v-main, .v-footer { overflow-x: hidden; } }
 *, *::before, *::after { box-sizing: border-box; }
 body {
   margin: 0; background: var(--bg); color: var(--ink);

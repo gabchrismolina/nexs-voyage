@@ -1207,6 +1207,15 @@ function voyage_default_content() {
 				'avatar' => 'assets/images/reviews/janna-romano.png',
 				'url'    => 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7077462287799762944/',
 			),
+			array(
+				'source' => 'LinkedIn · Recommendation',
+				'title'  => 'Talented, adaptable and forward-thinking',
+				'quote'  => 'I had the pleasure of working with Gabriel as a fellow software developer and AI developer. He is a dedicated and collaborative teammate with a strong passion for technology and problem-solving. I appreciate his ability to approach challenges, explore innovative solutions, and contribute ideas, particularly in software and AI development. He is always willing to collaborate, share knowledge, and work toward delivering quality results. I genuinely enjoyed working alongside him and would highly recommend Gabriel to any team looking for a talented, adaptable, and forward-thinking software and AI developer.',
+				'name'   => 'Angel Jumawan',
+				'role'   => 'Full Stack Developer & AI Developer',
+				'avatar' => 'assets/images/reviews/angel-jumawan.png',
+				'url'    => 'https://www.linkedin.com/in/nexs-gabriel-molina/',
+			),
 		),
 
 		// Printable CV (page template "CV"). Email, phone, LinkedIn and location come from the Customizer. **text** renders bold in skills.

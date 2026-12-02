@@ -91,7 +91,7 @@ function voyage_default_content() {
 			),
 			'reviews'        => array(
 				'eyebrow' => '04 — reviews',
-				'title'   => 'What clients say',
+				'title'   => 'What clients & teams say',
 				'intro'   => 'Feedback from the clients and teams I’ve shipped with.',
 			),
 		),

@@ -1225,6 +1225,15 @@ function voyage_default_content() {
 				'avatar' => 'assets/images/reviews/eric-red-polido.png',
 				'url'    => 'https://www.linkedin.com/in/nexs-gabriel-molina/',
 			),
+			array(
+				'source' => 'LinkedIn · Recommendation',
+				'title'  => 'An invaluable asset across the full stack',
+				'quote'  => 'Having partnered with Gabriel on a site development project with integrated SEO capabilities, I highly endorse his technical versatility across the full stack. Gabriel brings a disciplined, proactive approach to every project—planning thoroughly and fulfilling contract commitments early. His dedication to exceeding client expectations and mastering complex frontend and backend requirements makes him an invaluable asset.',
+				'name'   => 'Jhonsent Marilao',
+				'role'   => 'Senior Full-Stack Web Developer · WordPress & Technical SEO Specialist',
+				'avatar' => 'assets/images/reviews/jhonsent-marilao.png',
+				'url'    => 'https://www.linkedin.com/in/nexs-gabriel-molina/',
+			),
 		),
 
 		// Printable CV (page template "CV"). Email, phone, LinkedIn and location come from the Customizer. **text** renders bold in skills.

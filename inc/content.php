@@ -47,7 +47,7 @@ function voyage_default_content() {
 		'nav'            => array(
 			'expertise'      => __( 'Expertise', 'nexs-voyage' ),
 			'experience'     => __( 'Experience', 'nexs-voyage' ),
-			'work'           => __( 'Work', 'nexs-voyage' ),
+			'work'           => __( 'Projects', 'nexs-voyage' ),
 			'reviews'        => __( 'Reviews', 'nexs-voyage' ),
 		),
 
@@ -59,7 +59,7 @@ function voyage_default_content() {
 			'role'        => 'Software Engineer',
 			'title'       => 'I engineer {PHP, WordPress & AI} systems businesses run on every day.',
 			'lede'        => 'Over a decade of custom plugins and themes, WooCommerce and Magento 2 stores, Laravel backends, API integrations and AI workflow automation — shipped and maintained in production.',
-			'primary'     => 'Start a project',
+			'primary'     => 'Download CV', // Links to the CV page (see voyage_cv_url()); hidden when there is none.
 			'secondary'   => 'View projects',
 			'visual_chip' => 'ai workflow · running',
 			'status'      => 'Available for new work',

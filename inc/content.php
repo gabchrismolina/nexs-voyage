@@ -762,17 +762,15 @@ function voyage_default_content() {
 				'key'        => 'tickera',
 				'kind'       => 'WordPress plugin',
 				'meta'       => 'ticketing · seating · payments',
-				'title'      => 'Tickera — Event Ticketing System',
-				'site'       => 'https://tickera.com/',
-				'site_label' => 'Explore the add-ons on tickera.com',
+				'title'      => 'Event Ticketing System Plugin',
 				'summary'    => 'A WordPress event ticketing plugin — seating maps, payment gateways, cart, checkout and PDF tickets built in, much like WooCommerce but for events — extended by a catalogue of add-ons.',
-				'tags'       => array( 'PHP', 'WordPress', 'JavaScript', 'Seating charts', 'Payment gateways', 'PDF tickets', 'QR codes', 'WooCommerce Bridge', 'Stripe Connect' ),
+				'tags'       => array( 'PHP', 'WordPress', 'JavaScript', 'Seating charts', 'Payment gateways', 'PDF tickets', 'QR codes', 'WooCommerce integration', 'Stripe Connect' ),
 				'highlights' => array(
 					array( 'title' => 'Seating charts', 'text' => 'a visual builder for venue layouts and seat-by-seat selection at checkout.' ),
 					array( 'title' => 'Payment gateways', 'text' => 'nineteen built in, from Stripe and PayPal to Authorize.Net and Braintree.' ),
 					array( 'title' => 'Cart & checkout', 'text' => 'a complete ticket-buying flow with coupons, taxes and custom attendee fields.' ),
 					array( 'title' => 'Ticket designer', 'text' => 'drag-and-drop PDF tickets with per-element settings and QR codes, assigned per ticket type.' ),
-					array( 'title' => 'Add-ons', 'text' => 'WooCommerce Bridge, Checkinera, CSV export, Custom Forms and more.' ),
+					array( 'title' => 'Add-ons', 'text' => 'a WooCommerce bridge, a barcode and QR check-in app, CSV export, custom forms and more.' ),
 				),
 				'shots'      => array(
 					array(
@@ -855,7 +853,7 @@ function voyage_default_content() {
 					array(
 						'image'  => 'assets/images/tickera/checkin-dashboard.jpg',
 						'group'  => 'Check-in app',
-						'title'  => 'Checkinera dashboard',
+						'title'  => 'Check-in app dashboard',
 						'desc'   => 'The check-in app opens on live event stats, on desktop and on a phone, with attendees and tickets downloading in the background.',
 						'points' => array(
 							'Tickets sold and checked-in tickets at a glance',
@@ -866,7 +864,7 @@ function voyage_default_content() {
 					array(
 						'image'  => 'assets/images/tickera/checkin-list.jpg',
 						'group'  => 'Check-in app',
-						'title'  => 'Checkinera attendee list',
+						'title'  => 'Check-in app attendee list',
 						'desc'   => 'Door staff can browse every ticket and look up an attendee, with the same list on desktop and mobile.',
 						'points' => array(
 							'Ticket ID, purchase date and checked-in status per row',
@@ -877,7 +875,7 @@ function voyage_default_content() {
 					array(
 						'image'  => 'assets/images/tickera/checkin-scan.jpg',
 						'group'  => 'Check-in app',
-						'title'  => 'Checkinera scanning',
+						'title'  => 'Barcode & QR code scanner',
 						'desc'   => 'A dedicated scan screen for admitting guests — point a barcode scanner at the field on desktop, or use the camera on a phone.',
 						'points' => array(
 							'Barcode input field for a hardware scanner',

@@ -1216,6 +1216,15 @@ function voyage_default_content() {
 				'avatar' => 'assets/images/reviews/angel-jumawan.png',
 				'url'    => 'https://www.linkedin.com/in/nexs-gabriel-molina/',
 			),
+			array(
+				'source' => 'LinkedIn · Recommendation',
+				'title'  => 'Reliable, skilled and dedicated developer',
+				'quote'  => 'I’ve had the opportunity to work with Gabriel back at Crylls and on a few side projects, and he’s someone I can genuinely vouch for when it comes to his skills as a developer. He’s really good at what he does, and I’ve always appreciated his ability to tackle technical challenges and get things done. Whether it’s PHP, Laravel, WordPress, or working on complex integrations, he has the technical knowledge and problem-solving skills to deliver. Beyond his technical skills, he’s also great to work with. He’s someone who takes his work seriously and is passionate about what he does. I wouldn’t hesitate to recommend him to anyone looking for a reliable, skilled, and dedicated developer. Definitely someone I’d be happy to work with again!',
+				'name'   => 'Eric Red Polido',
+				'role'   => 'Digital Marketing Specialist',
+				'avatar' => 'assets/images/reviews/eric-red-polido.png',
+				'url'    => 'https://www.linkedin.com/in/nexs-gabriel-molina/',
+			),
 		),
 
 		// Printable CV (page template "CV"). Email, phone, LinkedIn and location come from the Customizer. **text** renders bold in skills.

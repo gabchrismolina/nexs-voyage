@@ -176,7 +176,7 @@
 		fit();
 		window.addEventListener( 'resize', fit );
 
-		// Full review: "…" on a card opens the shared dialog, filled from that card.
+		// Full review: "…", or a click anywhere else on a card, opens the shared dialog, filled from that card.
 		var dlg = wrap.querySelector( '[data-review-dialog]' );
 		if ( dlg && dlg.showModal ) {
 			var slot = function ( name ) { return dlg.querySelector( '[data-rv="' + name + '"]' ); };
@@ -185,8 +185,15 @@
 			[].forEach.call( wrap.querySelectorAll( '[data-review-open]' ), function ( b ) { b.hidden = false; } );
 			wrap.addEventListener( 'click', function ( event ) {
 				var btn = event.target.closest( '[data-review-open]' );
-				var card = btn && btn.closest( '.v-review' );
+				var card = btn ? btn.closest( '.v-review' ) : event.target.closest( '[data-reviews-track] .v-review' );
 				if ( ! card ) { return; }
+				if ( ! btn ) {
+					// Leave the card's own links alone, and don't open while someone is selecting text.
+					var sel = window.getSelection && window.getSelection();
+					if ( event.target.closest( 'a, button' ) || ( sel && String( sel ).length ) ) { return; }
+					btn = card.querySelector( '[data-review-open]' );
+					if ( ! btn ) { return; }
+				}
 				var text = function ( sel ) { var el = card.querySelector( sel ); return el ? el.textContent : ''; };
 				slot( 'source' ).textContent = text( '.v-review__source' );
 				slot( 'source' ).hidden = ! slot( 'source' ).textContent;

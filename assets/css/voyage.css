@@ -463,6 +463,7 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 }
 .v-review__more:hover { background: var(--panel2); color: var(--ink); }
 .v-review__more[hidden] { display: none; }
+.v-reviews.is-enhanced .v-review { cursor: pointer; } /* the whole card opens the full review */
 
 /* full review dialog */
 .v-rv {

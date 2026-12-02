@@ -306,6 +306,8 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-project__summary { margin: 0; max-width: 640px; font-size: 17px; color: var(--muted); text-wrap: pretty; }
 .v-project__video { color: var(--accent-text); font-weight: 500; white-space: nowrap; text-decoration: none; }
 .v-project__video:hover { color: var(--ink); }
+.v-project__site { color: var(--accent-text); font-weight: 500; text-decoration: none; } /* may wrap, unlike the video link */
+.v-project__site:hover { color: var(--ink); }
 .v-project__highlights { min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
 .v-project__highlights li { display: flex; gap: 12px; font-size: 15px; line-height: 1.55; }
 .v-project__highlights li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 9px; border-radius: 2px; background: var(--accent); }

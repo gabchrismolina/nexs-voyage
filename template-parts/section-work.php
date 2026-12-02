@@ -1,6 +1,6 @@
 <?php
 /**
- * Projects: filter buttons, then one card per featured project, each with its own screenshot gallery.
+ * Projects: filter buttons, a grid of project cards, and a details dialog per project with its screenshot gallery.
  *
  * @package Voyage
  */
@@ -50,10 +50,26 @@ foreach ( (array) voyage_content( 'project_filters' ) as $voyage_filter ) {
 			</div>
 		<?php endif; ?>
 
+		<?php
+		// Shared by each card and its details dialog.
+		$voyage_parts = array();
+		foreach ( $voyage_projects as $voyage_n => $voyage_project ) {
+			$voyage_parts[] = array(
+				'project' => $voyage_project,
+				'shots'   => voyage_project_shots( $voyage_project ),
+				'filters' => $voyage_member[ $voyage_n ],
+				'dialog'  => 'voyage-' . sanitize_title( $voyage_project['key'] ?? ( 'project-' . $voyage_n ) ) . '-details',
+			);
+		}
+		?>
 		<div class="v-projects" id="voyage-projects">
-			<?php foreach ( $voyage_projects as $voyage_n => $voyage_project ) : ?>
-				<?php get_template_part( 'template-parts/project-featured', null, array( 'project' => $voyage_project, 'index' => $voyage_n, 'filters' => $voyage_member[ $voyage_n ] ) ); ?>
+			<?php foreach ( $voyage_parts as $voyage_part ) : ?>
+				<?php get_template_part( 'template-parts/project-card', null, $voyage_part ); ?>
 			<?php endforeach; ?>
 		</div>
+
+		<?php foreach ( $voyage_parts as $voyage_part ) : ?>
+			<?php get_template_part( 'template-parts/project-dialog', null, $voyage_part ); ?>
+		<?php endforeach; ?>
 	<?php endif; ?>
 </section>

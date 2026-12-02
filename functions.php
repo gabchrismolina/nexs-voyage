@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VOYAGE_VERSION', '2.30.2' );
+define( 'VOYAGE_VERSION', '2.31.0' );
 define( 'VOYAGE_CV_TEMPLATE', 'page-templates/cv.php' );
 
 require get_template_directory() . '/inc/content.php';
@@ -255,6 +255,33 @@ function voyage_image_url( $image, $size = 'full' ) {
 		return '';
 	}
 	return preg_match( '#^(https?:)?//#', $image ) ? $image : get_theme_file_uri( $image );
+}
+
+/**
+ * A project's screenshots with their image URL, alt text and number resolved; shots without an image are skipped.
+ *
+ * @param array $project One entry of voyage_content( 'projects' ).
+ * @return array[] Each shot plus 'full', 'alt' and 'num' (01, 02, …).
+ */
+function voyage_project_shots( $project ) {
+	$shots = array();
+	foreach ( (array) ( $project['shots'] ?? array() ) as $shot ) {
+		$full = voyage_image_url( $shot['image'] ?? '' );
+		if ( ! $full ) {
+			continue;
+		}
+		$shot['title'] = $shot['title'] ?? '';
+		$shots[]       = array_merge(
+			$shot,
+			array(
+				'full' => $full,
+				/* translators: 1: project name, 2: screen name. */
+				'alt'  => sprintf( __( '%1$s — %2$s screen', 'nexs-voyage' ), $project['title'] ?? '', $shot['title'] ),
+				'num'  => sprintf( '%02d', count( $shots ) + 1 ),
+			)
+		);
+	}
+	return $shots;
 }
 
 /**

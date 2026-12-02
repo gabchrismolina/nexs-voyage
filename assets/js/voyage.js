@@ -1,4 +1,4 @@
-/* Voyage v3 — theme toggle, mobile menu, scroll reveal, project gallery and the hero "AI network" canvas. */
+/* Voyage v3 — theme toggle, mobile menu, scroll reveal, project dialogs and galleries, and the hero "AI network" canvas. */
 ( function () {
 	var root = document.documentElement;
 	var reduced = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
@@ -217,27 +217,32 @@
 		}
 	} );
 
-	/* ── project screenshot gallery + full-screen view ──────────────── */
+	/* ── project details dialogs: screenshot slider, thumbnails and full-screen view ── */
 	[].forEach.call( document.querySelectorAll( '[data-gallery]' ), function ( g ) {
+		var dlg = g.querySelector( '[data-project-dialog]' );
+		var opener = dlg && dlg.id ? document.querySelector( '[data-project-open="' + dlg.id + '"]' ) : null;
+		if ( ! dlg || ! dlg.showModal || ! opener ) { return; }
 		var panels = [].slice.call( g.querySelectorAll( '[data-gallery-shot]' ) );
-		var stage = g.querySelector( '[data-gallery-image]' );
-		var openLink = g.querySelector( '[data-gallery-open]' );
+		var track = g.querySelector( '[data-gallery-track]' );
+		var strip = g.querySelector( '[data-gallery-strip]' );
+		var marks = [].slice.call( g.querySelectorAll( '[data-gallery-go]' ) ); // dots and thumbnails
 		var box = g.querySelector( '[data-gallery-lightbox]' );
 		var full = g.querySelector( '[data-gallery-full]' );
 		var count = g.querySelector( '[data-gallery-count]' );
 		var title = g.querySelector( '[data-gallery-title]' );
-		var nextTitle = g.querySelector( '[data-gallery-next-title]' );
 		// One entry per screenshot, read from its text panel.
 		var shots = panels.map( function ( p ) {
 			return { full: p.getAttribute( 'data-full' ), alt: p.getAttribute( 'data-alt' ), title: p.getAttribute( 'data-title' ) };
 		} );
-		if ( ! shots.length || ! stage || ! openLink ) { return; }
-		var n = shots.length, cur = 0;
+		var n = shots.length, cur = 0, trigger = null, settle = 0, driving = false;
 
 		function num( i ) { return ( i < 9 ? '0' : '' ) + ( i + 1 ); }
+		function how( instant ) { return instant || reduced ? 'auto' : 'smooth'; }
+		// Keep the page still while this project's dialog or full-screen view is open.
+		function lock() { root.style.overflow = dlg.open || ( box && box.open ) ? 'hidden' : ''; }
 
 		function syncBox() {
-			if ( ! box ) { return; }
+			if ( ! box || ! n ) { return; }
 			full.src = shots[ cur ].full;
 			full.alt = shots[ cur ].alt;
 			count.textContent = num( cur ) + ' / ' + num( n - 1 );
@@ -246,38 +251,107 @@
 			box.scrollTop = 0;
 		}
 
-		function show( i ) {
+		function slideTo( instant ) {
+			if ( ! track || ! track.clientWidth ) { return; }
+			var left = cur * track.clientWidth;
+			if ( Math.abs( track.scrollLeft - left ) > 2 ) {
+				driving = ! instant; // our own smooth scroll: don't read a slide off it while it's moving
+				track.scrollTo( { left: left, behavior: how( instant ) } );
+			}
+		}
+
+		// Scroll the thumbnail row (not the page) so the current thumbnail sits in the middle.
+		function centerThumb( instant ) {
+			var th = strip && strip.querySelector( '[data-gallery-go="' + cur + '"]' );
+			if ( th ) { strip.scrollTo( { left: Math.max( 0, th.offsetLeft - ( strip.clientWidth - th.offsetWidth ) / 2 ), behavior: how( instant ) } ); }
+		}
+
+		// fromSwipe: the slider is already there, so only update what goes with it.
+		function show( i, fromSwipe ) {
+			if ( ! n ) { return; }
 			cur = ( i + n ) % n;
 			panels.forEach( function ( p, k ) { p.hidden = k !== cur; } );
-			stage.src = shots[ cur ].full;
-			stage.alt = shots[ cur ].alt;
-			openLink.setAttribute( 'href', shots[ cur ].full );
-			if ( nextTitle ) { nextTitle.textContent = shots[ ( cur + 1 ) % n ].title; }
+			marks.forEach( function ( m ) {
+				if ( parseInt( m.getAttribute( 'data-gallery-go' ), 10 ) === cur ) { m.setAttribute( 'aria-current', 'true' ); } else { m.removeAttribute( 'aria-current' ); }
+			} );
+			if ( ! fromSwipe ) { slideTo(); }
+			centerThumb();
 			if ( box && box.open ) { syncBox(); }
 		}
 
+		// A swipe, trackpad or arrow-key scroll picks the slide it settles on.
+		if ( track ) {
+			track.addEventListener( 'scroll', function () {
+				clearTimeout( settle );
+				settle = setTimeout( function () {
+					if ( ! track.clientWidth ) { return; }
+					if ( driving ) { // a button moved it: finish on the chosen slide
+						driving = false;
+						slideTo( true );
+						return;
+					}
+					var i = Math.max( 0, Math.min( n - 1, Math.round( track.scrollLeft / track.clientWidth ) ) );
+					if ( i !== cur ) { show( i, true ); }
+				}, 120 );
+			}, { passive: true } );
+			window.addEventListener( 'resize', function () { if ( dlg.open ) { slideTo( true ); } } );
+		}
+
+		opener.addEventListener( 'click', function () {
+			trigger = opener;
+			dlg.showModal();
+			lock();
+			var close = dlg.querySelector( '[data-project-close]' );
+			if ( close ) { close.focus(); }
+			slideTo( true );
+			centerThumb( true );
+		} );
+
+		// Close the dialog (and the full-screen view over it), release the page and return focus; safe to call more than once.
+		var done = function () {
+			if ( box && box.open ) { box.close(); }
+			if ( dlg.open ) { dlg.close(); }
+			lock();
+			if ( trigger ) { var t = trigger; trigger = null; t.focus(); }
+		};
+
 		g.addEventListener( 'click', function ( event ) {
-			var step = event.target.closest( '[data-gallery-step]' );
+			var t = event.target;
+			var step = t.closest( '[data-gallery-step]' );
 			if ( step ) {
 				show( cur + parseInt( step.getAttribute( 'data-gallery-step' ), 10 ) );
 				return;
 			}
-			// Without <dialog> support the link simply opens the image.
-			if ( event.target.closest( '[data-gallery-open]' ) && box && box.showModal ) {
-				event.preventDefault();
-				syncBox();
-				box.showModal();
-				root.style.overflow = 'hidden';
+			var go = t.closest( '[data-gallery-go]' );
+			if ( go ) {
+				show( parseInt( go.getAttribute( 'data-gallery-go' ), 10 ) );
 				return;
 			}
-			// Close on the close button or a click on the dimmed area (not the image or the bar).
-			if ( box && box.open && ( event.target.closest( '[data-gallery-close]' ) || event.target === box ) ) {
-				box.close();
+			var slide = t.closest( '[data-gallery-open]' );
+			if ( slide && box ) {
+				var i = track ? [].indexOf.call( track.children, slide ) : -1;
+				if ( i > -1 && i !== cur ) { show( i, true ); } // a swipe that has not settled yet
+				syncBox();
+				box.showModal();
+				lock();
+				return;
 			}
+			// Full-screen view: its close button or the dimmed area around the image.
+			if ( box && box.open ) {
+				if ( t.closest( '[data-gallery-close]' ) || t === box ) { box.close(); }
+				return;
+			}
+			// Details dialog: ✕ or the dimmed area outside the card.
+			if ( dlg.open && ( t === dlg || t.closest( '[data-project-close]' ) ) ) { done(); }
 		} );
 
+		dlg.addEventListener( 'keydown', function ( event ) {
+			if ( event.key === 'Escape' ) { event.preventDefault(); done(); }
+		} );
+		dlg.addEventListener( 'close', done );
+
 		if ( box ) {
-			box.addEventListener( 'close', function () { root.style.overflow = ''; } );
+			box.addEventListener( 'close', lock );
 			box.addEventListener( 'keydown', function ( event ) {
 				if ( event.key === 'ArrowRight' ) { show( cur + 1 ); }
 				if ( event.key === 'ArrowLeft' ) { show( cur - 1 ); }

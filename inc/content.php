@@ -1230,7 +1230,7 @@ function voyage_default_content() {
 				'title'  => 'An invaluable asset across the full stack',
 				'quote'  => 'Having partnered with Gabriel on a site development project with integrated SEO capabilities, I highly endorse his technical versatility across the full stack. Gabriel brings a disciplined, proactive approach to every project—planning thoroughly and fulfilling contract commitments early. His dedication to exceeding client expectations and mastering complex frontend and backend requirements makes him an invaluable asset.',
 				'name'   => 'Jhonsent Marilao',
-				'role'   => 'Senior Full-Stack Web Developer · WordPress & Technical SEO Specialist',
+				'role'   => 'Senior Full-Stack Web Developer',
 				'avatar' => 'assets/images/reviews/jhonsent-marilao.png',
 				'url'    => 'https://www.linkedin.com/in/nexs-gabriel-molina/',
 			),

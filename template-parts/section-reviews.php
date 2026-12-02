@@ -53,7 +53,13 @@ $voyage_head = voyage_content( 'sections' )['reviews'] ?? array();
 					<?php if ( ! empty( $voyage_review['title'] ) ) : ?>
 						<h3 class="v-review__title"><?php echo esc_html( $voyage_review['title'] ); ?></h3>
 					<?php endif; ?>
-					<p class="v-review__quote">“<?php echo esc_html( $voyage_review['quote'] ); ?>”</p>
+					<div class="v-review__body">
+						<p class="v-review__quote">“<?php echo esc_html( $voyage_review['quote'] ); ?>”</p>
+						<?php // Shown by voyage.js, which also clamps the quote to four lines; without JS the full quote shows. ?>
+						<button type="button" class="v-review__more" data-review-open hidden aria-haspopup="dialog"
+							aria-label="<?php echo esc_attr( sprintf( /* translators: %s: reviewer name. */ __( 'Read the full review from %s', 'nexs-voyage' ), $voyage_review['name'] ) ); ?>"
+							title="<?php esc_attr_e( 'Read the full review', 'nexs-voyage' ); ?>">…</button>
+					</div>
 					<div class="v-review__foot">
 						<?php if ( $voyage_avatar_url ) : ?>
 							<img class="v-review__avatar" src="<?php echo esc_url( $voyage_avatar_url ); ?>" alt="" width="48" height="48" loading="lazy" decoding="async">
@@ -85,5 +91,18 @@ $voyage_head = voyage_content( 'sections' )['reviews'] ?? array();
 				<button type="button" data-reviews-step="1" aria-label="<?php esc_attr_e( 'Next review', 'nexs-voyage' ); ?>"><?php voyage_icon( 'next', 18 ); ?></button>
 			</div>
 		</div>
+
+		<?php // Full review, filled from the clicked card by voyage.js. Click outside the card or press Escape to close. ?>
+		<dialog class="v-rv" data-review-dialog aria-labelledby="voyage-rv-title">
+			<article class="v-rv__card">
+				<div class="v-rv__top">
+					<span class="v-review__source" data-rv="source"></span>
+					<button type="button" class="v-rv__close" data-review-close aria-label="<?php esc_attr_e( 'Close', 'nexs-voyage' ); ?>"><?php voyage_icon( 'close', 18 ); ?></button>
+				</div>
+				<h3 class="v-rv__title" id="voyage-rv-title" data-rv="title"></h3>
+				<p class="v-rv__quote" data-rv="quote"></p>
+				<div data-rv="foot"></div>
+			</article>
+		</dialog>
 	</div>
 </section>

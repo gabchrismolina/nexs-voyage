@@ -175,6 +175,46 @@
 		}, { passive: true } );
 		fit();
 		window.addEventListener( 'resize', fit );
+
+		// Full review: "…" on a card opens the shared dialog, filled from that card.
+		var dlg = wrap.querySelector( '[data-review-dialog]' );
+		if ( dlg && dlg.showModal ) {
+			var slot = function ( name ) { return dlg.querySelector( '[data-rv="' + name + '"]' ); };
+			var trigger = null;
+			wrap.classList.add( 'is-enhanced' );
+			[].forEach.call( wrap.querySelectorAll( '[data-review-open]' ), function ( b ) { b.hidden = false; } );
+			wrap.addEventListener( 'click', function ( event ) {
+				var btn = event.target.closest( '[data-review-open]' );
+				var card = btn && btn.closest( '.v-review' );
+				if ( ! card ) { return; }
+				var text = function ( sel ) { var el = card.querySelector( sel ); return el ? el.textContent : ''; };
+				slot( 'source' ).textContent = text( '.v-review__source' );
+				slot( 'source' ).hidden = ! slot( 'source' ).textContent;
+				slot( 'title' ).textContent = text( '.v-review__title' );
+				slot( 'quote' ).textContent = text( '.v-review__quote' );
+				var foot = card.querySelector( '.v-review__foot' );
+				slot( 'foot' ).replaceChildren( foot ? foot.cloneNode( true ) : '' );
+				trigger = btn;
+				dlg.showModal();
+				root.style.overflow = 'hidden';
+				var close = dlg.querySelector( '[data-review-close]' );
+				if ( close ) { close.focus(); }
+			} );
+			// Release the page and return focus; safe to call more than once.
+			var done = function () {
+				if ( dlg.open ) { dlg.close(); }
+				root.style.overflow = '';
+				if ( trigger ) { var t = trigger; trigger = null; t.focus(); }
+			};
+			// Backdrop (the dialog itself, outside the card), ✕ or Escape closes; 'close' covers anything else (e.g. Android back).
+			wrap.addEventListener( 'click', function ( event ) {
+				if ( dlg.open && ( event.target === dlg || event.target.closest( '[data-review-close]' ) ) ) { done(); }
+			} );
+			dlg.addEventListener( 'keydown', function ( event ) {
+				if ( event.key === 'Escape' ) { event.preventDefault(); done(); }
+			} );
+			dlg.addEventListener( 'close', done );
+		}
 	} );
 
 	/* ── project screenshot gallery + full-screen view ──────────────── */

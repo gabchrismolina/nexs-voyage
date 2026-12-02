@@ -1018,6 +1018,33 @@ function voyage_default_content() {
 				),
 			),
 			array(
+				'key'        => 'n8n',
+				'kind'       => 'Workflow automation',
+				'meta'       => 'bookkeeping · n8n',
+				'title'      => 'Drive Expense Sync',
+				'summary'    => 'An n8n workflow that finds invoice PDFs and images in nested Google Drive folders, reads bookkeeping data from structured filenames, and keeps a Google Sheets expense ledger in sync — without duplicates, with every write verified and logged.',
+				'tags'       => array( 'n8n', 'Google Drive API', 'Google Sheets API', 'OAuth2', 'JavaScript' ),
+				'highlights' => array(
+					array( 'title' => 'Filename parsing', 'text' => 'company, TIN, date, invoice number and amount validated from each file name.' ),
+					array( 'title' => 'Duplicate prevention', 'text' => 'TIN + invoice number matching, with optional Business Registry enrichment.' ),
+					array( 'title' => 'Verified writes', 'text' => 'inserted rows are read back before a success is logged to the audit sheet.' ),
+					array( 'title' => 'Safe removal sync', 'text' => 'expenses missing from Drive are deleted, with bulk-deletion safeguards and verification.' ),
+				),
+				'shots'      => array(
+					array(
+						'image'  => 'assets/images/n8n/workflow.png',
+						'group'  => 'n8n workflow',
+						'title'  => 'Invoice to Spreadsheet',
+						'desc'   => 'The full sync: discover invoices in Drive, parse and validate each filename, insert or skip, verify every write, and remove expenses whose invoices are gone.',
+						'points' => array(
+							'Year → month → invoice folder discovery in Google Drive',
+							'Insert, duplicate-skip and review-exception branches',
+							'Read-back verification with audit and exception logs',
+						),
+					),
+				),
+			),
+			array(
 				'key'        => 'edisons',
 				'kind'       => 'Magento 2 store',
 				'meta'       => 'e-commerce · retail',
@@ -1188,33 +1215,6 @@ function voyage_default_content() {
 							'Next-day delivery windows or pickup',
 							'Shipping address capture',
 							'Persistent order summary',
-						),
-					),
-				),
-			),
-			array(
-				'key'        => 'n8n',
-				'kind'       => 'Workflow automation',
-				'meta'       => 'bookkeeping · n8n',
-				'title'      => 'Drive Expense Sync',
-				'summary'    => 'An n8n workflow that finds invoice PDFs and images in nested Google Drive folders, reads bookkeeping data from structured filenames, and keeps a Google Sheets expense ledger in sync — without duplicates, with every write verified and logged.',
-				'tags'       => array( 'n8n', 'Google Drive API', 'Google Sheets API', 'OAuth2', 'JavaScript' ),
-				'highlights' => array(
-					array( 'title' => 'Filename parsing', 'text' => 'company, TIN, date, invoice number and amount validated from each file name.' ),
-					array( 'title' => 'Duplicate prevention', 'text' => 'TIN + invoice number matching, with optional Business Registry enrichment.' ),
-					array( 'title' => 'Verified writes', 'text' => 'inserted rows are read back before a success is logged to the audit sheet.' ),
-					array( 'title' => 'Safe removal sync', 'text' => 'expenses missing from Drive are deleted, with bulk-deletion safeguards and verification.' ),
-				),
-				'shots'      => array(
-					array(
-						'image'  => 'assets/images/n8n/workflow.png',
-						'group'  => 'n8n workflow',
-						'title'  => 'Invoice to Spreadsheet',
-						'desc'   => 'The full sync: discover invoices in Drive, parse and validate each filename, insert or skip, verify every write, and remove expenses whose invoices are gone.',
-						'points' => array(
-							'Year → month → invoice folder discovery in Google Drive',
-							'Insert, duplicate-skip and review-exception branches',
-							'Read-back verification with audit and exception logs',
 						),
 					),
 				),

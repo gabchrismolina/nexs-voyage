@@ -102,12 +102,12 @@ body.v-cv-body {
 .v-cvx__main { position: absolute; left: 302px; top: 44px; width: 477px; }
 .v-cvx__page--first .v-cvx__main { top: 152px; }
 .v-cvx .v-cvx__title { text-align: center; font-weight: 700; font-size: 19px; line-height: 25px; }
-.v-cvx .v-cvx__text + .v-cvx__title { margin-top: 28px; }
+.v-cvx .v-cvx__text + .v-cvx__title { margin-top: 22px; }
 .v-cvx .v-cvx__text { margin-top: 16px; font-size: 12px; line-height: 16.6px; font-weight: 300; }
 .v-cvx__company, .v-cvx__role { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.v-cvx__company { margin-top: 16px; padding-bottom: 3px; border-bottom: 1px solid var(--cv-blue); }
+.v-cvx__company { margin-top: 14px; padding-bottom: 3px; border-bottom: 1px solid var(--cv-blue); }
 .v-cvx__main > .v-cvx__company:first-child { margin-top: 0; }
-.v-cvx__title + .v-cvx__company { margin-top: 24px; }
+.v-cvx__title + .v-cvx__company { margin-top: 18px; }
 .v-cvx .v-cvx__company h3 { font-weight: 700; font-size: 19px; line-height: 25px; }
 .v-cvx__dates { font-weight: 300; font-size: 14px; white-space: nowrap; }
 .v-cvx__role { margin: 18px 0 0 21px; font-size: 14px; line-height: 20px; }
@@ -118,7 +118,7 @@ body.v-cv-body {
 .v-cvx__points li::before { content: "•"; position: absolute; left: -20px; top: 0; font-weight: 400; }
 .v-cvx .v-cvx__skills { margin: 7px 0 0 21px; font-size: 12px; line-height: 16.6px; font-weight: 300; }
 .v-cvx__skills b { font-weight: 700; }
-.v-cvx .v-cvx__heading { margin-top: 16px; padding-bottom: 3px; border-bottom: 1px solid var(--cv-blue); font-weight: 700; font-size: 19px; line-height: 25px; }
+.v-cvx .v-cvx__heading { margin-top: 14px; padding-bottom: 3px; border-bottom: 1px solid var(--cv-blue); font-weight: 700; font-size: 19px; line-height: 25px; }
 .v-cvx__main > .v-cvx__heading:first-child { margin-top: 0; }
 .v-cvx__projects { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
 .v-cvx__project { margin-bottom: 7px; font-size: 12px; line-height: 16.6px; font-weight: 300; }

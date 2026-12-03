@@ -162,7 +162,7 @@ function voyage_default_content() {
 					'Performance optimization, debugging, and maintenance of production applications.',
 					'Delivery of feature enhancements based on business and client requirements.',
 				),
-				'skills' => array( 'PHP', 'Laravel', 'NodeJS', 'TypeScript', 'REST API', 'ReactJS', 'Tailwind', 'Bootstrap', 'CSS', 'jQuery', 'Vanilla JavaScript', 'HTML', 'Twilio Services', 'ConnexAI Athena', 'Vapi AI', 'MySQL', 'AI Assistants (Codex, Claude, Junie)', 'Git' ),
+				'skills' => array( 'PHP', 'Laravel', 'NodeJS', 'TypeScript', 'REST API', 'ReactJS', 'Tailwind', 'Bootstrap', 'CSS', 'jQuery', 'Vanilla JavaScript', 'HTML', 'Twilio Services', 'ConnexAI Athena', 'Vapi AI', 'LangChain', 'LangGraph', 'Deepgram', 'ElevenLabs', 'MySQL', 'AI Assistants (Codex, Claude, Junie)', 'Git' ),
 			),
 			array(
 				'dates'  => 'Nov 2019 — Nov 2026',
@@ -1421,7 +1421,7 @@ function voyage_default_content() {
 								'Delivery of feature enhancements based on business and client requirements.',
 							),
 						),
-						array( 'type' => 'skills', 'text' => 'PHP, Laravel, NodeJS, TypeScript, REST API, ReactJS, Tailwind, Bootstrap, CSS, jQuery, Vanilla JavaScript, HTML, Twilio Services, ConnexAI Athena, Vapi AI, MySQL, AI Assistants (Codex, Claude, Junie), Git' ),
+						array( 'type' => 'skills', 'text' => 'PHP, Laravel, NodeJS, TypeScript, REST API, ReactJS, Tailwind, Bootstrap, CSS, jQuery, Vanilla JavaScript, HTML, Twilio Services, ConnexAI Athena, Vapi AI, LangChain, LangGraph, Deepgram, ElevenLabs, MySQL, AI Assistants (Codex, Claude, Junie), Git' ),
 						array( 'type' => 'company', 'name' => 'Tickera', 'dates' => 'Nov. 2019 – Nov. 2026' ),
 						array(
 							'type'   => 'role',

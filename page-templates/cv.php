@@ -15,6 +15,7 @@ $voyage_name     = $voyage_cv['name'] ?? get_bloginfo( 'name' );
 $voyage_photo    = voyage_image_url( $voyage_cv['photo'] ?? '' );
 $voyage_email    = voyage_mod( 'email' );
 $voyage_phone    = voyage_mod( 'phone' );
+$voyage_linkedin = voyage_mod( 'linkedin' );
 $voyage_website  = $voyage_cv['website'] ?? '';
 $voyage_location = voyage_mod( 'location' );
 
@@ -35,6 +36,11 @@ if ( $voyage_email ) {
 }
 if ( $voyage_website ) {
 	$voyage_contacts[] = array( 'globe', '', $voyage_website, esc_html( untrailingslashit( preg_replace( '#^https?://(www\.)?#', '', $voyage_website ) ) ) );
+}
+if ( $voyage_linkedin ) {
+	// linkedin.com/in/<br>handle
+	$voyage_label      = esc_html( untrailingslashit( preg_replace( '#^https?://(www\.)?#', '', $voyage_linkedin ) ) );
+	$voyage_contacts[] = array( 'link', '', $voyage_linkedin, preg_replace( '#/in/#', '/in/<br>', $voyage_label, 1 ) );
 }
 if ( $voyage_location ) {
 	$voyage_contacts[] = array( 'pin', '', '', '<span class="v-cvx__nowrap">' . esc_html( $voyage_location ) . '</span>' );

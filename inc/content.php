@@ -1366,8 +1366,8 @@ function voyage_default_content() {
 		),
 
 		// Printable CV (page template "CV", page-templates/cv.php): three 8.5 × 13 in pages, laid out page by page as in
-		// the design. Each page has a sidebar ('side') and a main column ('main'). Email, phone and location come from
-		// the Customizer; the website below is the CV's own.
+		// the design. Each page has a sidebar ('side') and a main column ('main'). Email, phone, LinkedIn and location come
+		// from the Customizer; the website below is the CV's own.
 		'cv'             => array(
 			'name'     => 'Gabriel Christopher Molina',
 			'headline' => 'Software Engineer · PHP, WordPress, Laravel & AI Workflow Automation',

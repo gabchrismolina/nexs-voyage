@@ -1,9 +1,11 @@
-/* Voyage — printable CV page (page-templates/cv.php). A black-and-white, letter-size sheet; prints without the toolbar. */
+/* Voyage — printable CV page (page-templates/cv.php): fixed 8.5 × 13 in pages with a blue sidebar, as in the design; prints without the toolbar. */
 :root {
   --cv-ink: oklch(0.15 0 0);
   --cv-muted: oklch(0.35 0 0);
   --cv-line: oklch(0 0 0 / 0.14);
   --cv-bg: oklch(0.95 0 0);
+  --cv-blue: #2c569e;
+  --cv-sky: #acd2ff;
 }
 
 * { box-sizing: border-box; }
@@ -38,77 +40,97 @@ body.v-cv-body {
 .v-cv__frame, .v-cv__frame > tbody, .v-cv__frame > tbody > tr, .v-cv__frame > tbody > tr > td { display: block; margin: 0; padding: 0; border: 0; }
 .v-cv__space { display: none; }
 
-/* sheet */
-.v-cv {
-  width: min(100% - 32px, 8.5in); margin: 32px auto 48px; padding: 0.5in; background: #fff; border-radius: 6px;
+/* pages: each is a fixed 816 × 1248 px sheet (8.5 × 13 in at 96 px per inch), positioned as in the design */
+.v-cv { padding: 32px 16px 48px; }
+.v-cvx { width: 816px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+.v-cvx__page {
+  position: relative; width: 816px; height: 1248px; overflow: hidden; background: #fff; color: var(--cv-blue);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased;
   box-shadow: 0 1px 2px oklch(0 0 0 / 0.06), 0 12px 40px -12px oklch(0 0 0 / 0.18);
 }
-.v-cv__head {
-  display: flex; justify-content: space-between; align-items: flex-end; gap: 28px;
-  padding-bottom: 20px; border-bottom: 2px solid var(--cv-ink);
+.v-cvx h1, .v-cvx h2, .v-cvx h3, .v-cvx h4, .v-cvx p, .v-cvx ul { margin: 0; font: inherit; }
+.v-cv-body .v-cvx a { color: inherit; text-decoration: none; }
+.v-cv-body .v-cvx a:hover { color: inherit; text-decoration: underline; }
+.v-cvx__nowrap { white-space: nowrap; }
+
+/* sidebar */
+.v-cvx__side { position: absolute; left: 0; top: 0; width: 263px; height: 100%; background: var(--cv-blue); color: #fff; text-align: right; }
+.v-cvx__photo {
+  position: absolute; left: 37px; top: 48px; width: 186px; height: 190px; object-fit: cover;
+  border: 3px solid #fff; background: #fff; box-sizing: content-box;
 }
-.v-cv__id { display: flex; align-items: center; gap: 18px; flex: 1 1 0; min-width: 0; }
-.v-cv__photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; border: 1.5px solid var(--cv-ink); }
-.v-cv__titles { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.v-cv__titles h1 { margin: 0; font-family: Sora, sans-serif; font-weight: 700; font-size: 38px; line-height: 1.05; letter-spacing: -0.03em; }
-.v-cv__headline { font-size: 16px; font-weight: 600; color: var(--cv-muted); }
-.v-cv__contact {
-  flex: none; font-style: normal; display: flex; flex-direction: column; gap: 4px; text-align: right;
-  font-family: "JetBrains Mono", monospace; font-size: 12px; line-height: 1.55; color: var(--cv-muted);
-}
+.v-cvx__contacts { position: absolute; left: 0; right: 34px; top: 256px; font-style: normal; }
+.v-cvx__contact { display: flex; justify-content: flex-end; align-items: center; gap: 11px; }
+.v-cvx__contact + .v-cvx__contact { margin-top: 8px; }
+.v-cvx__contact-text { font-size: 13.5px; line-height: 1.2; font-weight: 300; }
+.v-cvx__contact-text--lg { font-size: 16px; }
+.v-cvx__contact-icon { flex: none; width: 33px; height: 33px; border-radius: 50%; background: #fff; color: var(--cv-blue); display: grid; place-items: center; }
+.v-cvx__contact-icon svg { display: block; }
+.v-cvx__rule { position: absolute; left: 0; right: 0; top: 476px; height: 2px; background: #fff; opacity: .55; }
+.v-cvx__side-body { position: absolute; left: 37px; right: 34px; top: 64px; }
+.v-cvx__page--first .v-cvx__side-body { top: 504px; }
+.v-cvx__block + .v-cvx__block { margin-top: 18px; }
+.v-cvx__block--tools { margin-top: 22px; }
+.v-cvx .v-cvx__side-title { font-weight: 700; font-size: 15.5px; line-height: 20px; color: var(--cv-sky); white-space: nowrap; }
+.v-cvx__side-items { margin-top: 10px; }
+.v-cvx__skill { margin-bottom: 3px; font-size: 13px; line-height: 18px; font-weight: 300; white-space: nowrap; }
+.v-cvx__entry { font-size: 14.5px; line-height: 18px; font-weight: 300; }
+.v-cvx__entry + .v-cvx__entry { margin-top: 8px; }
+.v-cvx__entry--italic { font-style: italic; }
+.v-cvx__block--education .v-cvx__entry { line-height: 19px; }
+.v-cvx__block--affiliations .v-cvx__note + .v-cvx__entry { margin-top: 12px; }
+.v-cvx__note { margin-top: 2px; font-size: 11.5px; line-height: 16px; font-weight: 300; white-space: nowrap; }
+.v-cvx__block--tools .v-cvx__side-items { margin-top: 14px; }
+.v-cvx__tool { margin-bottom: 9px; font-size: 14.5px; line-height: 18px; }
+.v-cvx__tool-label { font-weight: 700; }
+.v-cvx__tool-value { font-weight: 300; }
 
-.v-cv__section { margin-top: 26px; }
-.v-cv__section h2 {
-  margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--cv-ink);
-  font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 12.5px;
-  letter-spacing: 0.1em; text-transform: uppercase; color: var(--cv-ink);
-}
-.v-cv__summary { margin: 0; font-size: 14px; line-height: 1.65; }
+/* header banner (first page) and footer banner (last page) */
+.v-cvx__banner { position: absolute; left: 263px; display: block; }
+.v-cvx__banner--top { top: 0; }
+.v-cvx__banner--bottom { bottom: 0; }
+.v-cvx__light { fill: var(--cv-sky); }
+.v-cvx__dark { fill: var(--cv-blue); }
+.v-cvx__header { position: absolute; left: 339px; width: 404px; top: 24px; text-align: center; color: #fff; }
+.v-cvx .v-cvx__header h1 { font-weight: 300; font-size: 27px; line-height: 34px; white-space: nowrap; }
+.v-cvx__headline { margin-top: 14px; font-weight: 300; font-size: 15.5px; line-height: 21px; text-wrap: balance; }
 
-.v-cv__skills { display: grid; grid-template-columns: 150px 1fr; gap: 8px 20px; margin: 0; font-size: 13.5px; line-height: 1.55; break-inside: avoid; }
-.v-cv__skills dt { font-weight: 700; }
-.v-cv__skills dd { margin: 0; }
+/* main column */
+.v-cvx__main { position: absolute; left: 302px; top: 44px; width: 477px; }
+.v-cvx__page--first .v-cvx__main { top: 152px; }
+.v-cvx .v-cvx__title { text-align: center; font-weight: 700; font-size: 19px; line-height: 25px; }
+.v-cvx .v-cvx__text + .v-cvx__title { margin-top: 28px; }
+.v-cvx .v-cvx__text { margin-top: 16px; font-size: 12px; line-height: 16.6px; font-weight: 300; }
+.v-cvx__company, .v-cvx__role { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.v-cvx__company { margin-top: 16px; padding-bottom: 3px; border-bottom: 1px solid var(--cv-blue); }
+.v-cvx__main > .v-cvx__company:first-child { margin-top: 0; }
+.v-cvx__title + .v-cvx__company { margin-top: 24px; }
+.v-cvx .v-cvx__company h3 { font-weight: 700; font-size: 19px; line-height: 25px; }
+.v-cvx__dates { font-weight: 300; font-size: 14px; white-space: nowrap; }
+.v-cvx__role { margin: 18px 0 0 21px; font-size: 14px; line-height: 20px; }
+.v-cvx__company + .v-cvx__role { margin-top: 14px; }
+.v-cvx .v-cvx__role h4 { font-weight: 700; }
+.v-cvx .v-cvx__points { margin-top: 8px; padding: 0; list-style: none; }
+.v-cvx__points li { position: relative; margin: 0 0 3px 44px; font-size: 12px; line-height: 16.6px; font-weight: 300; }
+.v-cvx__points li::before { content: "•"; position: absolute; left: -20px; top: 0; font-weight: 400; }
+.v-cvx .v-cvx__skills { margin: 7px 0 0 21px; font-size: 12px; line-height: 16.6px; font-weight: 300; }
+.v-cvx__skills b { font-weight: 700; }
+.v-cvx .v-cvx__heading { margin-top: 16px; padding-bottom: 3px; border-bottom: 1px solid var(--cv-blue); font-weight: 700; font-size: 19px; line-height: 25px; }
+.v-cvx__main > .v-cvx__heading:first-child { margin-top: 0; }
+.v-cvx__projects { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.v-cvx__project { margin-bottom: 7px; font-size: 12px; line-height: 16.6px; font-weight: 300; }
+.v-cvx__project b { font-weight: 700; }
 
-.v-cv__job { break-inside: avoid; padding: 14px 0; border-bottom: 1px solid var(--cv-line); }
-.v-cv__job:last-child { border-bottom: 0; }
-.v-cv__job-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
-.v-cv__job h3 { margin: 0; min-width: 0; font-family: Sora, sans-serif; font-weight: 600; font-size: 16px; line-height: 1.3; letter-spacing: -0.01em; }
-.v-cv__job h3 span { font-family: Manrope, sans-serif; font-weight: 500; color: var(--cv-muted); }
-.v-cv__dates { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--cv-muted); }
-.v-cv__job ul { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; display: flex; flex-direction: column; gap: 4px; }
-
-.v-cv__projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; font-size: 13.5px; line-height: 1.55; }
-.v-cv__projects > div { break-inside: avoid; }
-
-/* phones: a full-width sheet with the header stacked */
-@media (max-width: 640px) {
-  .v-cv { width: auto; margin: 0; padding: 24px 16px 40px; border-radius: 0; box-shadow: none; }
-  .v-cv__head { flex-direction: column; align-items: flex-start; }
-  .v-cv__contact { text-align: left; }
-  .v-cv__titles h1 { font-size: 28px; }
-  .v-cv__skills { grid-template-columns: 1fr; gap: 0; }
-  .v-cv__skills dd { margin-bottom: 6px; }
-  .v-cv__projects { grid-template-columns: 1fr; }
-}
-
-/* print / Save as PDF */
-/* Zero page margins leave the browser no room for its header/footer (date, title, URL, page numbers).
-   The side margin is padding on the sheet; the top/bottom margin comes from the thead/tfoot spacers,
-   which browsers repeat on every printed page. */
-@page { size: letter; margin: 0; }
+/* print / Save as PDF: one 8.5 × 13 in sheet per page, no margins (so no browser header or footer) */
+@page { size: 8.5in 13in; margin: 0; }
 @media print {
   html, body.v-cv-body { background: #fff; }
   html { margin-top: 0 !important; }
-  /* Print the CV sheet only: hides the toolbar, admin bar and anything a host or plugin injects
+  /* Print the CV pages only: hides the toolbar, admin bar and anything a host or plugin injects
      (e.g. the hosting provider's badge, cookie banners, chat bubbles). */
   #wpadminbar, .v-cv-toolbar, body.v-cv-body > :not(.v-cv), html > :not(head):not(body) { display: none !important; }
-  .v-cv { width: auto; margin: 0; padding: 0 0.5in; border-radius: 0; box-shadow: none; }
-  .v-cv__frame { display: table; width: 100%; border-collapse: collapse; }
-  .v-cv__frame > tbody { display: table-row-group; }
-  .v-cv__frame > tbody > tr { display: table-row; }
-  .v-cv__frame > tbody > tr > td { display: table-cell; }
-  thead.v-cv__space { display: table-header-group; }
-  tfoot.v-cv__space { display: table-footer-group; }
-  .v-cv__space td { height: 0.5in; padding: 0; }
-  .v-cv-body a { color: var(--cv-ink); text-decoration: none; }
+  .v-cv { padding: 0; }
+  .v-cvx { zoom: 1 !important; gap: 0; display: block; }
+  .v-cvx__page { box-shadow: none; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .v-cvx__page:last-child { break-after: auto; }
 }

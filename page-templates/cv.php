@@ -2,17 +2,49 @@
 /**
  * Template Name: CV
  *
- * A printable, letter-size CV built from voyage_content( 'cv' ). It is a standalone
- * document (no site header or footer); "Save as PDF" opens the browser's print dialog.
+ * A printable CV built from voyage_content( 'cv' ): fixed 8.5 × 13 in pages, each with a blue sidebar
+ * and a main column, laid out page by page as in the design. It is a standalone document (no site
+ * header or footer); "Save as PDF" opens the browser's print dialog, which prints one sheet per page.
  *
  * @package Voyage
  */
 
 $voyage_cv       = (array) voyage_content( 'cv' );
-$voyage_email    = voyage_mod( 'email' );
-$voyage_location = voyage_mod( 'location' );
-$voyage_photo    = voyage_image_url( $voyage_cv['photo'] ?? '' );
+$voyage_pages    = array_values( (array) ( $voyage_cv['pages'] ?? array() ) );
 $voyage_name     = $voyage_cv['name'] ?? get_bloginfo( 'name' );
+$voyage_photo    = voyage_image_url( $voyage_cv['photo'] ?? '' );
+$voyage_email    = voyage_mod( 'email' );
+$voyage_phone    = voyage_mod( 'phone' );
+$voyage_linkedin = voyage_mod( 'linkedin' );
+$voyage_website  = $voyage_cv['website'] ?? '';
+$voyage_location = voyage_mod( 'location' );
+
+// Text with line breaks ("\n") as in the design, escaped.
+$voyage_lines = static function ( $text ) {
+	return nl2br( esc_html( (string) $text ), false );
+};
+
+// Contact rows for the first page's sidebar: [ icon, size modifier, link, HTML label ].
+$voyage_contacts = array();
+if ( $voyage_phone && voyage_tel_url( $voyage_phone ) ) {
+	$voyage_contacts[] = array( 'phone', 'lg', voyage_tel_url( $voyage_phone ), esc_html( $voyage_phone ) );
+}
+if ( $voyage_email ) {
+	$voyage_at         = strpos( $voyage_email, '@' );
+	$voyage_label      = false === $voyage_at ? esc_html( $voyage_email ) : esc_html( substr( $voyage_email, 0, $voyage_at ) ) . '<br>' . esc_html( substr( $voyage_email, $voyage_at ) );
+	$voyage_contacts[] = array( 'mail', 'lg', 'mailto:' . $voyage_email, $voyage_label );
+}
+if ( $voyage_website ) {
+	$voyage_contacts[] = array( 'globe', '', $voyage_website, esc_html( untrailingslashit( preg_replace( '#^https?://(www\.)?#', '', $voyage_website ) ) ) );
+}
+if ( $voyage_linkedin ) {
+	// linkedin.com/in/<br>handle
+	$voyage_label      = esc_html( untrailingslashit( preg_replace( '#^https?://(www\.)?#', '', $voyage_linkedin ) ) );
+	$voyage_contacts[] = array( 'link', '', $voyage_linkedin, preg_replace( '#/in/#', '/in/<br>', $voyage_label, 1 ) );
+}
+if ( $voyage_location ) {
+	$voyage_contacts[] = array( 'pin', '', '', '<span class="v-cvx__nowrap">' . esc_html( $voyage_location ) . '</span>' );
+}
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -29,98 +61,177 @@ $voyage_name     = $voyage_cv['name'] ?? get_bloginfo( 'name' );
 </div>
 
 <main class="v-cv">
-	<?php
-	// Print layout: the page prints with zero margins so the browser has no room for its own header/footer
-	// (date, title, URL, page numbers). The repeating thead/tfoot spacers give every printed page its top
-	// and bottom margin instead; on screen they are hidden and the table behaves like a plain block.
-	?>
-	<table class="v-cv__frame" role="presentation">
-		<thead class="v-cv__space" aria-hidden="true"><tr><td></td></tr></thead>
-		<tfoot class="v-cv__space" aria-hidden="true"><tr><td></td></tr></tfoot>
-		<tbody><tr><td>
-	<header class="v-cv__head">
-		<div class="v-cv__id">
-			<?php if ( $voyage_photo ) : ?>
-				<img class="v-cv__photo" src="<?php echo esc_url( $voyage_photo ); ?>" alt="<?php echo esc_attr( $voyage_name ); ?>" width="96" height="96">
-			<?php endif; ?>
-			<div class="v-cv__titles">
-				<h1><?php echo esc_html( $voyage_name ); ?></h1>
-				<?php if ( ! empty( $voyage_cv['headline'] ) ) : ?>
-					<div class="v-cv__headline"><?php echo esc_html( $voyage_cv['headline'] ); ?></div>
-				<?php endif; ?>
-			</div>
-		</div>
-		<address class="v-cv__contact">
-			<?php if ( $voyage_email ) : ?>
-				<a href="<?php echo esc_url( 'mailto:' . $voyage_email ); ?>"><?php echo esc_html( $voyage_email ); ?></a>
-			<?php endif; ?>
-			<?php if ( voyage_tel_url( voyage_mod( 'phone' ) ) ) : ?>
-				<a href="<?php echo esc_url( voyage_tel_url( voyage_mod( 'phone' ) ), array( 'tel' ) ); ?>"><?php echo esc_html( voyage_mod( 'phone' ) ); ?></a>
-			<?php endif; ?>
-			<?php if ( voyage_mod( 'linkedin' ) ) : ?>
-				<a href="<?php echo esc_url( voyage_mod( 'linkedin' ) ); ?>"><?php echo esc_html( untrailingslashit( preg_replace( '#^https?://(www\.)?#', '', voyage_mod( 'linkedin' ) ) ) ); ?></a>
-			<?php endif; ?>
-			<?php if ( $voyage_location ) : ?>
-				<span><?php echo esc_html( $voyage_location ); ?></span>
-			<?php endif; ?>
-		</address>
-	</header>
-
-	<?php if ( ! empty( $voyage_cv['summary'] ) ) : ?>
-		<section class="v-cv__section">
-			<p class="v-cv__summary"><?php echo esc_html( $voyage_cv['summary'] ); ?></p>
-		</section>
-	<?php endif; ?>
-
-	<?php if ( ! empty( $voyage_cv['skills'] ) ) : ?>
-		<section class="v-cv__section">
-			<h2><?php esc_html_e( 'Skills', 'nexs-voyage' ); ?></h2>
-			<dl class="v-cv__skills">
-				<?php foreach ( $voyage_cv['skills'] as $voyage_skill ) : ?>
-					<dt><?php echo esc_html( $voyage_skill['label'] ); ?></dt>
-					<dd><?php echo voyage_strong( $voyage_skill['text'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></dd>
-				<?php endforeach; ?>
-			</dl>
-		</section>
-	<?php endif; ?>
-
-	<?php if ( ! empty( $voyage_cv['jobs'] ) ) : ?>
-		<section class="v-cv__section">
-			<h2><?php esc_html_e( 'Experiences', 'nexs-voyage' ); ?></h2>
-			<?php foreach ( $voyage_cv['jobs'] as $voyage_job ) : ?>
-				<article class="v-cv__job">
-					<div class="v-cv__job-head">
-						<h3><?php echo esc_html( $voyage_job['role'] ); ?><?php if ( ! empty( $voyage_job['org'] ) ) : ?> <span>· <?php echo esc_html( $voyage_job['org'] ); ?></span><?php endif; ?></h3>
-						<?php if ( ! empty( $voyage_job['dates'] ) ) : ?>
-							<span class="v-cv__dates"><?php echo esc_html( $voyage_job['dates'] ); ?></span>
+	<div class="v-cvx" data-cv-pages>
+		<?php foreach ( $voyage_pages as $voyage_n => $voyage_page ) : ?>
+			<?php
+			$voyage_first = 0 === $voyage_n;
+			$voyage_last  = count( $voyage_pages ) - 1 === $voyage_n;
+			?>
+			<section class="v-cvx__page<?php echo $voyage_first ? ' v-cvx__page--first' : ''; ?>">
+				<aside class="v-cvx__side">
+					<?php if ( $voyage_first ) : ?>
+						<?php if ( $voyage_photo ) : ?>
+							<img class="v-cvx__photo" src="<?php echo esc_url( $voyage_photo ); ?>" alt="<?php echo esc_attr( $voyage_name ); ?>" width="192" height="196">
 						<?php endif; ?>
-					</div>
-					<?php if ( ! empty( $voyage_job['points'] ) ) : ?>
-						<ul>
-							<?php foreach ( $voyage_job['points'] as $voyage_point ) : ?>
-								<li><?php echo esc_html( $voyage_point ); ?></li>
-							<?php endforeach; ?>
-						</ul>
+						<?php if ( $voyage_contacts ) : ?>
+							<address class="v-cvx__contacts">
+								<?php foreach ( $voyage_contacts as $voyage_contact ) : ?>
+									<div class="v-cvx__contact">
+										<div class="v-cvx__contact-text<?php echo $voyage_contact[1] ? ' v-cvx__contact-text--' . esc_attr( $voyage_contact[1] ) : ''; ?>">
+											<?php if ( $voyage_contact[2] ) : ?>
+												<a href="<?php echo esc_url( $voyage_contact[2], array( 'http', 'https', 'mailto', 'tel' ) ); ?>"><?php echo $voyage_contact[3]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above. ?></a>
+											<?php else : ?>
+												<?php echo $voyage_contact[3]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above. ?>
+											<?php endif; ?>
+										</div>
+										<span class="v-cvx__contact-icon" aria-hidden="true"><?php voyage_icon( $voyage_contact[0], 17, 2 ); ?></span>
+									</div>
+								<?php endforeach; ?>
+							</address>
+						<?php endif; ?>
+						<div class="v-cvx__rule" aria-hidden="true"></div>
 					<?php endif; ?>
-				</article>
-			<?php endforeach; ?>
-		</section>
-	<?php endif; ?>
 
-	<?php if ( ! empty( $voyage_cv['projects'] ) ) : ?>
-		<section class="v-cv__section">
-			<h2><?php esc_html_e( 'Selected projects', 'nexs-voyage' ); ?></h2>
-			<div class="v-cv__projects">
-				<?php foreach ( $voyage_cv['projects'] as $voyage_project ) : ?>
-					<div><strong><?php echo esc_html( $voyage_project['title'] ); ?></strong> — <?php echo esc_html( $voyage_project['text'] ); ?></div>
-				<?php endforeach; ?>
-			</div>
-		</section>
-	<?php endif; ?>
-		</td></tr></tbody>
-	</table>
+					<?php if ( ! empty( $voyage_page['side'] ) ) : ?>
+						<div class="v-cvx__side-body">
+							<?php foreach ( $voyage_page['side'] as $voyage_block ) : ?>
+								<?php $voyage_type = $voyage_block['type'] ?? 'list'; ?>
+								<div class="v-cvx__block v-cvx__block--<?php echo esc_attr( $voyage_type ); ?><?php echo empty( $voyage_block['class'] ) ? '' : ' v-cvx__block--' . esc_attr( $voyage_block['class'] ); ?>">
+									<h2 class="v-cvx__side-title"><?php echo $voyage_lines( $voyage_block['title'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $voyage_lines. ?></h2>
+									<div class="v-cvx__side-items">
+										<?php foreach ( (array) ( $voyage_block['items'] ?? array() ) as $voyage_item ) : ?>
+											<?php if ( 'list' === $voyage_type ) : ?>
+												<div class="v-cvx__skill"><?php echo esc_html( $voyage_item ); ?></div>
+											<?php elseif ( 'tools' === $voyage_type ) : ?>
+												<div class="v-cvx__tool">
+													<div class="v-cvx__tool-label"><?php echo esc_html( $voyage_item['label'] ?? '' ); ?></div>
+													<div class="v-cvx__tool-value"><?php echo $voyage_lines( $voyage_item['value'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $voyage_lines. ?></div>
+												</div>
+											<?php else : ?>
+												<div class="v-cvx__entry<?php echo empty( $voyage_item['italic'] ) ? '' : ' v-cvx__entry--italic'; ?>"><?php echo $voyage_lines( $voyage_item['text'] ?? '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $voyage_lines. ?></div>
+												<?php if ( ! empty( $voyage_item['note'] ) ) : ?>
+													<div class="v-cvx__note"><?php echo esc_html( $voyage_item['note'] ); ?></div>
+												<?php endif; ?>
+											<?php endif; ?>
+										<?php endforeach; ?>
+									</div>
+								</div>
+							<?php endforeach; ?>
+						</div>
+					<?php endif; ?>
+				</aside>
+
+				<?php if ( $voyage_first ) : ?>
+					<svg class="v-cvx__banner v-cvx__banner--top" aria-hidden="true" width="553" height="186" viewBox="0 0 553 186">
+						<polygon points="0,0 76,126 0,186" class="v-cvx__light"></polygon>
+						<polygon points="553,0 480,126 553,186" class="v-cvx__light"></polygon>
+						<polygon points="0,0 553,0 480,126 76,126" class="v-cvx__dark"></polygon>
+					</svg>
+					<header class="v-cvx__header">
+						<h1><?php echo esc_html( $voyage_name ); ?></h1>
+						<?php if ( ! empty( $voyage_cv['headline'] ) ) : ?>
+							<div class="v-cvx__headline"><?php echo esc_html( $voyage_cv['headline'] ); ?></div>
+						<?php endif; ?>
+					</header>
+				<?php endif; ?>
+
+				<div class="v-cvx__main">
+					<?php foreach ( (array) ( $voyage_page['main'] ?? array() ) as $voyage_chunk ) : ?>
+						<?php
+						switch ( $voyage_chunk['type'] ?? '' ) :
+							case 'title':
+								?>
+								<h2 class="v-cvx__title"><?php echo esc_html( $voyage_chunk['text'] ); ?></h2>
+								<?php
+								break;
+							case 'text':
+								?>
+								<p class="v-cvx__text"><?php echo esc_html( $voyage_chunk['text'] ); ?></p>
+								<?php
+								break;
+							case 'company':
+								?>
+								<div class="v-cvx__company">
+									<h3><?php echo esc_html( $voyage_chunk['name'] ); ?></h3>
+									<?php if ( ! empty( $voyage_chunk['dates'] ) ) : ?>
+										<span class="v-cvx__dates"><?php echo esc_html( $voyage_chunk['dates'] ); ?></span>
+									<?php endif; ?>
+								</div>
+								<?php
+								break;
+							case 'role':
+								?>
+								<div class="v-cvx__role">
+									<h4><?php echo esc_html( $voyage_chunk['title'] ); ?></h4>
+									<?php if ( ! empty( $voyage_chunk['dates'] ) ) : ?>
+										<span class="v-cvx__dates"><?php echo esc_html( $voyage_chunk['dates'] ); ?></span>
+									<?php endif; ?>
+								</div>
+								<?php if ( ! empty( $voyage_chunk['points'] ) ) : ?>
+									<ul class="v-cvx__points">
+										<?php foreach ( $voyage_chunk['points'] as $voyage_point ) : ?>
+											<li><?php echo esc_html( $voyage_point ); ?></li>
+										<?php endforeach; ?>
+									</ul>
+								<?php endif; ?>
+								<?php
+								break;
+							case 'skills':
+								?>
+								<p class="v-cvx__skills"><b><?php esc_html_e( 'Skills:', 'nexs-voyage' ); ?></b> <?php echo esc_html( $voyage_chunk['text'] ); ?></p>
+								<?php
+								break;
+							case 'heading':
+								?>
+								<h2 class="v-cvx__heading"><?php echo esc_html( $voyage_chunk['text'] ); ?></h2>
+								<?php
+								break;
+							case 'projects':
+								// Two columns, filled top to bottom.
+								$voyage_items = array_values( (array) $voyage_chunk['items'] );
+								$voyage_cols  = array_chunk( $voyage_items, max( 1, (int) ceil( count( $voyage_items ) / 2 ) ) );
+								?>
+								<div class="v-cvx__projects">
+									<?php foreach ( $voyage_cols as $voyage_col ) : ?>
+										<div>
+											<?php foreach ( $voyage_col as $voyage_item ) : ?>
+												<div class="v-cvx__project"><b><?php echo esc_html( $voyage_item['title'] ); ?></b> — <?php echo esc_html( $voyage_item['text'] ); ?></div>
+											<?php endforeach; ?>
+										</div>
+									<?php endforeach; ?>
+								</div>
+								<?php
+								break;
+						endswitch;
+						?>
+					<?php endforeach; ?>
+				</div>
+
+				<?php if ( $voyage_last ) : ?>
+					<svg class="v-cvx__banner v-cvx__banner--bottom" aria-hidden="true" width="553" height="179" viewBox="0 0 553 179">
+						<polygon points="0,0 75,58.5 4,179 0,179" class="v-cvx__light"></polygon>
+						<polygon points="553,0 479,58.5 548,179 553,179" class="v-cvx__light"></polygon>
+						<polygon points="75,58.5 479,58.5 548,179 4,179" class="v-cvx__dark"></polygon>
+					</svg>
+				<?php endif; ?>
+			</section>
+		<?php endforeach; ?>
+	</div>
 </main>
 
+<script>
+	// Pages are a fixed 816 px wide (8.5 in); shrink them to fit narrow screens. Print always uses full size.
+	( function () {
+		var pages = document.querySelector( '[data-cv-pages]' );
+		if ( ! pages ) { return; }
+		function fit() {
+			var s = Math.min( 1, ( document.documentElement.clientWidth - 32 ) / 816 );
+			pages.style.zoom = s < 1 ? String( Math.max( s, 0.3 ) ) : '';
+		}
+		fit();
+		window.addEventListener( 'resize', fit );
+	}() );
+</script>
 <?php wp_footer(); ?>
 </body>
 </html>

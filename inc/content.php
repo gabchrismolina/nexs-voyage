@@ -59,7 +59,7 @@ function voyage_default_content() {
 			'role'        => 'Software Engineer',
 			'title'       => 'I engineer {PHP, WordPress & AI} systems businesses run on every day.',
 			'lede'        => 'Over a decade of custom plugins and themes, WooCommerce and Magento 2 stores, Laravel backends, API integrations and AI workflow automation — shipped and maintained in production.',
-			'primary'     => 'Download CV', // Links to the CV page (see voyage_cv_url()); hidden when there is none.
+			'primary'     => 'Download CV', // Opens the CV page, whose "Save as PDF" downloads the PDF (see voyage_cv_url()); hidden when there is none.
 			'secondary'   => 'View projects',
 			'visual_chip' => 'ai workflow · running',
 			'status'      => 'Available for new work',
@@ -1373,6 +1373,8 @@ function voyage_default_content() {
 			'headline' => 'Software Engineer · PHP, WordPress, Laravel & AI Workflow Automation',
 			'photo'    => 'assets/images/cv/gabriel-molina-v2.png',
 			'website'  => 'https://nexsorigin.com',
+			// Downloadable PDF of this CV, built from the CV page by bin/build-cv-pdf.sh; rebuild it after changing the CV.
+			'pdf'      => 'assets/cv/Gabriel-Christopher-Molina-CV.pdf',
 			'pages'    => array(
 				array(
 					'side' => array(

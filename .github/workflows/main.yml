@@ -89,6 +89,7 @@ jobs:
           rsync -a ./ dist/nexs-voyage/ \
             --exclude='.git/' \
             --exclude='.github/' \
+            --exclude='bin/' \
             --exclude='dist/' \
             --exclude='node_modules/' \
             --exclude='tests/' \

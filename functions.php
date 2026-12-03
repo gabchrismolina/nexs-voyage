@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VOYAGE_VERSION', '2.33.4' );
+define( 'VOYAGE_VERSION', '2.34.0' );
 define( 'VOYAGE_CV_TEMPLATE', 'page-templates/cv.php' );
 
 require get_template_directory() . '/inc/content.php';
@@ -122,7 +122,24 @@ function voyage_anchor( $id ) {
 }
 
 /**
- * Where "Download CV" points: the Customizer URL if set, else the first published page using the CV template.
+ * The ready-made CV PDF shipped with the theme (built by bin/build-cv-pdf.sh), if it exists.
+ *
+ * @return array{url: string, name: string}|null URL (versioned, so a new build isn't served from cache) and file name.
+ */
+function voyage_cv_pdf() {
+	$path = voyage_content( 'cv' )['pdf'] ?? '';
+	if ( ! is_string( $path ) || '' === $path || ! file_exists( get_theme_file_path( $path ) ) ) {
+		return null;
+	}
+	return array(
+		'url'  => add_query_arg( 'ver', VOYAGE_VERSION, get_theme_file_uri( $path ) ),
+		'name' => wp_basename( $path ),
+	);
+}
+
+/**
+ * Where "Download CV" points: the Customizer URL if set, else the CV preview page (the first published page
+ * using the CV template, whose "Save as PDF" downloads the theme's PDF), else that PDF itself.
  *
  * @return string URL, or '' when there is no CV.
  */
@@ -139,7 +156,31 @@ function voyage_cv_url() {
 			'post_status' => 'publish',
 		)
 	);
-	return $pages ? (string) get_permalink( $pages[0] ) : '';
+	if ( $pages ) {
+		return (string) get_permalink( $pages[0] );
+	}
+	$pdf = voyage_cv_pdf();
+	return $pdf ? $pdf['url'] : '';
+}
+
+/**
+ * Extra attributes and screen-reader note for a "Download CV" link to voyage_cv_url(): the CV page (or a
+ * Customizer URL) opens in a new tab; the theme's PDF, used only when there is no CV page, downloads directly.
+ *
+ * @return array{attrs: string, note: string} Escaped attributes (with a leading space) and the note text.
+ */
+function voyage_cv_link() {
+	$pdf = voyage_cv_pdf();
+	if ( $pdf && voyage_cv_url() === $pdf['url'] ) {
+		return array(
+			'attrs' => ' download="' . esc_attr( $pdf['name'] ) . '" type="application/pdf"',
+			'note'  => __( '(PDF)', 'nexs-voyage' ),
+		);
+	}
+	return array(
+		'attrs' => ' target="_blank" rel="noopener"',
+		'note'  => __( '(opens in a new tab)', 'nexs-voyage' ),
+	);
 }
 
 /**

@@ -4,7 +4,9 @@
  *
  * A printable CV built from voyage_content( 'cv' ): fixed 8.5 × 13 in pages, each with a blue sidebar
  * and a main column, laid out page by page as in the design. It is a standalone document (no site
- * header or footer); "Save as PDF" opens the browser's print dialog, which prints one sheet per page.
+ * header or footer). "Save as PDF" downloads the ready-made PDF built from this page by
+ * bin/build-cv-pdf.sh; without one, it opens the browser's print dialog instead.
+ * Printing gives one sheet per page either way.
  *
  * @package Voyage
  */
@@ -56,8 +58,13 @@ if ( $voyage_location ) {
 <?php wp_body_open(); ?>
 
 <div class="v-cv-toolbar">
-	<a class="v-cv-toolbar__back" href="<?php echo esc_url( home_url( '/#experience' ) ); ?>">← <?php esc_html_e( 'Back to site', 'nexs-voyage' ); ?></a>
-	<button type="button" class="v-cv-toolbar__print" onclick="window.print()"><?php voyage_icon( 'download', 16 ); ?><?php esc_html_e( 'Save as PDF', 'nexs-voyage' ); ?></button>
+	<a class="v-cv-toolbar__back" href="<?php echo esc_url( home_url( '/' ) ); ?>">← <?php esc_html_e( 'Back to site', 'nexs-voyage' ); ?></a>
+	<?php $voyage_pdf = voyage_cv_pdf(); ?>
+	<?php if ( $voyage_pdf ) : ?>
+		<a class="v-cv-toolbar__print" href="<?php echo esc_url( $voyage_pdf['url'] ); ?>" download="<?php echo esc_attr( $voyage_pdf['name'] ); ?>" type="application/pdf"><?php voyage_icon( 'download', 16 ); ?><?php esc_html_e( 'Save as PDF', 'nexs-voyage' ); ?></a>
+	<?php else : ?>
+		<button type="button" class="v-cv-toolbar__print" onclick="window.print()"><?php voyage_icon( 'download', 16 ); ?><?php esc_html_e( 'Save as PDF', 'nexs-voyage' ); ?></button>
+	<?php endif; ?>
 </div>
 
 <main class="v-cv">

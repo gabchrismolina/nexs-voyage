@@ -18,7 +18,8 @@ $voyage_cv    = voyage_cv_url();
 				<p><?php echo esc_html( $voyage_head['intro'] ); ?></p>
 			<?php endif; ?>
 			<?php if ( $voyage_cv ) : ?>
-				<a href="<?php echo esc_url( $voyage_cv ); ?>" class="v-btn v-btn--ghost v-btn--small" target="_blank" rel="noopener"><?php voyage_icon( 'download', 16 ); ?><?php esc_html_e( 'Download CV', 'nexs-voyage' ); ?><span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'nexs-voyage' ); ?></span></a>
+				<?php $voyage_cv_link = voyage_cv_link(); ?>
+				<a href="<?php echo esc_url( $voyage_cv ); ?>" class="v-btn v-btn--ghost v-btn--small"<?php echo $voyage_cv_link['attrs']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in voyage_cv_link(). ?>><?php voyage_icon( 'download', 16 ); ?><?php esc_html_e( 'Download CV', 'nexs-voyage' ); ?><span class="screen-reader-text"><?php echo esc_html( $voyage_cv_link['note'] ); ?></span></a>
 			<?php endif; ?>
 		</div>
 

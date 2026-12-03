@@ -1361,6 +1361,15 @@ function voyage_default_content() {
 				'avatar' => 'assets/images/reviews/jhonsent-marilao.png',
 				'url'    => 'https://www.linkedin.com/in/nexs-gabriel-molina/',
 			),
+			array(
+				'source' => 'LinkedIn · Recommendation',
+				'title'  => 'Reliable, adaptable and results-driven',
+				'quote'  => 'I had the pleasure of working with Gabriel at Sharesource. He is a reliable, adaptable, and results-driven professional with a strong sense of responsibility. He approaches his work with professionalism, communicates effectively, and works well with others. I would highly recommend Gabriel to any organisation looking for someone with his level of dedication and professionalism.',
+				'name'   => 'Chona Mercado',
+				'role'   => 'Recruitment & Talent Sourcing | Business Operations',
+				'avatar' => 'assets/images/reviews/chona-mercado.png',
+				'url'    => 'https://www.linkedin.com/in/nexs-gabriel-molina/',
+			),
 		),
 
 		// Printable CV (page template "CV"). Email, phone, LinkedIn and location come from the Customizer. **text** renders bold in skills.

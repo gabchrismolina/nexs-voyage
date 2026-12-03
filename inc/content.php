@@ -1365,10 +1365,10 @@ function voyage_default_content() {
 			),
 		),
 
-		// Printable CV (page template "CV"). Email, phone, LinkedIn and location come from the Customizer. **text** renders bold in skills.
+		// Printable CV (page template "CV", page-templates/cv.php): three 8.5 × 13 in pages, laid out page by page as in
+		// the design. Each page has a sidebar ('side') and a main column ('main'). Email, phone and location come from
+		// the Customizer; the website below is the CV's own.
 		'cv'             => array(
-			// The printable CV (page-templates/cv.php): three 8.5 × 13 in pages, laid out page by page as in the design.
-			// Each page has a sidebar ('side') and a main column ('main'); contact details come from the Customizer.
 			'name'     => 'Gabriel Christopher Molina',
 			'headline' => 'Software Engineer · PHP, WordPress, Laravel & AI Workflow Automation',
 			'photo'    => 'assets/images/cv/gabriel-molina-v2.png',
@@ -1402,7 +1402,7 @@ function voyage_default_content() {
 					),
 					'main' => array(
 						array( 'type' => 'title', 'text' => 'Overview' ),
-						array( 'type' => 'text', 'text' => 'Software engineer with 10+ years building and maintaining production systems — custom WordPress plugins and themes, WooCommerce and Magento 2 stores, HubSpot websites, Laravel backends, API integrations and AI workflow automation.' ),
+						array( 'type' => 'text', 'text' => 'Software engineer with 10+ years building and maintaining production systems - custom WordPress plugins and themes, WooCommerce and Magento 2 stores, HubSpot websites, Laravel backends, API integrations and AI workflow automation.' ),
 						array( 'type' => 'title', 'text' => 'Professional Experience' ),
 						array( 'type' => 'company', 'name' => 'ProNexis', 'dates' => 'Aug. 2024 – Nov. 2026' ),
 						array(

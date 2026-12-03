@@ -66,9 +66,9 @@ body.v-cv-body {
 .v-cvx__contact-text--lg { font-size: 16px; }
 .v-cvx__contact-icon { flex: none; width: 33px; height: 33px; border-radius: 50%; background: #fff; color: var(--cv-blue); display: grid; place-items: center; }
 .v-cvx__contact-icon svg { display: block; }
-.v-cvx__rule { position: absolute; left: 0; right: 0; top: 476px; height: 2px; background: #fff; opacity: .55; }
+.v-cvx__rule { position: absolute; left: 0; right: 0; top: 444px; height: 2px; background: #fff; opacity: .55; }
 .v-cvx__side-body { position: absolute; left: 37px; right: 34px; top: 64px; }
-.v-cvx__page--first .v-cvx__side-body { top: 504px; }
+.v-cvx__page--first .v-cvx__side-body { top: 472px; }
 .v-cvx__block + .v-cvx__block { margin-top: 18px; }
 .v-cvx__block--tools { margin-top: 22px; }
 .v-cvx .v-cvx__side-title { font-weight: 700; font-size: 15.5px; line-height: 20px; color: var(--cv-sky); white-space: nowrap; }

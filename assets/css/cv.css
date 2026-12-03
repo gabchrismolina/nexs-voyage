@@ -136,3 +136,9 @@ body.v-cv-body {
   .v-cvx__page { box-shadow: none; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .v-cvx__page:last-child { break-after: auto; }
 }
+/* Phones and tablets ignore the custom page size and print on US Letter (8.5 × 11 in): shrink each
+   13 in page to fit (13 × 0.846 ≈ 11). zoom, unlike transform, also shrinks the page's box, so the
+   page breaks still fall between pages. */
+@media print and (pointer: coarse) {
+  .v-cvx__page { zoom: .846; }
+}

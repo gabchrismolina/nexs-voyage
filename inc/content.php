@@ -221,7 +221,7 @@ function voyage_default_content() {
 			array(
 				'dates'  => 'Oct 2015 — Sep 2016',
 				'role'   => 'PHP Developer',
-				'org'    => 'Sharesource · Philippines',
+				'org'    => 'Sharesource Pty Ltd · Philippines',
 				'points' => array(
 					'Recover hacked websites built in WordPress, Drupal, CodeIgniter and Joomla.',
 					'Site cleanup, removing hacked/injected encoded code.',
@@ -234,7 +234,7 @@ function voyage_default_content() {
 			array(
 				'dates'  => 'Oct 2014 — Oct 2015',
 				'role'   => 'Office Manager / Digital Specialist',
-				'org'    => 'Sharesource · Philippines',
+				'org'    => 'Sharesource Pty Ltd · Philippines',
 				'points' => array(
 					'Oversees day-to-day business operations.',
 					'Organizing company events, training and workshops.',
@@ -248,7 +248,7 @@ function voyage_default_content() {
 			array(
 				'dates'  => 'Jul 2013 — Oct 2014',
 				'role'   => 'Administrative Support',
-				'org'    => 'Sharesource · Philippines',
+				'org'    => 'Sharesource Pty Ltd · Philippines',
 				'points' => array(
 					'Database management.',
 					'Liaising.',
@@ -1507,7 +1507,7 @@ function voyage_default_content() {
 								'Overall server maintenance — AWS server configuration, domain name pointing, certificate installation, Elastic IP configuration, etc.',
 							),
 						),
-						array( 'type' => 'company', 'name' => 'Sharesource', 'dates' => 'Jul. 2013 – Sept. 2016' ),
+						array( 'type' => 'company', 'name' => 'Sharesource Pty Ltd', 'dates' => 'Jul. 2013 – Sept. 2016' ),
 						array(
 							'type'   => 'role',
 							'title'  => 'PHP Developer',

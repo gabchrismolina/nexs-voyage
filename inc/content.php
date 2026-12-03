@@ -162,7 +162,7 @@ function voyage_default_content() {
 					'Performance optimization, debugging, and maintenance of production applications.',
 					'Delivery of feature enhancements based on business and client requirements.',
 				),
-				'skills' => array( 'PHP', 'Laravel', 'NodeJS', 'REST API', 'ReactJS', 'Tailwind', 'Bootstrap', 'CSS', 'jQuery', 'Vanilla JavaScript', 'HTML', 'Twilio Services', 'ConnexAI Athena', 'MySQL', 'AI Assistants (Codex, Claude, Junie)', 'Git' ),
+				'skills' => array( 'PHP', 'Laravel', 'NodeJS', 'TypeScript', 'REST API', 'ReactJS', 'Tailwind', 'Bootstrap', 'CSS', 'jQuery', 'Vanilla JavaScript', 'HTML', 'Twilio Services', 'ConnexAI Athena', 'Vapi AI', 'MySQL', 'AI Assistants (Codex, Claude, Junie)', 'Git' ),
 			),
 			array(
 				'dates'  => 'Nov 2019 — Nov 2026',
@@ -174,7 +174,7 @@ function voyage_default_content() {
 					'Built and maintained integrations with WooCommerce, Mailchimp, Firebase, and 15+ international payment gateways, including Stripe, PayPal, Authorize.Net, Braintree, PayU, and 2Checkout.',
 					'Troubleshot and resolved complex issues across the plugin and its integrations, ensuring stability and compatibility with evolving WordPress and WooCommerce environments.',
 				),
-				'skills' => array( 'PHP', 'API Integration', 'REST API', 'MySQL', 'Vanilla JavaScript', 'NodeJS', 'ReactJS', 'jQuery', 'Redux', 'CSS', 'Bootstrap', 'Tailwind', 'HTML', 'AI Assistants (Claude, Codex, Junie)', 'Postman' ),
+				'skills' => array( 'PHP', 'WordPress', 'REST API', 'MySQL', 'Vanilla JavaScript', 'NodeJS', 'ReactJS', 'jQuery', 'Redux', 'CSS', 'Bootstrap', 'Tailwind', 'HTML', 'AI Assistants (Claude, Codex, Junie)', 'Postman', 'Git' ),
 			),
 			array(
 				'dates'  => 'Sep 2016 — Aug 2024',
@@ -186,7 +186,7 @@ function voyage_default_content() {
 					'System development using Laravel Framework, Backpack, AdminLTE, Vue.js.',
 					'DevOps for any Linux-based servers.',
 				),
-				'skills' => array( 'PHP', 'Magento', 'Laravel', 'WooCommerce', 'HubSpot', 'Joomla', 'Drupal', 'React Native', 'ReactJS', 'VueJS', 'NodeJS', 'Knockout JS', 'jQuery', 'REST API', 'MySQL', 'Vanilla JavaScript', 'Redux', 'CSS', 'HTML', 'AI Workflows', 'AWS', 'Docker' ),
+				'skills' => array( 'PHP', 'Magento', 'Laravel', 'WooCommerce', 'HubSpot', 'Joomla', 'Drupal', 'React Native', 'ReactJS', 'VueJS', 'NodeJS', 'TypeScript', 'Knockout JS', 'jQuery', 'REST API', 'MySQL', 'Vanilla JavaScript', 'Redux', 'CSS', 'HTML', 'AI Workflows', 'AWS', 'Docker' ),
 			),
 			array(
 				'dates'  => 'Feb 2019 — Aug 2019',
@@ -1421,7 +1421,7 @@ function voyage_default_content() {
 								'Delivery of feature enhancements based on business and client requirements.',
 							),
 						),
-						array( 'type' => 'skills', 'text' => 'PHP, Laravel, NodeJS, REST API, ReactJS, Tailwind, Bootstrap, CSS, jQuery, Vanilla JavaScript, HTML, Twilio Services, ConnexAI Athena, MySQL, AI Assistants (Codex, Claude, Junie), Git' ),
+						array( 'type' => 'skills', 'text' => 'PHP, Laravel, NodeJS, TypeScript, REST API, ReactJS, Tailwind, Bootstrap, CSS, jQuery, Vanilla JavaScript, HTML, Twilio Services, ConnexAI Athena, Vapi AI, MySQL, AI Assistants (Codex, Claude, Junie), Git' ),
 						array( 'type' => 'company', 'name' => 'Tickera', 'dates' => 'Nov. 2019 – Nov. 2026' ),
 						array(
 							'type'   => 'role',
@@ -1433,7 +1433,7 @@ function voyage_default_content() {
 								'Troubleshot and resolved complex issues across the plugin and its integrations, ensuring stability and compatibility with evolving WordPress and WooCommerce environments.',
 							),
 						),
-						array( 'type' => 'skills', 'text' => 'PHP, API Integration, REST API, MySQL, Vanilla JavaScript, NodeJS, ReactJS, jQuery, Redux, CSS, Bootstrap, Tailwind, HTML, AI Assistants (Claude, Codex, Junie), Postman' ),
+						array( 'type' => 'skills', 'text' => 'PHP, WordPress, REST API, MySQL, Vanilla JavaScript, NodeJS, ReactJS, jQuery, Redux, CSS, Bootstrap, Tailwind, HTML, AI Assistants (Claude, Codex, Junie), Postman, Git' ),
 						array( 'type' => 'company', 'name' => 'Freelance', 'dates' => 'Sept. 2016 – Aug. 2024' ),
 						array(
 							'type'   => 'role',
@@ -1475,7 +1475,7 @@ function voyage_default_content() {
 						),
 					),
 					'main' => array(
-						array( 'type' => 'skills', 'text' => 'PHP, Magento, Laravel, WooCommerce, HubSpot, Joomla, Drupal, React Native, ReactJS, VueJS, NodeJS, Knockout JS, jQuery, REST API, MySQL, Vanilla JavaScript, Redux, CSS, HTML, AI Workflows, AWS, Docker' ),
+						array( 'type' => 'skills', 'text' => 'PHP, Magento, Laravel, WooCommerce, HubSpot, Joomla, Drupal, React Native, ReactJS, VueJS, NodeJS, TypeScript, Knockout JS, jQuery, REST API, MySQL, Vanilla JavaScript, Redux, CSS, HTML, AI Workflows, AWS, Docker' ),
 						array( 'type' => 'company', 'name' => 'Cryllis Inc.', 'dates' => 'Sept. 2016 – Aug. 2019' ),
 						array(
 							'type'   => 'role',

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VOYAGE_VERSION', '2.34.6' );
+define( 'VOYAGE_VERSION', '2.35.0' );
 define( 'VOYAGE_CV_TEMPLATE', 'page-templates/cv.php' );
 
 require get_template_directory() . '/inc/content.php';
@@ -67,16 +67,6 @@ function voyage_assets() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'voyage_assets' );
-
-/**
- * Apply the visitor's saved colour scheme before first paint (no flash of the wrong theme).
- */
-function voyage_theme_bootstrap() {
-	wp_print_inline_script_tag(
-		"try{var t=localStorage.getItem('voyage-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}"
-	);
-}
-add_action( 'wp_head', 'voyage_theme_bootstrap', 1 );
 
 /**
  * Preconnect to Google Fonts.

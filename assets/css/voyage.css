@@ -122,9 +122,6 @@ img, video, canvas, svg, iframe { max-width: 100%; }
   background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer;
 }
 .v-icon-btn:hover { background: var(--panel2); }
-.v-theme-toggle .v-moon,
-[data-theme="light"] .v-theme-toggle .v-sun { display: none; }
-[data-theme="light"] .v-theme-toggle .v-moon { display: block; }
 
 /* Mobile menu: under 900px the inline links and pill give way to a menu button + dropdown panel. */
 .v-menu-toggle { display: none; background: var(--panel2); }
@@ -153,8 +150,7 @@ img, video, canvas, svg, iframe { max-width: 100%; }
   display: grid; place-items: center; text-decoration: none; transition: filter .2s;
 }
 .v-contact:hover { color: var(--accent-ink); filter: brightness(1.08); }
-.v-nav__contact { display: flex; gap: 8px; align-items: center; }
-.v-nav__sep { width: 1px; height: 20px; background: var(--line); margin: 0 6px 0 4px; }
+.v-nav__contact { display: flex; gap: 8px; align-items: center; min-height: 44px; margin-right: 10px; }
 .v-menu__contact { display: flex; gap: 6px; margin-top: 6px; }
 .v-menu__contact:empty { display: none; }
 .v-contact--menu { flex: 1; width: auto; height: auto; min-height: 52px; border-radius: 14px; }

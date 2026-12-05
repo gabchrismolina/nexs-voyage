@@ -3,7 +3,6 @@
 	var root = document.documentElement;
 	var reduced = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 	var motion = document.body.classList.contains( 'voyage-motion' ) && ! reduced;
-	var redrawCanvas = null;
 
 	/* ── mobile menu ───────────────────────────────────────────────── */
 	var menuBtn = document.querySelector( '[data-menu-toggle]' );
@@ -41,14 +40,6 @@
 			if ( ! menu.hidden && event.target.closest( '#' + menu.id + ' a' ) ) {
 				setMenu( false );
 			}
-		}
-
-		var toggle = event.target.closest( '[data-theme-toggle]' );
-		if ( toggle ) {
-			var next = root.getAttribute( 'data-theme' ) === 'light' ? 'dark' : 'light';
-			root.setAttribute( 'data-theme', next );
-			try { localStorage.setItem( 'voyage-theme', next ); } catch ( e ) {}
-			if ( redrawCanvas ) { redrawCanvas(); }
 		}
 	} );
 
@@ -569,7 +560,6 @@
 		}
 		raf = requestAnimationFrame( frame );
 	} else {
-		redrawCanvas = draw;
 		// Repaint once the display font has loaded so the "AI" label uses Sora.
 		if ( document.fonts && document.fonts.ready ) { document.fonts.ready.then( draw ); }
 	}

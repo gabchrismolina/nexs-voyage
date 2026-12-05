@@ -126,8 +126,8 @@ function voyage_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'voyage_default_theme',
 		array(
-			'label'       => __( 'Default colour scheme', 'nexs-voyage' ),
-			'description' => __( 'Visitors can switch with the header toggle; their choice is remembered.', 'nexs-voyage' ),
+			'label'       => __( 'Colour scheme', 'nexs-voyage' ),
+			'description' => __( 'The scheme every visitor sees.', 'nexs-voyage' ),
 			'section'     => 'voyage',
 			'type'        => 'radio',
 			'choices'     => array(

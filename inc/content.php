@@ -56,7 +56,7 @@ function voyage_default_content() {
 			'command'     => 'whoami',
 			// Typed out under the command: name in full colour, then the role.
 			'name'        => 'Gabriel Molina',
-			'role'        => 'Software Engineer',
+			'role'        => 'AI Software Engineer',
 			'title'       => 'I engineer {PHP, WordPress & AI} systems businesses run on every day.',
 			'lede'        => 'Over a decade of custom plugins and themes, WooCommerce and Magento 2 stores, Laravel backends, API integrations and AI workflow automation — shipped and maintained in production.',
 			'primary'     => 'Download CV', // Opens the CV page, whose "Save as PDF" downloads the PDF (see voyage_cv_url()); hidden when there is none.
@@ -1370,7 +1370,7 @@ function voyage_default_content() {
 		// from the Customizer; the website below is the CV's own.
 		'cv'             => array(
 			'name'     => 'Gabriel Christopher Molina',
-			'headline' => 'Software Engineer · PHP, WordPress, Laravel & AI Workflow Automation',
+			'headline' => 'AI Software Engineer · PHP, WordPress, Laravel & AI Workflow Automation',
 			'photo'    => 'assets/images/cv/gabriel-molina-v2.png',
 			'website'  => 'https://nexsorigin.com',
 			// Downloadable PDF of this CV, built from the CV page by bin/build-cv-pdf.sh; rebuild it after changing the CV.

@@ -151,9 +151,9 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 }
 .v-contact:hover { color: var(--accent-ink); filter: brightness(1.08); }
 .v-nav__contact { display: flex; gap: 8px; align-items: center; min-height: 44px; margin-right: 10px; }
-.v-menu__contact { display: flex; gap: 6px; margin-top: 6px; }
+.v-menu__contact { display: flex; justify-content: flex-start; gap: 8px; margin-top: 8px; padding: 6px 18px 10px; }
 .v-menu__contact:empty { display: none; }
-.v-contact--menu { flex: 1; width: auto; height: auto; min-height: 52px; border-radius: 14px; }
+.v-menu__contact .v-contact { flex: none; }
 @media (max-width: 899.98px) {
   .v-nav > .v-nav__links, .v-nav__contact { display: none; }
   .v-menu-toggle { display: grid; }

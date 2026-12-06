@@ -65,6 +65,6 @@
 			)
 		);
 		?>
-		<div class="v-menu__contact"><?php echo voyage_contact_links( 'v-contact v-contact--menu', 17 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></div>
+		<div class="v-menu__contact"><?php echo voyage_contact_links( 'v-contact', 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></div>
 	</div>
 </header>

@@ -151,7 +151,7 @@ function voyage_default_content() {
 			array(
 				'dates'  => 'Aug 2024 — Dec 2026',
 				'role'   => 'Software Engineer',
-				'org'    => 'ProNexis · Contract · Remote',
+				'org'    => 'Pronexis · United States',
 				'points' => array(
 					'Built AI-powered workflow automation for inbound BPO operations using ConnexAI and Laravel, enabling intelligent routing and backend AI processing.',
 					'Development of AI endpoints to orchestrate and process AI-driven workflows.',
@@ -167,7 +167,7 @@ function voyage_default_content() {
 			array(
 				'dates'  => 'Nov 2019 — Dec 2026',
 				'role'   => 'Senior PHP | WordPress Plugin Developer',
-				'org'    => 'Tickera · Contract · Remote',
+				'org'    => 'WP Salad - Tickera · Srbija',
 				'points' => array(
 					'Ownership of the development, maintenance, and ongoing evolution of Tickera, a WordPress event ticketing platform, including its add-on ecosystem.',
 					'Designed and developed advanced ticketing features and add-ons, including interactive seating charts, ticket template/design tools, Gutenberg blocks, barcode scanning and validation, serial ticket codes, and custom checkout forms and fields.',
@@ -179,7 +179,7 @@ function voyage_default_content() {
 			array(
 				'dates'  => 'Sep 2016 — Aug 2024',
 				'role'   => 'Full Stack PHP Developer',
-				'org'    => 'Freelance Web Developer · Freelance',
+				'org'    => 'Freelance',
 				'points' => array(
 					'Full stack PHP web development not limited to e-commerce websites using Magento, WordPress WooCommerce, Laravel, HubSpot websites, Joomla CMS, Drupal, system integration and automation.',
 					'Data migration such as Magento 1.9x to 2.x and WordPress custom post types.',
@@ -191,7 +191,7 @@ function voyage_default_content() {
 			array(
 				'dates'  => 'Feb 2019 — Aug 2019',
 				'role'   => 'Ecommerce Web Development Team Lead',
-				'org'    => 'Cryllis Inc. · Metro Davao',
+				'org'    => 'Crylls Inc. · Davao, Philippines',
 				'points' => array(
 					'E-commerce website development in Magento 1.9x & 2.x framework and overall server maintenance.',
 					'System integrated with Mailchimp, Mandrill, and Neto.',
@@ -206,7 +206,7 @@ function voyage_default_content() {
 			array(
 				'dates'  => 'Sep 2016 — Feb 2019',
 				'role'   => 'Magento Developer',
-				'org'    => 'Cryllis Inc. · Philippines',
+				'org'    => 'Crylls Inc. · Davao, Philippines',
 				'points' => array(
 					'E-commerce website development using Magento Framework.',
 					'Magento modules and theme customization.',
@@ -221,7 +221,7 @@ function voyage_default_content() {
 			array(
 				'dates'  => 'Oct 2015 — Sep 2016',
 				'role'   => 'PHP Developer',
-				'org'    => 'Sharesource Pty Ltd · Philippines',
+				'org'    => 'Sharesource Pty Ltd · Davao, Philippines',
 				'points' => array(
 					'Recover hacked websites built in WordPress, Drupal, CodeIgniter and Joomla.',
 					'Site cleanup, removing hacked/injected encoded code.',
@@ -234,7 +234,7 @@ function voyage_default_content() {
 			array(
 				'dates'  => 'Oct 2014 — Oct 2015',
 				'role'   => 'Office Manager / Digital Specialist',
-				'org'    => 'Sharesource Pty Ltd · Philippines',
+				'org'    => 'Sharesource Pty Ltd · Davao, Philippines',
 				'points' => array(
 					'Oversees day-to-day business operations.',
 					'Organizing company events, training and workshops.',
@@ -248,7 +248,7 @@ function voyage_default_content() {
 			array(
 				'dates'  => 'Jul 2013 — Oct 2014',
 				'role'   => 'Administrative Support',
-				'org'    => 'Sharesource Pty Ltd · Philippines',
+				'org'    => 'Sharesource Pty Ltd · Davao, Philippines',
 				'points' => array(
 					'Database management.',
 					'Liaising.',
@@ -261,7 +261,7 @@ function voyage_default_content() {
 			array(
 				'dates'  => 'Jun 2013 — Jun 2018',
 				'role'   => 'Game Hardware / Software Engineer',
-				'org'    => 'ABS-CBN · Region XI – Davao, Philippines',
+				'org'    => 'ABS-CBN · Davao, Philippines',
 				'points' => array(
 					'Computer interfacing using programmable integrated circuit, MicroC programming and PIC Simulator.',
 					'Electronics and logic circuit designs using Proteus Designer.',
@@ -275,7 +275,7 @@ function voyage_default_content() {
 			array(
 				'dates'  => 'Nov 2012 — Mar 2013',
 				'role'   => 'Private Tutor',
-				'org'    => 'Baarde\'s Learning Center · Juan Luna St., Davao City',
+				'org'    => 'Baarde\'s Learning Center · Davao, Philippines',
 				'points' => array(
 					'Subjects: Geometry and Chemistry.',
 				),
@@ -1406,7 +1406,7 @@ function voyage_default_content() {
 						array( 'type' => 'title', 'text' => 'Overview' ),
 						array( 'type' => 'text', 'text' => 'Software engineer with 10+ years building and maintaining production systems - custom WordPress plugins and themes, WooCommerce and Magento 2 stores, HubSpot websites, Laravel backends, API integrations and AI workflow automation.' ),
 						array( 'type' => 'title', 'text' => 'Professional Experience' ),
-						array( 'type' => 'company', 'name' => 'ProNexis', 'dates' => 'Aug. 2024 – Dec. 2026' ),
+						array( 'type' => 'company', 'name' => 'Pronexis', 'dates' => 'Aug. 2024 – Dec. 2026' ),
 						array(
 							'type'   => 'role',
 							'title'  => 'Software Engineer',
@@ -1422,7 +1422,7 @@ function voyage_default_content() {
 							),
 						),
 						array( 'type' => 'skills', 'text' => 'PHP, Laravel, NodeJS, TypeScript, REST API, ReactJS, Tailwind, Bootstrap, CSS, jQuery, Vanilla JavaScript, HTML, Twilio Services, ConnexAI Athena, Vapi AI, LangChain, LangGraph, Deepgram, ElevenLabs, MySQL, AI Assistants (Codex, Claude, Junie), Git' ),
-						array( 'type' => 'company', 'name' => 'Tickera', 'dates' => 'Nov. 2019 – Dec. 2026' ),
+						array( 'type' => 'company', 'name' => 'WP Salad - Tickera', 'dates' => 'Nov. 2019 – Dec. 2026' ),
 						array(
 							'type'   => 'role',
 							'title'  => 'Senior PHP | WordPress Plugin Developer',
@@ -1476,7 +1476,7 @@ function voyage_default_content() {
 					),
 					'main' => array(
 						array( 'type' => 'skills', 'text' => 'PHP, Magento, Laravel, WooCommerce, HubSpot, Joomla, Drupal, React Native, ReactJS, VueJS, NodeJS, TypeScript, Knockout JS, jQuery, REST API, MySQL, Vanilla JavaScript, Redux, CSS, HTML, AI Workflows, AWS, Docker, CI/CD' ),
-						array( 'type' => 'company', 'name' => 'Cryllis Inc.', 'dates' => 'Sept. 2016 – Aug. 2019' ),
+						array( 'type' => 'company', 'name' => 'Crylls Inc.', 'dates' => 'Sept. 2016 – Aug. 2019' ),
 						array(
 							'type'   => 'role',
 							'title'  => 'Ecommerce Web Development Team Lead',
@@ -1553,7 +1553,7 @@ function voyage_default_content() {
 				array(
 					'side' => array(),
 					'main' => array(
-						array( 'type' => 'company', 'name' => 'ABS-CBN Regional Network', 'dates' => 'Jun. 2013 – Jun. 2018' ),
+						array( 'type' => 'company', 'name' => 'ABS-CBN', 'dates' => 'Jun. 2013 – Jun. 2018' ),
 						array(
 							'type'   => 'role',
 							'title'  => 'Game Hardware / Software Engineer',

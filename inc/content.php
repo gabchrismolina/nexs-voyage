@@ -1397,7 +1397,7 @@ function voyage_default_content() {
 							'title' => "AWARDS AND\nRECOGNITIONS",
 							'items' => array(
 								array( 'text' => "5th Regional Engineering\nEducation Congress\n(Design Project Finalist)", 'italic' => true ),
-								array( 'text' => "Techno Fair: Engeenering\nDesign Project\n(Award: Third Place)", 'italic' => true ),
+								array( 'text' => "Techno Fair: Engineering\nDesign Project\n(Award: Third Place)", 'italic' => true ),
 								array( 'text' => "Techno Fair: Robotics\nCompetition\n(Award: 2nd Runner Up)", 'italic' => true ),
 							),
 						),

@@ -149,7 +149,7 @@ function voyage_default_content() {
 		// The first role gets the glowing "current" dot. points: bullet list; skills: optional chips under a divider.
 		'experience'     => array(
 			array(
-				'dates'  => 'Aug 2024 — Nov 2026',
+				'dates'  => 'Aug 2024 — Dec 2026',
 				'role'   => 'Software Engineer',
 				'org'    => 'ProNexis · Contract · Remote',
 				'points' => array(
@@ -165,7 +165,7 @@ function voyage_default_content() {
 				'skills' => array( 'PHP', 'Laravel', 'NodeJS', 'TypeScript', 'REST API', 'ReactJS', 'Tailwind', 'Bootstrap', 'CSS', 'jQuery', 'Vanilla JavaScript', 'HTML', 'Twilio Services', 'ConnexAI Athena', 'Vapi AI', 'LangChain', 'LangGraph', 'Deepgram', 'ElevenLabs', 'MySQL', 'AI Assistants (Codex, Claude, Junie)', 'Git' ),
 			),
 			array(
-				'dates'  => 'Nov 2019 — Nov 2026',
+				'dates'  => 'Nov 2019 — Dec 2026',
 				'role'   => 'Senior PHP | WordPress Plugin Developer',
 				'org'    => 'Tickera · Contract · Remote',
 				'points' => array(
@@ -1406,7 +1406,7 @@ function voyage_default_content() {
 						array( 'type' => 'title', 'text' => 'Overview' ),
 						array( 'type' => 'text', 'text' => 'Software engineer with 10+ years building and maintaining production systems - custom WordPress plugins and themes, WooCommerce and Magento 2 stores, HubSpot websites, Laravel backends, API integrations and AI workflow automation.' ),
 						array( 'type' => 'title', 'text' => 'Professional Experience' ),
-						array( 'type' => 'company', 'name' => 'ProNexis', 'dates' => 'Aug. 2024 – Nov. 2026' ),
+						array( 'type' => 'company', 'name' => 'ProNexis', 'dates' => 'Aug. 2024 – Dec. 2026' ),
 						array(
 							'type'   => 'role',
 							'title'  => 'Software Engineer',
@@ -1422,7 +1422,7 @@ function voyage_default_content() {
 							),
 						),
 						array( 'type' => 'skills', 'text' => 'PHP, Laravel, NodeJS, TypeScript, REST API, ReactJS, Tailwind, Bootstrap, CSS, jQuery, Vanilla JavaScript, HTML, Twilio Services, ConnexAI Athena, Vapi AI, LangChain, LangGraph, Deepgram, ElevenLabs, MySQL, AI Assistants (Codex, Claude, Junie), Git' ),
-						array( 'type' => 'company', 'name' => 'Tickera', 'dates' => 'Nov. 2019 – Nov. 2026' ),
+						array( 'type' => 'company', 'name' => 'Tickera', 'dates' => 'Nov. 2019 – Dec. 2026' ),
 						array(
 							'type'   => 'role',
 							'title'  => 'Senior PHP | WordPress Plugin Developer',

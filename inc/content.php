@@ -45,6 +45,7 @@ function voyage_default_content() {
 
 		// Section id => menu label. Used when no Primary menu is assigned.
 		'nav'            => array(
+			'about'          => __( 'About', 'nexs-voyage' ),
 			'expertise'      => __( 'Expertise', 'nexs-voyage' ),
 			'experience'     => __( 'Experience', 'nexs-voyage' ),
 			'work'           => __( 'Projects', 'nexs-voyage' ),
@@ -73,24 +74,36 @@ function voyage_default_content() {
 		// Scrolling strip under the hero.
 		'stack'          => array( 'php 8.3', 'laravel', 'wordpress', 'woocommerce', 'gutenberg', 'rest apis', 'livewire', 'mysql', 'redis', 'stripe', 'openai', 'claude', 'n8n', 'docker', 'ci/cd' ),
 
+		// About: the first paragraph is the lead (full ink), the rest are muted.
+		'about'          => array(
+			"I'm an AI Software Engineer in Davao, Philippines and the founder of Nexs Origin, with 10+ years of building and maintaining production web systems. Most of my work is in PHP (WordPress plugins, Laravel apps and Magento stores), and more recently I've been building AI workflow automation: voice agents and LLM tool-calling that connect to the tools and systems a business already uses.",
+			"I've worked with AI for around two years, and it is now a core part of my web development workflow, where it significantly boosts my productivity. My AI-assisted workflow starts with orchestrating the infrastructure, filesystem architecture and database schema design. From there, I move on to codebase implementation and quality assurance testing.",
+			"I also handle the infrastructure side of a website project from the ground up: Linux server provisioning, DNS and domain configuration, and SSL/TLS certificates. On top of that, I implement caching layers, CI/CD pipelines and other tooling to fit each project's requirements.",
+		),
+
 		'sections'       => array(
+			'about'          => array(
+				'eyebrow' => '01 - about',
+				'title'   => "Hi, I'm Gabriel",
+				'intro'   => 'AI Software Engineer based in Davao, Philippines.',
+			),
 			'expertise'      => array(
-				'eyebrow' => '01 — expertise',
+				'eyebrow' => '02 - expertise',
 				'title'   => 'What I build',
 				'intro'   => 'Production-grade work across WordPress and Laravel, wired into the services a business already depends on.',
 			),
 			'experience'     => array(
-				'eyebrow' => '02 — experience',
+				'eyebrow' => '03 - experience',
 				'title'   => "Where I've shipped",
 				'intro'   => 'A decade across WordPress, Magento and Laravel — from agency e‑commerce to AI automation.',
 			),
 			'work'           => array(
-				'eyebrow' => '03 — projects',
+				'eyebrow' => '04 - projects',
 				'title'   => "Projects I've worked on",
 				'intro'   => 'The problem, the build, and what changed.',
 			),
 			'reviews'        => array(
-				'eyebrow' => '04 — reviews',
+				'eyebrow' => '05 - reviews',
 				'title'   => 'What clients & teams say',
 				'intro'   => 'Feedback from the clients and teams I’ve shipped with.',
 			),

@@ -1,4 +1,4 @@
-/* Voyage v3 — theme toggle, mobile menu, scroll reveal, project dialogs and galleries, and the hero "AI network" canvas. */
+/* Voyage v3 — mobile menu, section highlight in the nav, scroll reveal, project dialogs and galleries, and the hero "AI network" canvas. */
 ( function () {
 	var root = document.documentElement;
 	var reduced = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
@@ -42,6 +42,32 @@
 			}
 		}
 	} );
+
+	/* ── nav: highlight the link for the section on screen ─────────── */
+	// A section counts as current while it crosses a line 35% down the window.
+	// Links pointing to a section on another page (or to nothing) never light up.
+	var spyLinks = [].filter.call( document.querySelectorAll( '.v-nav__links a, .v-menu__links a' ), function ( a ) {
+		return a.hash && a.hash.length > 1 && a.pathname === location.pathname && a.host === location.host &&
+			document.getElementById( decodeURIComponent( a.hash.slice( 1 ) ) );
+	} );
+	if ( spyLinks.length ) {
+		var spyRaf = 0;
+		var spy = function () {
+			spyRaf = 0;
+			var y = window.innerHeight * 0.35, cur = null;
+			spyLinks.forEach( function ( a ) {
+				var r = document.getElementById( decodeURIComponent( a.hash.slice( 1 ) ) ).getBoundingClientRect();
+				if ( r.top <= y && r.bottom > y ) { cur = a.hash; }
+			} );
+			spyLinks.forEach( function ( a ) {
+				if ( a.hash === cur ) { a.setAttribute( 'aria-current', 'true' ); } else { a.removeAttribute( 'aria-current' ); }
+			} );
+		};
+		var spyOn = function () { if ( ! spyRaf ) { spyRaf = window.requestAnimationFrame( spy ); } };
+		window.addEventListener( 'scroll', spyOn, { passive: true } );
+		window.addEventListener( 'resize', spyOn );
+		spy();
+	}
 
 	/* ── reveal on scroll (only for elements that start below the fold) ── */
 	if ( motion && 'IntersectionObserver' in window ) {

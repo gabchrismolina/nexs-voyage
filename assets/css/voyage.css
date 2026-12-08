@@ -115,7 +115,8 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-nav__links { display: flex; gap: 4px; flex-wrap: wrap; font-size: 14px; list-style: none; margin: 0; padding: 0; }
 .v-nav__links a { display: block; color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 999px; font-weight: 500; }
 .v-nav__links a:hover,
-.v-nav__links .current-menu-item > a { color: var(--ink); background: var(--panel2); }
+.v-nav__links .current-menu-item > a,
+.v-nav__links a[aria-current="true"] { color: var(--ink); background: var(--panel2); }
 .v-nav__tools { display: flex; gap: 6px; align-items: center; }
 .v-icon-btn {
   width: 44px; height: 44px; padding: 0; border-radius: 999px; border: 1px solid var(--line);
@@ -143,7 +144,9 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 }
 .v-menu__links a::after { content: "→"; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .v-menu__links a:hover,
-.v-menu__links .current-menu-item > a { background: var(--panel2); color: var(--ink); }
+.v-menu__links .current-menu-item > a,
+.v-menu__links a[aria-current="true"] { background: var(--panel2); color: var(--ink); }
+.v-menu__links a[aria-current="true"]::after { color: var(--accent-text); }
 /* LinkedIn / call / email buttons (header and menu) */
 .v-contact {
   width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
@@ -162,6 +165,7 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 
 /* ── sections ───────────────────────────────────────────────────────── */
 .v-section { padding: 120px var(--gutter) 0; }
+.v-section--about,
 .v-section--expertise { padding-top: 110px; }
 .v-head { display: flex; flex-wrap: wrap; gap: 16px 48px; justify-content: space-between; align-items: flex-end; margin-bottom: 44px; }
 .v-head__titles { display: flex; flex-direction: column; gap: 14px; }
@@ -219,6 +223,14 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-marquee__track { display: flex; gap: 36px; width: max-content; margin: 0; padding: 0 0 0 36px; list-style: none; }
 .v-marquee__track li { display: flex; align-items: center; gap: 36px; white-space: nowrap; }
 .v-marquee__track li::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+/* ── about ──────────────────────────────────────────────────────────── */
+.v-about {
+  padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel);
+  display: flex; flex-direction: column; gap: 18px; min-width: 0;
+}
+.v-about p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--muted); text-wrap: pretty; }
+.v-about p:first-child { color: var(--ink); }
 
 /* ── expertise ──────────────────────────────────────────────────────── */
 .v-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }

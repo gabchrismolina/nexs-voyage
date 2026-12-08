@@ -183,6 +183,16 @@ if ( $voyage_location ) {
 								<?php endif; ?>
 								<?php
 								break;
+							case 'points':
+								// Bullets carried over from a role on the previous page (no heading).
+								?>
+								<ul class="v-cvx__points">
+									<?php foreach ( (array) $voyage_chunk['points'] as $voyage_point ) : ?>
+										<li><?php echo esc_html( $voyage_point ); ?></li>
+									<?php endforeach; ?>
+								</ul>
+								<?php
+								break;
 							case 'skills':
 								?>
 								<p class="v-cvx__skills"><b><?php esc_html_e( 'Skills:', 'nexs-voyage' ); ?></b> <?php echo esc_html( $voyage_chunk['text'] ); ?></p>

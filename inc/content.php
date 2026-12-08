@@ -166,16 +166,14 @@ function voyage_default_content() {
 				'role'   => 'Software Engineer',
 				'org'    => 'Pronexis · United States',
 				'points' => array(
-					'Built AI-powered workflow automation for inbound BPO operations using ConnexAI and Laravel, enabling intelligent routing and backend AI processing.',
-					'Development of AI endpoints to orchestrate and process AI-driven workflows.',
-					'Migration of legacy native PHP applications to the Laravel framework.',
-					'Integration of Twilio APIs for voice and communication workflows.',
-					'Design and development of RESTful APIs and backend services.',
-					'Development of custom business modules and enterprise system enhancements.',
-					'Performance optimization, debugging, and maintenance of production applications.',
-					'Delivery of feature enhancements based on business and client requirements.',
+					'Built AI-powered workflow automation for inbound BPO operations using ConnexAI, Vapi and Laravel, enabling intelligent routing and backend AI processing.',
+					'Built real-time voice AI agents on Twilio ConversationRelay and Twilio APIs, using Node.js WebSocket servers with Deepgram Flux speech recognition and ElevenLabs voices.',
+					'Orchestrated LLM workflows and tool-calling with LangChain and LangGraph through AI endpoints that process AI-driven workflows.',
+					'Migration of legacy native PHP applications to Laravel, with REST APIs and backend services consumed by Next.js and React.js frontends.',
+					'Development of custom business modules and enterprise system enhancements per business and client requirements.',
+					'Performance optimization, debugging and production maintenance.',
 				),
-				'skills' => array( 'PHP', 'Laravel', 'NodeJS', 'TypeScript', 'REST API', 'ReactJS', 'Tailwind', 'Bootstrap', 'CSS', 'jQuery', 'Vanilla JavaScript', 'HTML', 'Twilio Services', 'ConnexAI Athena', 'Vapi AI', 'LangChain', 'LangGraph', 'Deepgram', 'ElevenLabs', 'MySQL', 'AI Assistants (Codex, Claude, Junie)', 'Git' ),
+				'skills' => array( 'PHP', 'Laravel', 'NodeJS', 'WebSockets', 'TypeScript', 'REST API', 'ReactJS', 'NextJS', 'Tailwind', 'Bootstrap', 'CSS', 'jQuery', 'Vanilla JavaScript', 'HTML', 'Twilio Services', 'Twilio ConversationRelay', 'ConnexAI Athena', 'Vapi AI', 'LangChain', 'LangGraph', 'Deepgram Flux', 'ElevenLabs', 'MySQL', 'AI Assistants (Codex, Claude, Junie)', 'Git' ),
 			),
 			array(
 				'dates'  => 'Nov 2019 — Dec 2026',
@@ -1424,17 +1422,15 @@ function voyage_default_content() {
 							'type'   => 'role',
 							'title'  => 'Software Engineer',
 							'points' => array(
-								'Built AI-powered workflow automation for inbound BPO operations using ConnexAI and Laravel, enabling intelligent routing and backend AI processing.',
-								'Development of AI endpoints to orchestrate and process AI-driven workflows.',
-								'Migration of legacy native PHP applications to the Laravel framework.',
-								'Integration of Twilio APIs for voice and communication workflows.',
-								'Design and development of RESTful APIs and backend services.',
-								'Development of custom business modules and enterprise system enhancements.',
-								'Performance optimization, debugging, and maintenance of production applications.',
-								'Delivery of feature enhancements based on business and client requirements.',
+								'Built AI-powered workflow automation for inbound BPO operations using ConnexAI, Vapi and Laravel, enabling intelligent routing and backend AI processing.',
+								'Built real-time voice AI agents on Twilio ConversationRelay and Twilio APIs, using Node.js WebSocket servers with Deepgram Flux speech recognition and ElevenLabs voices.',
+								'Orchestrated LLM workflows and tool-calling with LangChain and LangGraph through AI endpoints that process AI-driven workflows.',
+								'Migration of legacy native PHP applications to Laravel, with REST APIs and backend services consumed by Next.js and React.js frontends.',
+								'Development of custom business modules and enterprise system enhancements per business and client requirements.',
+								'Performance optimization, debugging and production maintenance.',
 							),
 						),
-						array( 'type' => 'skills', 'text' => 'PHP, Laravel, NodeJS, TypeScript, REST API, ReactJS, Tailwind, Bootstrap, CSS, jQuery, Vanilla JavaScript, HTML, Twilio Services, ConnexAI Athena, Vapi AI, LangChain, LangGraph, Deepgram, ElevenLabs, MySQL, AI Assistants (Codex, Claude, Junie), Git' ),
+						array( 'type' => 'skills', 'text' => 'PHP, Laravel, NodeJS, WebSockets, TypeScript, REST API, ReactJS, NextJS, Tailwind, Bootstrap, CSS, jQuery, Vanilla JavaScript, HTML, Twilio Services, Twilio ConversationRelay, ConnexAI Athena, Vapi AI, LangChain, LangGraph, Deepgram Flux, ElevenLabs, MySQL, AI Assistants (Codex, Claude, Junie), Git' ),
 						array( 'type' => 'company', 'name' => 'WP Salad - Tickera', 'dates' => 'Nov. 2019 – Dec. 2026' ),
 						array(
 							'type'   => 'role',
@@ -1453,9 +1449,6 @@ function voyage_default_content() {
 							'title'  => 'Full Stack PHP Developer',
 							'points' => array(
 								'Full stack PHP web development not limited to e-commerce websites using Magento, WordPress WooCommerce, Laravel, HubSpot websites, Joomla CMS, Drupal, system integration and automation.',
-								'Data migration such as Magento 1.9x to 2.x and WordPress custom post types.',
-								'System development using Laravel Framework, Backpack, AdminLTE, Vue.js.',
-								'DevOps for any Linux-based servers.',
 							),
 						),
 					),
@@ -1488,6 +1481,15 @@ function voyage_default_content() {
 						),
 					),
 					'main' => array(
+						// Continued from the previous page.
+						array(
+							'type'   => 'points',
+							'points' => array(
+								'Data migration such as Magento 1.9x to 2.x and WordPress custom post types.',
+								'System development using Laravel Framework, Backpack, AdminLTE, Vue.js.',
+								'DevOps for any Linux-based servers.',
+							),
+						),
 						array( 'type' => 'skills', 'text' => 'PHP, Magento, Laravel, WooCommerce, HubSpot, Joomla, Drupal, React Native, ReactJS, VueJS, NodeJS, TypeScript, Knockout JS, jQuery, REST API, MySQL, Vanilla JavaScript, Redux, CSS, HTML, AI Workflows, AWS, Docker, CI/CD' ),
 						array( 'type' => 'company', 'name' => 'Crylls Inc.', 'dates' => 'Sept. 2016 – Aug. 2019' ),
 						array(
@@ -1557,8 +1559,6 @@ function voyage_default_content() {
 								'Liaising.',
 								'Lead generation.',
 								'Company\'s WordPress website maintenance.',
-								'Basic computer network design and implementation.',
-								'Data entries.',
 							),
 						),
 					),
@@ -1566,6 +1566,14 @@ function voyage_default_content() {
 				array(
 					'side' => array(),
 					'main' => array(
+						// Continued from the previous page.
+						array(
+							'type'   => 'points',
+							'points' => array(
+								'Basic computer network design and implementation.',
+								'Data entries.',
+							),
+						),
 						array( 'type' => 'company', 'name' => 'ABS-CBN', 'dates' => 'Jun. 2013 – Jun. 2018' ),
 						array(
 							'type'   => 'role',

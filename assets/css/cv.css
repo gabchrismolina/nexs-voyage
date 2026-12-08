@@ -114,6 +114,7 @@ body.v-cv-body {
 .v-cvx__company + .v-cvx__role { margin-top: 14px; }
 .v-cvx .v-cvx__role h4 { font-weight: 700; }
 .v-cvx .v-cvx__points { margin-top: 8px; padding: 0; list-style: none; }
+.v-cvx .v-cvx__main > .v-cvx__points:first-child { margin-top: 0; }
 .v-cvx__points li { position: relative; margin: 0 0 3px 44px; font-size: 12px; line-height: 16.6px; font-weight: 300; }
 .v-cvx__points li::before { content: "•"; position: absolute; left: -20px; top: 0; font-weight: 400; }
 .v-cvx .v-cvx__skills { margin: 7px 0 0 21px; font-size: 12px; line-height: 16.6px; font-weight: 300; }

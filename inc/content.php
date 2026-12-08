@@ -59,7 +59,7 @@ function voyage_default_content() {
 			'name'        => 'Gabriel Molina',
 			'role'        => 'AI Software Engineer',
 			'title'       => 'I engineer {PHP, WordPress & AI} systems businesses run on every day.',
-			'lede'        => 'Over a decade of custom plugins and themes, WooCommerce and Magento 2 stores, Laravel backends, API integrations and AI workflow automation — shipped and maintained in production.',
+			'lede'        => '10+ years building and maintaining production systems: custom WordPress plugins and themes, WooCommerce and Magento 2 stores, Laravel backends, third-party API integrations and LLM-driven AI workflow automation.',
 			'primary'     => 'Download CV', // Opens the CV page, whose "Save as PDF" downloads the PDF (see voyage_cv_url()); hidden when there is none.
 			'secondary'   => 'View projects',
 			'visual_chip' => 'ai workflow · running',

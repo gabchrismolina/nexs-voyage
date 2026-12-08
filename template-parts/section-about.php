@@ -11,7 +11,7 @@ if ( empty( $voyage_paras ) ) {
 	return;
 }
 ?>
-<section id="about" class="v-section v-section--about" data-screen-label="About">
+<section id="about" class="v-section v-section--about" data-screen-label="Founder">
 	<?php if ( ! empty( $voyage_head ) ) : ?>
 		<div class="v-head">
 			<div class="v-head__titles">

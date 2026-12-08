@@ -45,7 +45,7 @@ function voyage_default_content() {
 
 		// Section id => menu label. Used when no Primary menu is assigned.
 		'nav'            => array(
-			'about'          => __( 'About', 'nexs-voyage' ),
+			'about'          => __( 'Founder', 'nexs-voyage' ),
 			'expertise'      => __( 'Expertise', 'nexs-voyage' ),
 			'experience'     => __( 'Experience', 'nexs-voyage' ),
 			'work'           => __( 'Projects', 'nexs-voyage' ),
@@ -83,7 +83,7 @@ function voyage_default_content() {
 
 		'sections'       => array(
 			'about'          => array(
-				'eyebrow' => '01 - about',
+				'eyebrow' => '01 - founder',
 				'title'   => "Hi, I'm Gabriel",
 				'intro'   => 'AI Software Engineer based in Davao, Philippines.',
 			),

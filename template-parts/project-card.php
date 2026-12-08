@@ -19,7 +19,7 @@ $voyage_more = count( $voyage_tags ) - 5;
 		aria-label="<?php echo esc_attr( sprintf( /* translators: %s: project name. */ __( 'View project details: %s', 'nexs-voyage' ), $voyage_project['title'] ) ); ?>">
 		<span class="v-pcard__thumb">
 			<?php if ( $voyage_shots ) : ?>
-				<img src="<?php echo esc_url( $voyage_shots[0]['full'] ); ?>" alt="" loading="lazy" decoding="async">
+				<img src="<?php echo esc_url( $voyage_shots[0]['full'] ); ?>" alt="<?php echo esc_attr( $voyage_shots[0]['alt'] ); ?>" loading="lazy" decoding="async">
 				<span class="v-pcard__screens"><span class="v-pill__dot" aria-hidden="true"></span><?php echo esc_html( sprintf( /* translators: %d: number of screenshots. */ _n( '%d screen', '%d screens', count( $voyage_shots ), 'nexs-voyage' ), count( $voyage_shots ) ) ); ?></span>
 			<?php endif; ?>
 		</span>

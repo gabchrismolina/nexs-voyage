@@ -7,12 +7,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VOYAGE_VERSION', '2.35.8' );
+define( 'VOYAGE_VERSION', '2.35.9' );
 define( 'VOYAGE_CV_TEMPLATE', 'page-templates/cv.php' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/favicon.php';
+require get_template_directory() . '/inc/seo.php';
 
 /**
  * Theme supports and menus.

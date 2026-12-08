@@ -66,7 +66,7 @@ $voyage_multi = count( $voyage_shots ) > 1;
 								<?php foreach ( $voyage_shots as $voyage_i => $voyage_shot ) : ?>
 									<button type="button" class="v-pm__slide" data-gallery-open
 										aria-label="<?php echo esc_attr( sprintf( /* translators: 1: screenshot number, 2: screen name. */ __( 'Expand screenshot %1$s: %2$s', 'nexs-voyage' ), $voyage_shot['num'], $voyage_shot['title'] ) ); ?>">
-										<img src="<?php echo esc_url( $voyage_shot['full'] ); ?>" alt="" loading="lazy" decoding="async">
+										<img src="<?php echo esc_url( $voyage_shot['full'] ); ?>" alt="<?php echo esc_attr( $voyage_shot['alt'] ); ?>" loading="lazy" decoding="async">
 									</button>
 								<?php endforeach; ?>
 							</div>

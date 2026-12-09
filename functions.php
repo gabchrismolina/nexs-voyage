@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VOYAGE_VERSION', '2.35.16' );
+define( 'VOYAGE_VERSION', '2.35.17' );
 define( 'VOYAGE_CV_TEMPLATE', 'page-templates/cv.php' );
 
 require get_template_directory() . '/inc/content.php';

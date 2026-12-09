@@ -21,7 +21,7 @@ function voyage_mod_defaults() {
 		'location'      => 'Davao, 8000, Philippines',
 		'phone'         => '+63 975 790 4332',
 		'linkedin'      => 'https://www.linkedin.com/in/nexs-gabriel-molina/',
-		'default_theme' => 'dark',
+		'default_theme' => 'flame',
 		'motion'        => true,
 		'show_portrait' => true,
 		'cv'            => '',
@@ -52,7 +52,8 @@ function voyage_mod( $key ) {
  * @return string
  */
 function voyage_sanitize_theme( $value ) {
-	return 'light' === $value ? 'light' : 'dark';
+	// Flame (dark) or Mecha (light); the old 'light' / 'dark' values map across.
+	return in_array( $value, array( 'mecha', 'light' ), true ) ? 'mecha' : 'flame';
 }
 
 /**
@@ -137,8 +138,8 @@ function voyage_customize_register( $wp_customize ) {
 			'section'     => 'voyage',
 			'type'        => 'radio',
 			'choices'     => array(
-				'dark'  => __( 'Dark', 'nexs-voyage' ),
-				'light' => __( 'Light', 'nexs-voyage' ),
+				'flame' => __( 'Flame (dark)', 'nexs-voyage' ),
+				'mecha' => __( 'Mecha (light)', 'nexs-voyage' ),
 			),
 		)
 	);

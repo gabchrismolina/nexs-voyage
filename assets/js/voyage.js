@@ -414,7 +414,7 @@
 
 	function draw() {
 		var cs = getComputedStyle( root );
-		var A = cs.getPropertyValue( '--accent' ).trim() || '#4ade80';
+		var A = cs.getPropertyValue( '--accent' ).trim() || '#FFB162';
 		var INK = cs.getPropertyValue( '--ink' ).trim() || '#fff';
 		var AINK = cs.getPropertyValue( '--accent-ink' ).trim() || '#000';
 		var cx = W / 2, cy = H / 2, D = Math.min( W, H ), i, j, n;

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VOYAGE_VERSION', '2.35.14' );
+define( 'VOYAGE_VERSION', '2.35.15' );
 define( 'VOYAGE_CV_TEMPLATE', 'page-templates/cv.php' );
 
 require get_template_directory() . '/inc/content.php';
@@ -206,6 +206,11 @@ function voyage_contact_links( $class = 'v-contact', $icon_size = 15 ) {
 		/* translators: %s: email address. */
 		$links[] = array( 'mailto:' . voyage_mod( 'email' ), 'mail', sprintf( __( 'Email %s', 'nexs-voyage' ), voyage_mod( 'email' ) ), false );
 	}
+	$solid = array(
+		'linkedin' => 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z',
+		'phone'    => 'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z',
+		'mail'     => 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z',
+	);
 	ob_start();
 	foreach ( $links as $link ) {
 		list( $href, $icon, $label, $external ) = $link;
@@ -216,7 +221,11 @@ function voyage_contact_links( $class = 'v-contact', $icon_size = 15 ) {
 			esc_attr( $external ? $label . ' ' . __( '(opens in a new tab)', 'nexs-voyage' ) : $label ),
 			$external ? ' target="_blank" rel="noopener"' : ''
 		);
-		voyage_icon( $icon, $icon_size );
+		if ( isset( $solid[ $icon ] ) ) {
+			echo '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' . esc_attr( $solid[ $icon ] ) . '"></path></svg>'; // Filled glyphs, sized in CSS.
+		} else {
+			voyage_icon( $icon, $icon_size );
+		}
 		echo '</a>';
 	}
 	return (string) ob_get_clean();

@@ -2,32 +2,32 @@
 
 /* ── tokens ─────────────────────────────────────────────────────────── */
 :root,
-:root[data-theme="dark"] {
-  --bg: oklch(0.16 0.01 250);
-  --panel: oklch(0.195 0.012 250);
-  --panel2: oklch(0.225 0.014 250);
-  --ink: oklch(0.96 0.005 250);
-  --muted: oklch(0.72 0.012 250);
-  --line: oklch(1 0 0 / 0.09);
-  --accent: oklch(0.82 0.17 155);
-  --accent-text: oklch(0.82 0.17 155);
-  --accent-ink: oklch(0.2 0.04 155);
-  --accent2: oklch(0.82 0.15 75);
-  --glow: oklch(0.82 0.17 155 / 0.35);
+:root[data-theme="flame"] {
+  --bg: #1B2632;
+  --panel: #223040;
+  --panel2: #2C3B4D;
+  --ink: #EEE9DF;
+  --muted: #B9B2A3;
+  --line: rgba(238, 233, 223, 0.11);
+  --accent: #FFB162;
+  --accent-text: #FFB162;
+  --accent-ink: #1B2632;
+  --accent2: #D9805F;
+  --glow: rgba(255, 177, 98, 0.35);
   color-scheme: dark;
 }
-:root[data-theme="light"] {
-  --bg: oklch(0.985 0.003 250);
-  --panel: oklch(1 0 0);
-  --panel2: oklch(0.955 0.005 250);
-  --ink: oklch(0.2 0.012 250);
-  --muted: oklch(0.48 0.012 250);
-  --line: oklch(0.2 0.012 250 / 0.1);
-  --accent: oklch(0.72 0.17 155);
-  --accent-text: oklch(0.5 0.13 155);
-  --accent-ink: oklch(0.18 0.04 155);
-  --accent2: oklch(0.55 0.14 60);
-  --glow: oklch(0.72 0.17 155 / 0.3);
+:root[data-theme="mecha"] {
+  --bg: #ECECEA;
+  --panel: #F8F8F7;
+  --panel2: #E1E2E0;
+  --ink: #17181A;
+  --muted: #5B5E62;
+  --line: rgba(23, 24, 26, 0.12);
+  --accent: #E8802A;
+  --accent-text: #A64F0B;
+  --accent-ink: #1A1208;
+  --accent2: #3A3D41;
+  --glow: rgba(232, 128, 42, 0.30);
   color-scheme: light;
 }
 :root {
@@ -59,7 +59,7 @@ body {
 a { color: var(--accent-text); }
 a:hover { color: var(--ink); }
 img, video, canvas, svg, iframe { max-width: 100%; }
-::selection { background: oklch(0.82 0.17 155 / 0.3); }
+::selection { background: color-mix(in oklch, var(--accent) 30%, transparent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .screen-reader-text {
@@ -149,10 +149,11 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-menu__links a[aria-current="true"]::after { color: var(--accent-text); }
 /* LinkedIn / call / email buttons (header and menu) */
 .v-contact {
-  width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+  width: 28px; height: 28px; border-radius: 8px; border: 0; background: var(--accent); color: var(--accent-ink);
   display: grid; place-items: center; text-decoration: none; transition: filter .2s;
 }
 .v-contact:hover { color: var(--accent-ink); filter: brightness(1.08); }
+.v-contact svg { width: 13px; height: 13px; display: block; fill: currentColor; shape-rendering: geometricPrecision; }
 .v-nav__contact { display: flex; gap: 8px; align-items: center; min-height: 44px; margin-right: 10px; }
 .v-menu__contact { display: flex; justify-content: flex-start; gap: 8px; margin-top: 8px; padding: 6px 18px 10px; }
 .v-menu__contact:empty { display: none; }
@@ -537,7 +538,7 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 
 /* ── motion ─────────────────────────────────────────────────────────── */
 @keyframes voyage-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes voyage-pulse { 0%, 100% { box-shadow: 0 0 0 0 oklch(0.82 0.17 155 / .6); } 70% { box-shadow: 0 0 0 8px oklch(0.82 0.17 155 / 0); } }
+@keyframes voyage-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--accent) 60%, transparent); } 70% { box-shadow: 0 0 0 8px color-mix(in oklch, var(--accent) 0%, transparent); } }
 @keyframes voyage-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 
 .v-card, [data-reveal] {

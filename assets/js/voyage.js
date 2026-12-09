@@ -4,6 +4,17 @@
 	var reduced = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 	var motion = document.body.classList.contains( 'voyage-motion' ) && ! reduced;
 
+	/* ── old links: the Projects section was #work until 2.35.16 ─────── */
+	var projects = document.getElementById( 'projects' );
+	if ( '#work' === location.hash && projects ) {
+		history.replaceState( null, '', '#projects' );
+		var toProjects = function () {
+			projects.scrollIntoView( { behavior: 'instant' } );
+		};
+		toProjects();
+		window.addEventListener( 'load', toProjects, { once: true } );
+	}
+
 	/* ── mobile menu ───────────────────────────────────────────────── */
 	var menuBtn = document.querySelector( '[data-menu-toggle]' );
 	var menu = menuBtn && document.getElementById( menuBtn.getAttribute( 'aria-controls' ) );

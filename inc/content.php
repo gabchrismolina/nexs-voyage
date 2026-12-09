@@ -48,7 +48,7 @@ function voyage_default_content() {
 			'about'          => __( 'Founder', 'nexs-voyage' ),
 			'expertise'      => __( 'Expertise', 'nexs-voyage' ),
 			'experience'     => __( 'Experience', 'nexs-voyage' ),
-			'work'           => __( 'Projects', 'nexs-voyage' ),
+			'projects'       => __( 'Projects', 'nexs-voyage' ),
 			'reviews'        => __( 'Reviews', 'nexs-voyage' ),
 		),
 
@@ -97,7 +97,7 @@ function voyage_default_content() {
 				'title'   => "Where I've shipped",
 				'intro'   => 'A decade across WordPress, Magento and Laravel — from agency e‑commerce to AI automation.',
 			),
-			'work'           => array(
+			'projects'       => array(
 				'eyebrow' => '04 - projects',
 				'title'   => "Projects I've worked on",
 				'intro'   => 'The problem, the build, and what changed.',

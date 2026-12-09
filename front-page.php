@@ -9,7 +9,7 @@ get_header();
 ?>
 <main id="top" class="v-main">
 	<?php
-	foreach ( array( 'hero', 'marquee', 'about', 'expertise', 'experience', 'work', 'reviews' ) as $voyage_section ) {
+	foreach ( array( 'hero', 'marquee', 'about', 'expertise', 'experience', 'projects', 'reviews' ) as $voyage_section ) {
 		get_template_part( 'template-parts/section', $voyage_section );
 	}
 	?>

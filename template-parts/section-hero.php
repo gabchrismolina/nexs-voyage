@@ -29,7 +29,7 @@ $voyage_stats = voyage_content( 'stats' );
 					<?php $voyage_cv_link = voyage_cv_link(); ?>
 					<a href="<?php echo esc_url( $voyage_cv ); ?>" class="v-btn v-btn--primary"<?php echo $voyage_cv_link['attrs']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in voyage_cv_link(). ?>><?php echo esc_html( $voyage_hero['primary'] ); ?> <?php voyage_icon( 'download', 16, 2 ); ?><span class="screen-reader-text"><?php echo esc_html( $voyage_cv_link['note'] ); ?></span></a>
 				<?php endif; ?>
-				<a href="#work" class="v-btn v-btn--ghost"><?php echo esc_html( $voyage_hero['secondary'] ); ?></a>
+				<a href="#projects" class="v-btn v-btn--ghost"><?php echo esc_html( $voyage_hero['secondary'] ); ?></a>
 			</div>
 		</div>
 

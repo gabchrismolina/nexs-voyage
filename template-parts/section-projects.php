@@ -5,7 +5,7 @@
  * @package Voyage
  */
 
-$voyage_head     = voyage_content( 'sections' )['work'];
+$voyage_head     = voyage_content( 'sections' )['projects'];
 $voyage_projects = array_values( array_filter( (array) voyage_content( 'projects' ), static fn( $p ) => ! empty( $p['title'] ) ) );
 
 // Which filters each project belongs to, and how many projects each filter shows. Empty filters are dropped.
@@ -28,7 +28,7 @@ foreach ( (array) voyage_content( 'project_filters' ) as $voyage_filter ) {
 	}
 }
 ?>
-<section id="work" class="v-section" data-screen-label="Portfolio">
+<section id="projects" class="v-section" data-screen-label="Portfolio">
 	<div class="v-head">
 		<div class="v-head__titles">
 			<div class="v-eyebrow"><?php echo esc_html( $voyage_head['eyebrow'] ); ?></div>

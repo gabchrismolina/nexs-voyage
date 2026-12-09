@@ -112,8 +112,8 @@ function voyage_default_content() {
 		// Filter buttons above the projects. A project matches when its 'kind' is in 'kinds'; no 'kinds' = show all.
 		'project_filters' => array(
 			array( 'key' => 'all', 'label' => __( 'All', 'nexs-voyage' ) ),
-			array( 'key' => 'wp', 'label' => __( 'WordPress plugins', 'nexs-voyage' ), 'kinds' => array( 'WordPress plugin' ) ),
 			array( 'key' => 'ai', 'label' => __( 'Automation', 'nexs-voyage' ), 'kinds' => array( 'AI workflow automation', 'Workflow automation' ) ),
+			array( 'key' => 'wp', 'label' => __( 'WordPress plugins', 'nexs-voyage' ), 'kinds' => array( 'WordPress plugin' ) ),
 			array( 'key' => 'magento', 'label' => __( 'Magento stores', 'nexs-voyage' ), 'kinds' => array( 'Magento 2 store' ) ),
 			array( 'key' => 'hubspot', 'label' => __( 'HubSpot websites', 'nexs-voyage' ), 'kinds' => array( 'HubSpot website' ) ),
 		),
@@ -261,9 +261,9 @@ function voyage_default_content() {
 				'role'   => 'Administrative Support',
 				'org'    => 'Sharesource Pty Ltd · Davao, Philippines',
 				'points' => array(
-					'Database management.',
+					'Database management, maintaining customer and lead records in Zoho CRM and Salesforce CRM.',
 					'Liaising.',
-					'Lead generation.',
+					'Lead generation, sourcing and tracking leads through Zoho CRM and Salesforce CRM, with email campaigns in Mailchimp.',
 					'Company\'s WordPress website maintenance.',
 					'Basic computer network design and implementation.',
 					'Data entries.',
@@ -297,6 +297,165 @@ function voyage_default_content() {
 		// key: unique slug used for element IDs; kind: the solid badge; meta: the outlined badge.
 		// shots[].image: theme-relative path, attachment ID or URL.
 		'projects'       => array(
+			array(
+				'key'        => 'voiceai',
+				'kind'       => 'AI workflow automation',
+				'meta'       => 'voice ai · bpo · 2026',
+				'title'      => 'Athena — Inbound AI Voice Agent for BPO',
+				'summary'    => 'Inbound call automation for a BPO handling many home-service brands. Every brand’s calls reach an AI agent that books appointments, answers from configured FAQs and knowledge-base documents, and escalates to a live agent — built on ConnexAI’s drag-and-drop CRM workflows, with every call tracked in its dashboard.',
+				'tags'       => array( 'ConnexAI', 'Athena AI Agent', 'Drag-and-drop workflows', 'CRM', 'Laravel API', 'PHP', 'Google Calendar', 'GoHighLevel', 'Service Minder', 'Google Address Validation' ),
+				'highlights' => array(
+					array( 'title' => 'Drag-and-drop journeys', 'text' => 'booking, cancellation, rescheduling and out-of-coverage flows per brand.' ),
+					array( 'title' => 'FAQ & knowledge base', 'text' => 'Athena answers from each brand’s configured FAQs and documents.' ),
+					array( 'title' => 'Live-agent escalation', 'text' => 'transfers to a person or queue, with every outcome dispositioned in the CRM.' ),
+					array( 'title' => 'Laravel API backend', 'text' => 'endpoints for calendar availability, booking to Google Calendar, GoHighLevel and Service Minder, saving contacts and Google address validation.' ),
+				),
+				'shots'      => array(
+					array(
+						'image'  => 'assets/images/voice-ai/main-flow.png',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Main call flow',
+						'desc'   => 'The routing behind every inbound call, from caller lookup to the outcome it ends on.',
+						'points' => array(
+							'Checks for an existing appointment and SMS context first',
+							'Agent intents branch to booking, cancellation, escalation and out-of-service',
+							'Every path ends on a tagged result for reporting',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/agent-journey.png',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Brand agent journey',
+						'desc'   => 'Each brand gets its own Athena agent and main journey — instructions, reusable tools and actions wired into one drag-and-drop flow.',
+						'points' => array(
+							'Per-brand agent persona and receptionist role',
+							'Reusable tools: capture_contact, lead_questions, tool_trigger',
+							'Actions such as transfer_to_human and not_interested',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/out-of-coverage.jpg',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Out-of-coverage handling',
+						'desc'   => 'When the address falls outside the service area, Athena offers a live agent instead of a dead end.',
+						'points' => array(
+							'Validated address and ZIP drive the coverage branch',
+							'Transfers or ends politely based on the caller’s choice',
+							'Result tags record why the call ended',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/escalation.png',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Existing appointments & escalation',
+						'desc'   => 'Callers with a booking can reschedule, cancel or reach a person — each handled as its own journey.',
+						'points' => array(
+							'Reschedule hands off to the booking journey',
+							'Cancellation is confirmed before it runs',
+							'Human agent escalation as a reusable journey',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/disposition.jpg',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Disposition workflow',
+						'desc'   => 'After each call, the outcome is dispositioned and synced back to the CRM automatically.',
+						'points' => array(
+							'Success, reschedule, cancellation, voicemail and not-interested branches',
+							'Transcript and conversation messages saved to the contact',
+							'SMS follow-ups and CRM updates per outcome',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/testing-recap.png',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Booking recap test',
+						'desc'   => 'The test console runs the flow end to end and finishes with a recap the caller can correct.',
+						'points' => array(
+							'Service, date, time and validated address read back',
+							'SMS preference recorded',
+							'Contact updated in the CRM',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/call-history.jpg',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Call history dashboard',
+						'desc'   => 'The CRM dashboard tracks every conversation per brand — results, journeys and durations.',
+						'points' => array(
+							'Top results and journeys by share of calls',
+							'Conversation log with result and timestamps',
+							'Filter by brand and environment',
+						),
+					),
+				),
+			),
+			array(
+				'key'        => 'twilio',
+				'kind'       => 'AI workflow automation',
+				'meta'       => 'voice ai · custom build · 2026',
+				'title'      => 'Twilio ConversationRelay Voice Agent',
+				'summary'    => 'A from-scratch inbound voice agent for the same BPO brands. Twilio ConversationRelay streams each call to a Node WebSocket server, where LangChain and LangGraph drive the LLM and its tools — backed by Laravel runtime endpoints — to book appointments, answer questions and hand off to a live agent.',
+				'tags'       => array( 'Twilio ConversationRelay', 'Node.js', 'WebSockets', 'LangChain', 'LangGraph', 'Claude', 'Deepgram Flux', 'ElevenLabs', 'Laravel runtime endpoints', 'PHP', 'Google Calendar', 'Google Address Validation' ),
+				'highlights' => array(
+					array( 'title' => 'Custom voice stack', 'text' => 'a Node WebSocket server connecting Twilio calls to the LLM in real time.' ),
+					array( 'title' => 'LangChain & LangGraph', 'text' => 'agent graph handling conversation state, tools and booking steps.' ),
+					array( 'title' => 'Real-time speech', 'text' => 'Deepgram Flux speech-to-text and ElevenLabs text-to-speech through ConversationRelay.' ),
+					array( 'title' => 'Laravel runtime endpoints', 'text' => 'agent tools call runtime endpoints that reuse the Laravel API’s methods to check availability, book to Google Calendar and save contact details.' ),
+					array( 'title' => 'Operator visibility', 'text' => 'live turns, tool calls, latency and per-call cost, plus per-brand agent setup.' ),
+				),
+				'shots'      => array(
+					array(
+						'image'  => 'assets/images/voice-ai/operator-dashboard.png',
+						'group'  => 'Twilio ConversationRelay',
+						'title'  => 'Voice agent operator',
+						'desc'   => 'A live operator view for the custom Twilio agent — every turn, tool call and cost as it happens.',
+						'points' => array(
+							'Duration, turns, tokens and first-word latency',
+							'Tool calls with status and timing',
+							'Estimated Twilio and LLM cost per call',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/brand-agent-setup.jpg',
+						'group'  => 'Twilio ConversationRelay',
+						'title'  => 'Brand voice agent setup',
+						'desc'   => 'Admins configure each brand’s agent — voice, greeting, instructions and booking rules — then test and publish.',
+						'points' => array(
+							'ElevenLabs voices with preview samples',
+							'Contact fields, pre-booking and intake questions',
+							'Offering-dates rules with a live call-flow summary',
+						),
+					),
+				),
+			),
+			array(
+				'key'        => 'n8n',
+				'kind'       => 'Workflow automation',
+				'meta'       => 'bookkeeping · n8n',
+				'title'      => 'Drive Expense Sync',
+				'summary'    => 'An n8n workflow that finds invoice PDFs and images in nested Google Drive folders, reads bookkeeping data from structured filenames, and keeps a Google Sheets expense ledger in sync — without duplicates, with every write verified and logged.',
+				'tags'       => array( 'n8n', 'Google Drive API', 'Google Sheets API', 'OAuth2', 'JavaScript' ),
+				'highlights' => array(
+					array( 'title' => 'Filename parsing', 'text' => 'company, TIN, date, invoice number and amount validated from each file name.' ),
+					array( 'title' => 'Duplicate prevention', 'text' => 'TIN + invoice number matching, with optional Business Registry enrichment.' ),
+					array( 'title' => 'Verified writes', 'text' => 'inserted rows are read back before a success is logged to the audit sheet.' ),
+					array( 'title' => 'Safe removal sync', 'text' => 'expenses missing from Drive are deleted, with bulk-deletion safeguards and verification.' ),
+				),
+				'shots'      => array(
+					array(
+						'image'  => 'assets/images/n8n/workflow.png',
+						'group'  => 'n8n workflow',
+						'title'  => 'Invoice to Spreadsheet',
+						'desc'   => 'The full sync: discover invoices in Drive, parse and validate each filename, insert or skip, verify every write, and remove expenses whose invoices are gone.',
+						'points' => array(
+							'Year → month → invoice folder discovery in Google Drive',
+							'Insert, duplicate-skip and review-exception branches',
+							'Read-back verification with audit and exception logs',
+						),
+					),
+				),
+			),
 			array(
 				'key'        => 'nexs',
 				'kind'       => 'WordPress plugin',
@@ -899,165 +1058,6 @@ function voyage_default_content() {
 				),
 			),
 			array(
-				'key'        => 'voiceai',
-				'kind'       => 'AI workflow automation',
-				'meta'       => 'voice ai · bpo · 2026',
-				'title'      => 'Athena — Inbound AI Voice Agent for BPO',
-				'summary'    => 'Inbound call automation for a BPO handling many home-service brands. Every brand’s calls reach an AI agent that books appointments, answers from configured FAQs and knowledge-base documents, and escalates to a live agent — built on ConnexAI’s drag-and-drop CRM workflows, with every call tracked in its dashboard.',
-				'tags'       => array( 'ConnexAI', 'Athena AI Agent', 'Drag-and-drop workflows', 'CRM', 'Laravel API', 'PHP', 'Google Calendar', 'GoHighLevel', 'Service Minder', 'Google Address Validation' ),
-				'highlights' => array(
-					array( 'title' => 'Drag-and-drop journeys', 'text' => 'booking, cancellation, rescheduling and out-of-coverage flows per brand.' ),
-					array( 'title' => 'FAQ & knowledge base', 'text' => 'Athena answers from each brand’s configured FAQs and documents.' ),
-					array( 'title' => 'Live-agent escalation', 'text' => 'transfers to a person or queue, with every outcome dispositioned in the CRM.' ),
-					array( 'title' => 'Laravel API backend', 'text' => 'endpoints for calendar availability, booking to Google Calendar, GoHighLevel and Service Minder, saving contacts and Google address validation.' ),
-				),
-				'shots'      => array(
-					array(
-						'image'  => 'assets/images/voice-ai/main-flow.png',
-						'group'  => 'ConnexAI · Athena',
-						'title'  => 'Main call flow',
-						'desc'   => 'The routing behind every inbound call, from caller lookup to the outcome it ends on.',
-						'points' => array(
-							'Checks for an existing appointment and SMS context first',
-							'Agent intents branch to booking, cancellation, escalation and out-of-service',
-							'Every path ends on a tagged result for reporting',
-						),
-					),
-					array(
-						'image'  => 'assets/images/voice-ai/agent-journey.png',
-						'group'  => 'ConnexAI · Athena',
-						'title'  => 'Brand agent journey',
-						'desc'   => 'Each brand gets its own Athena agent and main journey — instructions, reusable tools and actions wired into one drag-and-drop flow.',
-						'points' => array(
-							'Per-brand agent persona and receptionist role',
-							'Reusable tools: capture_contact, lead_questions, tool_trigger',
-							'Actions such as transfer_to_human and not_interested',
-						),
-					),
-					array(
-						'image'  => 'assets/images/voice-ai/out-of-coverage.jpg',
-						'group'  => 'ConnexAI · Athena',
-						'title'  => 'Out-of-coverage handling',
-						'desc'   => 'When the address falls outside the service area, Athena offers a live agent instead of a dead end.',
-						'points' => array(
-							'Validated address and ZIP drive the coverage branch',
-							'Transfers or ends politely based on the caller’s choice',
-							'Result tags record why the call ended',
-						),
-					),
-					array(
-						'image'  => 'assets/images/voice-ai/escalation.png',
-						'group'  => 'ConnexAI · Athena',
-						'title'  => 'Existing appointments & escalation',
-						'desc'   => 'Callers with a booking can reschedule, cancel or reach a person — each handled as its own journey.',
-						'points' => array(
-							'Reschedule hands off to the booking journey',
-							'Cancellation is confirmed before it runs',
-							'Human agent escalation as a reusable journey',
-						),
-					),
-					array(
-						'image'  => 'assets/images/voice-ai/disposition.jpg',
-						'group'  => 'ConnexAI · Athena',
-						'title'  => 'Disposition workflow',
-						'desc'   => 'After each call, the outcome is dispositioned and synced back to the CRM automatically.',
-						'points' => array(
-							'Success, reschedule, cancellation, voicemail and not-interested branches',
-							'Transcript and conversation messages saved to the contact',
-							'SMS follow-ups and CRM updates per outcome',
-						),
-					),
-					array(
-						'image'  => 'assets/images/voice-ai/testing-recap.png',
-						'group'  => 'ConnexAI · Athena',
-						'title'  => 'Booking recap test',
-						'desc'   => 'The test console runs the flow end to end and finishes with a recap the caller can correct.',
-						'points' => array(
-							'Service, date, time and validated address read back',
-							'SMS preference recorded',
-							'Contact updated in the CRM',
-						),
-					),
-					array(
-						'image'  => 'assets/images/voice-ai/call-history.jpg',
-						'group'  => 'ConnexAI · Athena',
-						'title'  => 'Call history dashboard',
-						'desc'   => 'The CRM dashboard tracks every conversation per brand — results, journeys and durations.',
-						'points' => array(
-							'Top results and journeys by share of calls',
-							'Conversation log with result and timestamps',
-							'Filter by brand and environment',
-						),
-					),
-				),
-			),
-			array(
-				'key'        => 'twilio',
-				'kind'       => 'AI workflow automation',
-				'meta'       => 'voice ai · custom build · 2026',
-				'title'      => 'Twilio ConversationRelay Voice Agent',
-				'summary'    => 'A from-scratch inbound voice agent for the same BPO brands. Twilio ConversationRelay streams each call to a Node WebSocket server, where LangChain and LangGraph drive the LLM and its tools — backed by Laravel runtime endpoints — to book appointments, answer questions and hand off to a live agent.',
-				'tags'       => array( 'Twilio ConversationRelay', 'Node.js', 'WebSockets', 'LangChain', 'LangGraph', 'Claude', 'Deepgram Flux', 'ElevenLabs', 'Laravel runtime endpoints', 'PHP', 'Google Calendar', 'Google Address Validation' ),
-				'highlights' => array(
-					array( 'title' => 'Custom voice stack', 'text' => 'a Node WebSocket server connecting Twilio calls to the LLM in real time.' ),
-					array( 'title' => 'LangChain & LangGraph', 'text' => 'agent graph handling conversation state, tools and booking steps.' ),
-					array( 'title' => 'Real-time speech', 'text' => 'Deepgram Flux speech-to-text and ElevenLabs text-to-speech through ConversationRelay.' ),
-					array( 'title' => 'Laravel runtime endpoints', 'text' => 'agent tools call runtime endpoints that reuse the Laravel API’s methods to check availability, book to Google Calendar and save contact details.' ),
-					array( 'title' => 'Operator visibility', 'text' => 'live turns, tool calls, latency and per-call cost, plus per-brand agent setup.' ),
-				),
-				'shots'      => array(
-					array(
-						'image'  => 'assets/images/voice-ai/operator-dashboard.png',
-						'group'  => 'Twilio ConversationRelay',
-						'title'  => 'Voice agent operator',
-						'desc'   => 'A live operator view for the custom Twilio agent — every turn, tool call and cost as it happens.',
-						'points' => array(
-							'Duration, turns, tokens and first-word latency',
-							'Tool calls with status and timing',
-							'Estimated Twilio and LLM cost per call',
-						),
-					),
-					array(
-						'image'  => 'assets/images/voice-ai/brand-agent-setup.jpg',
-						'group'  => 'Twilio ConversationRelay',
-						'title'  => 'Brand voice agent setup',
-						'desc'   => 'Admins configure each brand’s agent — voice, greeting, instructions and booking rules — then test and publish.',
-						'points' => array(
-							'ElevenLabs voices with preview samples',
-							'Contact fields, pre-booking and intake questions',
-							'Offering-dates rules with a live call-flow summary',
-						),
-					),
-				),
-			),
-			array(
-				'key'        => 'n8n',
-				'kind'       => 'Workflow automation',
-				'meta'       => 'bookkeeping · n8n',
-				'title'      => 'Drive Expense Sync',
-				'summary'    => 'An n8n workflow that finds invoice PDFs and images in nested Google Drive folders, reads bookkeeping data from structured filenames, and keeps a Google Sheets expense ledger in sync — without duplicates, with every write verified and logged.',
-				'tags'       => array( 'n8n', 'Google Drive API', 'Google Sheets API', 'OAuth2', 'JavaScript' ),
-				'highlights' => array(
-					array( 'title' => 'Filename parsing', 'text' => 'company, TIN, date, invoice number and amount validated from each file name.' ),
-					array( 'title' => 'Duplicate prevention', 'text' => 'TIN + invoice number matching, with optional Business Registry enrichment.' ),
-					array( 'title' => 'Verified writes', 'text' => 'inserted rows are read back before a success is logged to the audit sheet.' ),
-					array( 'title' => 'Safe removal sync', 'text' => 'expenses missing from Drive are deleted, with bulk-deletion safeguards and verification.' ),
-				),
-				'shots'      => array(
-					array(
-						'image'  => 'assets/images/n8n/workflow.png',
-						'group'  => 'n8n workflow',
-						'title'  => 'Invoice to Spreadsheet',
-						'desc'   => 'The full sync: discover invoices in Drive, parse and validate each filename, insert or skip, verify every write, and remove expenses whose invoices are gone.',
-						'points' => array(
-							'Year → month → invoice folder discovery in Google Drive',
-							'Insert, duplicate-skip and review-exception branches',
-							'Read-back verification with audit and exception logs',
-						),
-					),
-				),
-			),
-			array(
 				'key'        => 'edisons',
 				'kind'       => 'Magento 2 store',
 				'meta'       => 'e-commerce · retail',
@@ -1555,10 +1555,8 @@ function voyage_default_content() {
 							'title'  => 'Administrative Support',
 							'dates'  => 'Jul. 2013 – Oct. 2014',
 							'points' => array(
-								'Database management.',
+								'Database management, maintaining customer and lead records in Zoho CRM and Salesforce CRM.',
 								'Liaising.',
-								'Lead generation.',
-								'Company\'s WordPress website maintenance.',
 							),
 						),
 					),
@@ -1570,6 +1568,8 @@ function voyage_default_content() {
 						array(
 							'type'   => 'points',
 							'points' => array(
+								'Lead generation, sourcing and tracking leads through Zoho CRM and Salesforce CRM, with email campaigns in Mailchimp.',
+								'Company\'s WordPress website maintenance.',
 								'Basic computer network design and implementation.',
 								'Data entries.',
 							),
@@ -1594,19 +1594,6 @@ function voyage_default_content() {
 							'title'  => 'Private Tutor',
 							'points' => array(
 								'Subjects: Geometry and Chemistry.',
-							),
-						),
-						array( 'type' => 'heading', 'text' => 'Selected Projects' ),
-						array(
-							'type'  => 'projects',
-							'items' => array(
-								array( 'title' => 'Nexs AI Chatbot for Booking', 'text' => 'WordPress plugin: AI booking assistant with six LLM providers and guarded tool calling.' ),
-								array( 'title' => 'EReseller Hub', 'text' => 'WordPress e-commerce plugin with eBay publishing and reseller datafeeds.' ),
-								array( 'title' => 'Athena Inbound AI Voice Agent', 'text' => 'ConnexAI journeys for a multi-brand BPO, backed by a Laravel API.' ),
-								array( 'title' => 'Twilio ConversationRelay Voice Agent', 'text' => 'custom Node.js, LangChain and LangGraph voice stack.' ),
-								array( 'title' => 'Edisons & Mytopia', 'text' => 'Magento 2.4 retail stores with Algolia AI-powered search.' ),
-								array( 'title' => 'Sharesource', 'text' => 'corporate HubSpot website built from scratch with custom modules.' ),
-								array( 'title' => 'Drive Expense Sync', 'text' => 'n8n workflow syncing Google Drive invoices into a Sheets ledger.' ),
 							),
 						),
 					),

@@ -1418,7 +1418,7 @@ function voyage_default_content() {
 		// from the Customizer; the website below is the CV's own.
 		'cv'             => array(
 			'name'     => 'Gabriel Christopher Molina',
-			'headline' => 'AI Software Engineer · PHP, Laravel, AI Workflow Automation and WordPress',
+			'headline' => 'AI Software Engineer · PHP, Laravel, AI Workflow Automation, Magento and WordPress',
 			'photo'    => 'assets/images/cv/gabriel-molina-v2.png',
 			'website'  => 'https://nexsorigin.com',
 			// Downloadable PDF of this CV, built from the CV page by bin/build-cv-pdf.sh; rebuild it after changing the CV.
@@ -1452,7 +1452,7 @@ function voyage_default_content() {
 					),
 					'main' => array(
 						array( 'type' => 'title', 'text' => 'Overview' ),
-						array( 'type' => 'text', 'text' => 'Software engineer with 10+ years building and maintaining production systems - Laravel backends, AI workflow automation, API integrations, Magento 2 and WooCommerce stores, HubSpot websites, and custom WordPress plugins and themes.' ),
+						array( 'type' => 'text', 'text' => 'Software engineer with 10+ years building and maintaining production systems - Laravel backends, AI workflow automation, API integrations, Magento 2 and WooCommerce stores, WordPress plugins and themes development, and HubSpot websites.' ),
 						array( 'type' => 'title', 'text' => 'Professional Experience' ),
 						array( 'type' => 'company', 'name' => 'Pronexis', 'dates' => 'Aug. 2024 – Present' ),
 						array(

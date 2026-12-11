@@ -1452,7 +1452,7 @@ function voyage_default_content() {
 					),
 					'main' => array(
 						array( 'type' => 'title', 'text' => 'Overview' ),
-						array( 'type' => 'text', 'text' => 'Software engineer with 10+ years building and maintaining production systems - custom WordPress plugins and themes, WooCommerce and Magento 2 stores, HubSpot websites, Laravel backends, API integrations and AI workflow automation.' ),
+						array( 'type' => 'text', 'text' => 'Software engineer with 10+ years building and maintaining production systems - Laravel backends, AI workflow automation, API integrations, Magento 2 and WooCommerce stores, HubSpot websites, and custom WordPress plugins and themes.' ),
 						array( 'type' => 'title', 'text' => 'Professional Experience' ),
 						array( 'type' => 'company', 'name' => 'Pronexis', 'dates' => 'Aug. 2024 – Present' ),
 						array(

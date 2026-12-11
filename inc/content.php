@@ -399,6 +399,28 @@ function voyage_default_content() {
 				),
 				'shots'      => array(
 					array(
+						'image'  => 'assets/images/voice-ai/twilio-call-flow.png',
+						'group'  => 'Twilio ConversationRelay',
+						'title'  => 'The path of a call',
+						'desc'   => 'Three systems, one conversation: Twilio handles speech, the voice service runs the conversation with Claude, and the business platform owns the agents, tools and customer data.',
+						'points' => array(
+							'Node.js and TypeScript voice service with one WebSocket per call and a LangGraph turn loop',
+							'Laravel business platform answers only HMAC-signed requests',
+							'Operator console fed by a live call feed',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/twilio-tools.png',
+						'group'  => 'Twilio ConversationRelay',
+						'title'  => 'Twelve tools, in call order',
+						'desc'   => 'The agent’s tools in the order a call uses them, each configurable per brand.',
+						'points' => array(
+							'Contact lookup and capture, address and ZIP validation',
+							'Availability check, appointment booking and intake questions',
+							'Hand-off to a live team member, or a clean end of call',
+						),
+					),
+					array(
 						'image'  => 'assets/images/voice-ai/operator-live-monitor.png',
 						'group'  => 'Twilio ConversationRelay',
 						'title'  => 'Operator live monitor',

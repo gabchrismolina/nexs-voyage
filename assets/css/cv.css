@@ -14,7 +14,7 @@ html { background: var(--cv-bg); }
 html, .v-cvx, .v-cvx * { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body.v-cv-body {
   margin: 0; background: var(--cv-bg); color: var(--cv-ink);
-  font-family: Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased;
 }
 .v-cv-body a { color: var(--cv-ink); text-decoration: none; }
 .v-cv-body a:hover { color: var(--cv-ink); text-decoration: underline; }
@@ -30,7 +30,7 @@ body.v-cv-body {
 @media (max-width: 600px) { .admin-bar .v-cv-toolbar { top: 0; } }
 .v-cv-toolbar__back, .v-cv-toolbar__print {
   display: inline-flex; align-items: center; gap: 8px; height: 40px; border-radius: 10px;
-  font-family: Manrope, sans-serif; font-size: 14px; cursor: pointer;
+  font-family: inherit; font-size: 14px; cursor: pointer;
 }
 .v-cv-body .v-cv-toolbar__back { padding: 0 16px; border: 1px solid oklch(0 0 0 / 0.2); color: var(--cv-ink); font-weight: 500; }
 .v-cv-body .v-cv-toolbar__back:hover { background: #fff; text-decoration: none; }

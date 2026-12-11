@@ -45,8 +45,8 @@
   color-scheme: light;
 }
 :root {
-  --font-display: Sora, system-ui, sans-serif;
-  --font-body: Manrope, system-ui, sans-serif;
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --admin-bar: var(--wp-admin--admin-bar--height, 0px);
   --gutter: clamp(20px, 4vw, 64px);

@@ -197,7 +197,11 @@ img, video, canvas, svg, iframe { max-width: 100%; }
   background: radial-gradient(620px circle at max(18%, calc(50% - var(--max) / 2 + var(--max) * 0.18)) 10%, color-mix(in oklch, var(--accent) 16%, transparent), transparent 65%);
 }
 .v-hero__grid { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 16px; }
-.v-hero__main { flex: 1 1 640px; min-width: 0; padding: clamp(28px, 4vw, 52px); border-radius: 24px; display: flex; flex-direction: column; gap: 28px; }
+.v-hero__main {
+  flex: 1 1 640px; min-width: 0; padding: clamp(28px, 4vw, 52px); border-radius: 24px; display: flex; flex-direction: column; gap: 28px;
+  position: relative; isolation: isolate; overflow: hidden; /* keeps the network canvas behind the text, inside the card */
+}
+.v-hero__canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; display: block; }
 .v-prompt { font-family: var(--font-mono); font-size: 13px; line-height: 1.7; color: var(--muted); display: flex; flex-direction: column; }
 .v-prompt__out { color: var(--ink); min-height: 1.7em; white-space: pre-wrap; }
 .v-cursor[hidden] { display: none; }
@@ -205,26 +209,6 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-hero__title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(40px, 5.6vw, 76px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
 .v-hero .v-actions .v-btn { font-family: var(--font-body); font-weight: 400; }
 .v-hero__lede { margin: 0; max-width: 560px; font-size: 18px; color: var(--muted); text-wrap: pretty; }
-.v-hero__side { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-.v-visual {
-  margin: 0; flex: 1 1 auto; min-height: 280px; position: relative; overflow: hidden;
-  border: 1px solid var(--line); border-radius: 24px; display: grid; place-items: center;
-  background: repeating-linear-gradient(135deg, transparent 0 10px, var(--line) 10px 11px), var(--panel);
-}
-.v-visual__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.v-chip {
-  position: absolute; left: 14px; margin: 0; display: flex; align-items: center; gap: 8px;
-  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
-  background: color-mix(in oklch, var(--bg) 80%, transparent);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-}
-.v-chip--top { top: 14px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
-.v-chip--bottom { bottom: 14px; font-size: 13px; color: var(--ink); }
-.v-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
-.v-stats { display: flex; gap: 16px; }
-.v-stat { flex: 1; padding: 22px; border-radius: 20px; }
-.v-stat__value { font-family: var(--font-display); font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: -0.03em; }
-.v-stat__label { font-size: 13px; color: var(--muted); margin-top: 8px; }
 
 /* ── stack ticker ───────────────────────────────────────────────────── */
 .v-marquee {
@@ -552,7 +536,6 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 
 /* ── motion ─────────────────────────────────────────────────────────── */
 @keyframes voyage-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes voyage-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--accent) 60%, transparent); } 70% { box-shadow: 0 0 0 8px color-mix(in oklch, var(--accent) 0%, transparent); } }
 @keyframes voyage-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 
 .v-card, [data-reveal] {
@@ -560,12 +543,11 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 }
 [data-reveal].is-pending { opacity: 0; translate: 0 24px; }
 .voyage-motion .v-cursor { animation: voyage-blink 1.1s steps(1) infinite; }
-.voyage-motion .v-pulse { animation: voyage-pulse 2s infinite; }
 .voyage-motion .v-marquee__track { animation: voyage-marquee 50s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .voyage-motion .v-cursor, .voyage-motion .v-pulse, .voyage-motion .v-marquee__track { animation: none; }
+  .voyage-motion .v-cursor, .voyage-motion .v-marquee__track { animation: none; }
   [data-reveal].is-pending { opacity: 1; translate: none; }
   .v-card:hover, .v-pcard__btn:hover { transform: none; }
 }

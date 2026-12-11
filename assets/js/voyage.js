@@ -427,17 +427,9 @@
 		var cs = getComputedStyle( root );
 		var A = cs.getPropertyValue( '--accent' ).trim() || '#FFB162';
 		var INK = cs.getPropertyValue( '--ink' ).trim() || '#fff';
-		var AINK = cs.getPropertyValue( '--accent-ink' ).trim() || '#000';
-		var cx = W / 2, cy = H / 2, D = Math.min( W, H ), i, j, n;
+		var D = Math.min( W, H ), i, j, n;
 
 		ctx.clearRect( 0, 0, W, H );
-
-		var g = ctx.createRadialGradient( cx, cy, 0, cx, cy, D * 0.45 );
-		ctx.globalAlpha = 0.18 + 0.06 * Math.sin( t / 40 );
-		g.addColorStop( 0, A );
-		g.addColorStop( 1, 'transparent' );
-		ctx.fillStyle = g;
-		ctx.fillRect( 0, 0, W, H );
 
 		var link = D * 0.3;
 		if ( motion ) {
@@ -525,31 +517,6 @@
 			ctx.arc( n.x, n.y, n.r, 0, 7 );
 			ctx.fill();
 		}
-
-		var R = D * 0.13 * ( 1 + 0.05 * Math.sin( t / 22 ) );
-		ctx.globalAlpha = 1;
-		ctx.lineWidth = 1.5;
-		ctx.strokeStyle = A;
-		ctx.beginPath();
-		ctx.arc( cx, cy, R, 0, 7 );
-		ctx.stroke();
-		ctx.globalAlpha = 0.35;
-		ctx.setLineDash( [ 4, 6 ] );
-		ctx.lineDashOffset = -t / 2;
-		ctx.beginPath();
-		ctx.arc( cx, cy, R * 1.55, 0, 7 );
-		ctx.stroke();
-		ctx.setLineDash( [] );
-		ctx.globalAlpha = 1;
-		ctx.fillStyle = A;
-		ctx.beginPath();
-		ctx.arc( cx, cy, R * 0.55, 0, 7 );
-		ctx.fill();
-		ctx.fillStyle = AINK;
-		ctx.font = '600 ' + Math.round( R * 0.5 ) + 'px Sora, sans-serif';
-		ctx.textAlign = 'center';
-		ctx.textBaseline = 'middle';
-		ctx.fillText( 'AI', cx, cy + 1 );
 	}
 
 	function frame() {
@@ -564,7 +531,7 @@
 	}
 
 	if ( motion ) {
-		// The pointer pushes nodes away; a click sends a stronger burst. Listen on the figure so the chips don't block it.
+		// The pointer pushes nodes away; a click sends a stronger burst. Listen on the hero card so its text doesn't block it.
 		var host = cv.parentElement || cv;
 		var track = function ( event ) {
 			var r = cv.getBoundingClientRect();
@@ -596,8 +563,5 @@
 			} ).observe( cv );
 		}
 		raf = requestAnimationFrame( frame );
-	} else {
-		// Repaint once the display font has loaded so the "AI" label uses Sora.
-		if ( document.fonts && document.fonts.ready ) { document.fonts.ready.then( draw ); }
 	}
 } )();

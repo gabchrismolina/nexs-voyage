@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Get one block of front-page content.
  *
- * @param string $key nav|hero|stats|stack|sections|project_filters|expertise|experience|projects|reviews|cv.
+ * @param string $key nav|hero|stack|sections|project_filters|expertise|experience|projects|reviews|cv.
  * @return array
  */
 function voyage_content( $key ) {
@@ -62,13 +62,6 @@ function voyage_default_content() {
 			'lede'        => '10+ years building and maintaining production systems: custom PHP applications and Laravel backends, third-party API integrations, LLM-driven AI workflow automation, and WordPress plugins and themes alongside WooCommerce and Magento 2 stores.',
 			'primary'     => 'Download CV', // Opens the CV page, whose "Save as PDF" downloads the PDF (see voyage_cv_url()); hidden when there is none.
 			'secondary'   => 'View projects',
-			'visual_chip' => 'ai workflow · running',
-			'status'      => 'Available for new work',
-		),
-
-		'stats'          => array(
-			array( 'value' => '10{+}', 'label' => 'years as a software engineer' ),
-			array( 'value' => '4', 'label' => 'core stacks: WordPress, Magento, Laravel, AI' ),
 		),
 
 		// Scrolling strip under the hero.

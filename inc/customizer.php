@@ -184,7 +184,7 @@ function voyage_customize_register( $wp_customize ) {
 
 	foreach ( array(
 		'motion'        => __( 'Motion (animated AI visual, ticker, scroll reveals)', 'nexs-voyage' ),
-		'show_portrait' => __( 'Show hero AI visual panel', 'nexs-voyage' ),
+		'show_portrait' => __( 'Show AI network behind the hero', 'nexs-voyage' ),
 	) as $key => $label ) {
 		$wp_customize->add_setting(
 			'voyage_' . $key,

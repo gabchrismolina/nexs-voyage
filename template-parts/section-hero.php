@@ -1,17 +1,19 @@
 <?php
 /**
- * Hero: terminal-prompt intro panel, animated AI visual and two stat cards.
+ * Hero: one full-width intro card, with the animated AI network behind the text.
  *
  * @package Voyage
  */
 
-$voyage_hero  = voyage_content( 'hero' );
-$voyage_stats = voyage_content( 'stats' );
+$voyage_hero = voyage_content( 'hero' );
 ?>
 <section class="v-hero" data-screen-label="Hero">
 	<div class="v-hero__glow" aria-hidden="true"></div>
 	<div class="v-hero__grid">
 		<div class="v-hero__main v-dots" data-reveal>
+			<?php if ( voyage_mod( 'show_portrait' ) ) : ?>
+				<canvas class="v-hero__canvas" data-ai-canvas aria-hidden="true"></canvas>
+			<?php endif; ?>
 			<div class="v-prompt" data-terminal>
 				<span class="v-prompt__line" aria-hidden="true"><span class="v-accent"><?php echo esc_html( $voyage_hero['prompt'] ); ?></span> $ <span data-term-cmd><?php echo esc_html( $voyage_hero['command'] ); ?></span><span class="v-cursor" data-term-cursor="cmd" hidden></span></span>
 				<?php if ( ! empty( $voyage_hero['name'] ) ) : ?>
@@ -31,26 +33,6 @@ $voyage_stats = voyage_content( 'stats' );
 				<?php endif; ?>
 				<a href="#projects" class="v-btn v-btn--ghost"><?php echo esc_html( $voyage_hero['secondary'] ); ?></a>
 			</div>
-		</div>
-
-		<div class="v-hero__side">
-			<?php if ( voyage_mod( 'show_portrait' ) ) : ?>
-				<figure class="v-visual" data-reveal>
-					<canvas class="v-visual__canvas" data-ai-canvas role="img" aria-label="<?php esc_attr_e( 'Animated AI network', 'nexs-voyage' ); ?>"></canvas>
-					<div class="v-chip v-chip--top"><span class="v-accent" aria-hidden="true">●</span><?php echo esc_html( $voyage_hero['visual_chip'] ); ?></div>
-					<figcaption class="v-chip v-chip--bottom"><span class="v-pulse" aria-hidden="true"></span><?php echo esc_html( $voyage_hero['status'] ); ?></figcaption>
-				</figure>
-			<?php endif; ?>
-			<?php if ( $voyage_stats ) : ?>
-				<div class="v-stats" data-reveal>
-					<?php foreach ( $voyage_stats as $voyage_stat ) : ?>
-						<div class="v-stat v-panel">
-							<div class="v-stat__value"><?php echo voyage_accent( $voyage_stat['value'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></div>
-							<div class="v-stat__label"><?php echo esc_html( $voyage_stat['label'] ); ?></div>
-						</div>
-					<?php endforeach; ?>
-				</div>
-			<?php endif; ?>
 		</div>
 	</div>
 </section>

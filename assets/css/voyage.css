@@ -16,6 +16,20 @@
   --glow: rgba(255, 177, 98, 0.35);
   color-scheme: dark;
 }
+:root[data-theme="forge"] {
+  --bg: #1B2632;
+  --panel: #223040;
+  --panel2: #2C3B4D;
+  --ink: #EEE9DF;
+  --muted: #B9B2A3;
+  --line: rgba(238, 233, 223, 0.11);
+  --accent: #FF6A2A;
+  --accent-text: #FF6A2A;
+  --accent-ink: #1B2632;
+  --accent2: #D9805F;
+  --glow: rgba(255, 106, 42, 0.35);
+  color-scheme: dark;
+}
 :root[data-theme="mecha"] {
   --bg: #ECECEA;
   --panel: #F8F8F7;

@@ -58,8 +58,8 @@ function voyage_default_content() {
 			// Typed out under the command: name in full colour, then the role.
 			'name'        => 'Gabriel Molina',
 			'role'        => 'AI Software Engineer',
-			'title'       => 'I engineer {PHP, WordPress & AI} systems businesses run on every day.',
-			'lede'        => '10+ years building and maintaining production systems: custom WordPress plugins and themes, WooCommerce and Magento 2 stores, Laravel backends, third-party API integrations and LLM-driven AI workflow automation.',
+			'title'       => 'I engineer {PHP, Laravel, AI Automation & WordPress} systems businesses run on every day.',
+			'lede'        => '10+ years building and maintaining production systems: custom PHP applications and Laravel backends, third-party API integrations, LLM-driven AI workflow automation, and WordPress plugins and themes alongside WooCommerce and Magento 2 stores.',
 			'primary'     => 'Download CV', // Opens the CV page, whose "Save as PDF" downloads the PDF (see voyage_cv_url()); hidden when there is none.
 			'secondary'   => 'View projects',
 			'visual_chip' => 'ai workflow · running',

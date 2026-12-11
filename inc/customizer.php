@@ -52,8 +52,11 @@ function voyage_mod( $key ) {
  * @return string
  */
 function voyage_sanitize_theme( $value ) {
-	// Flame (dark) or Mecha (light); the old 'light' / 'dark' values map across.
-	return in_array( $value, array( 'mecha', 'light' ), true ) ? 'mecha' : 'flame';
+	// Flame or Forge (both dark), or Mecha (light); the old 'light' / 'dark' values map to Mecha / Flame.
+	if ( in_array( $value, array( 'mecha', 'light' ), true ) ) {
+		return 'mecha';
+	}
+	return 'forge' === $value ? 'forge' : 'flame';
 }
 
 /**
@@ -139,6 +142,7 @@ function voyage_customize_register( $wp_customize ) {
 			'type'        => 'radio',
 			'choices'     => array(
 				'flame' => __( 'Flame (dark)', 'nexs-voyage' ),
+				'forge' => __( 'Forge (dark)', 'nexs-voyage' ),
 				'mecha' => __( 'Mecha (light)', 'nexs-voyage' ),
 			),
 		)

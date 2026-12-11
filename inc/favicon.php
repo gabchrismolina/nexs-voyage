@@ -25,7 +25,7 @@ function voyage_favicon() {
 	printf( '<link rel="icon" href="%s" type="image/png" sizes="192x192">' . "\n", esc_url( voyage_favicon_url( 'favicon-192.png' ) ) );
 	printf( '<link rel="apple-touch-icon" href="%s" sizes="180x180">' . "\n", esc_url( voyage_favicon_url( 'apple-touch-icon.png' ) ) );
 	printf( '<link rel="manifest" href="%s">' . "\n", esc_url( voyage_favicon_url( 'site.webmanifest' ) ) );
-	// The colour scheme's background (Flame #1B2632, Mecha #ECECEA).
+	// The colour scheme's background (Flame and Forge #1B2632, Mecha #ECECEA).
 	$voyage_scheme = function_exists( 'voyage_sanitize_theme' ) ? voyage_sanitize_theme( voyage_mod( 'default_theme' ) ) : 'flame';
 	printf( '<meta name="theme-color" content="%s">' . "\n", 'mecha' === $voyage_scheme ? '#ECECEA' : '#1B2632' );
 }

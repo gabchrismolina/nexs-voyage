@@ -1381,7 +1381,7 @@ function voyage_default_content() {
 		// from the Customizer; the website below is the CV's own.
 		'cv'             => array(
 			'name'     => 'Gabriel Christopher Molina',
-			'headline' => 'AI Software Engineer · PHP, WordPress, Laravel & AI Workflow Automation',
+			'headline' => 'AI Software Engineer · PHP, Laravel, AI Workflow Automation and WordPress',
 			'photo'    => 'assets/images/cv/gabriel-molina-v2.png',
 			'website'  => 'https://nexsorigin.com',
 			// Downloadable PDF of this CV, built from the CV page by bin/build-cv-pdf.sh; rebuild it after changing the CV.

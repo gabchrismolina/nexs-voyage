@@ -111,7 +111,7 @@ function voyage_default_content() {
 			array( 'key' => 'hubspot', 'label' => __( 'HubSpot websites', 'nexs-voyage' ), 'kinds' => array( 'HubSpot website' ) ),
 		),
 
-		// icon: plug|cart|store|server|workflow|sparkles|shield|terminal. featured: highlighted card with a "focus" badge.
+		// icon: plug|cart|store|server|workflow|sparkles|shield|terminal. featured: true for a highlighted card, or a string to also show it as a badge.
 		'expertise'      => array(
 			array(
 				'icon'  => 'plug',
@@ -148,7 +148,7 @@ function voyage_default_content() {
 				'title'    => 'AI workflow automation',
 				'body'     => 'LLM pipelines that classify, draft, enrich and route — replacing repetitive steps inside your existing tools.',
 				'stack'    => array( 'openai', 'claude', 'n8n' ),
-				'featured' => 'focus',
+				'featured' => true,
 			),
 			array(
 				'icon'  => 'shield',

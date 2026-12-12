@@ -27,7 +27,7 @@ $voyage_items = voyage_content( 'expertise' );
 			<article class="v-card<?php echo $voyage_featured ? ' v-card--featured' : ''; ?>" data-reveal>
 				<div class="v-card__top">
 					<span class="v-card__icon"><?php voyage_icon( $voyage_item['icon'], 22 ); ?></span>
-					<?php if ( $voyage_featured ) : ?>
+					<?php if ( $voyage_featured && is_string( $voyage_item['featured'] ) ) : ?>
 						<span class="v-badge"><?php echo esc_html( $voyage_item['featured'] ); ?></span>
 					<?php endif; ?>
 				</div>

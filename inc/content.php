@@ -535,7 +535,7 @@ function voyage_default_content() {
 				'key'        => 'nexs',
 				'kind'       => 'WordPress plugin',
 				'meta'       => 'ai · booking · 2026',
-				'title'      => 'Nexs AI Chatbot for Booking',
+				'title'      => 'AI-Powered Appointment Booking Chatbot',
 				'summary'    => 'A WordPress plugin that puts an AI booking assistant on any site. Visitors chat, ask questions from a knowledge base and book appointments — while the plugin, not the model, decides which actions actually run.',
 				'tags'       => array( 'PHP', 'WordPress', 'REST API', 'React', 'Groq', 'OpenAI', 'Claude', 'Gemini', 'Ollama', 'Google Calendar' ),
 				'highlights' => array(

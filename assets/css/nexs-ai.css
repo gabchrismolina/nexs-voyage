@@ -46,6 +46,10 @@ body.v-lp-body { margin: 0; background: var(--bg); color: var(--ink); font-famil
 
 /* Header: a floating pill bar */
 .lp-header { position: sticky; top: 14px; z-index: 20; max-width: 1600px; margin: 14px auto 0; padding: 0 var(--gutter); }
+/* Logged in: sit below the WP admin bar while it is fixed (above 600px). */
+.admin-bar .lp-header { top: calc(var(--wp-admin--admin-bar--height, 32px) + 14px); }
+@media (max-width: 782px) { .admin-bar .lp-header { top: calc(var(--wp-admin--admin-bar--height, 46px) + 14px); } }
+@media (max-width: 600px) { .admin-bar .lp-header { top: 14px; } }
 .lp-bar {
   display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 6px 6px 6px 16px; border: 1px solid var(--line); border-radius: 999px;
   background: color-mix(in oklch, var(--bg) 75%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);

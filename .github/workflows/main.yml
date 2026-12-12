@@ -13,7 +13,8 @@
 # theme to the Spaceship hosting account over SSH, into
 # wp-content/themes/nexs-voyage. The previous copy is kept in
 # ~/.nexs-deploy/nexs-voyage/previous for a rollback. It also installs
-# bin/purge-litespeed.sh at ~/.nexs-deploy/bin (outside the web root). Setup, once:
+# bin/purge-litespeed.sh at ~/.nexs-deploy/bin (outside the web root) and runs it to
+# purge LiteSpeed Cache. Setup, once:
 #   1. cPanel > Manage Shell > Enable SSH access.
 #   2. Reuse the nexs-ai-chatbot deploy key, or make one for this repo:
 #        ssh-keygen -t ed25519 -N "" -f spaceship_deploy -C "nexs-voyage CI"
@@ -279,7 +280,19 @@ jobs:
             < repo/bin/purge-litespeed.sh
           printf 'WP_PATH=%s\n' "${wp_path:-.}" \
             | ssh $SSH_ARGS "$remote" 'cat > "$HOME/.nexs-deploy/bin/purge-litespeed.conf"'
-          echo "Installed ~/.nexs-deploy/bin/purge-litespeed.sh (WordPress at ~/${wp_path:-})"
+          case "$wp_path" in /*) where="$wp_path" ;; *) where="~/$wp_path" ;; esac
+          echo "Installed ~/.nexs-deploy/bin/purge-litespeed.sh (WordPress at $where)"
+
+      # Purge LiteSpeed Cache so visitors get the new theme straight away. The theme is already live
+      # by now, so a failed purge is a warning (purge by hand on the server), not a failed deploy.
+      - name: Purge LiteSpeed Cache
+        if: steps.ready.outputs.ok == 'true' && env.DRY_RUN != 'yes'
+        run: |
+          if ssh $SSH_ARGS "$SSH_USER@$SSH_HOST" '"$HOME/.nexs-deploy/bin/purge-litespeed.sh" --local'; then
+            echo "LiteSpeed Cache purged."
+          else
+            echo "::warning::The LiteSpeed Cache purge failed; the new theme is live but visitors may see cached pages. Run ~/.nexs-deploy/bin/purge-litespeed.sh --local on the server."
+          fi
 
       - name: Check the site responds
         if: steps.ready.outputs.ok == 'true' && vars.SITE_URL != ''

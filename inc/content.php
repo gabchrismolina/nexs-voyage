@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Get one block of front-page content.
  *
- * @param string $key nav|hero|stack|sections|project_filters|expertise|experience|projects|reviews|cv.
+ * @param string $key nav|hero|stack|sections|project_filters|expertise|experience|projects|reviews|cv|nexs_ai.
  * @return array
  */
 function voyage_content( $key ) {
@@ -1449,6 +1449,89 @@ function voyage_default_content() {
 				'avatar' => 'assets/images/reviews/chona-mercado.png',
 				'url'    => 'https://www.linkedin.com/in/nexs-gabriel-molina/',
 			),
+		),
+
+		// Nexs AI – Appointment Booking Chatbot landing page (page template "Nexs AI landing", page-templates/nexs-ai.php).
+		// The demo buttons email the Customizer address with demo_subject; shots[].image: theme-relative path, attachment ID or URL.
+		'nexs_ai'        => array(
+			'title'        => 'Nexs AI – Appointment Booking Chatbot',
+			'back'         => '← Back to portfolio',
+			'demo'         => 'Request a demo',
+			'demo_subject' => 'Nexs AI – Appointment Booking Chatbot demo',
+			'nav'          => array(
+				'features' => 'Features',
+				'how'      => 'How it works',
+				'inside'   => 'Inside',
+				'stack'    => 'Stack',
+			),
+			'hero'         => array(
+				'eyebrow'   => 'WordPress plugin · 2026',
+				'title'     => 'An AI assistant that books appointments on your site.',
+				'lede'      => 'Visitors chat, ask questions from your own knowledge base and book a real slot. The plugin, not the model, decides which actions actually run.',
+				'secondary' => 'See the dashboard',
+			),
+			// type: bot|me|tool.
+			'chat'         => array(
+				'name'     => 'Booking assistant',
+				'status'   => 'Online',
+				'messages' => array(
+					array( 'type' => 'bot', 'text' => 'Hi! I can help you book an appointment. What service do you need?' ),
+					array( 'type' => 'me', 'text' => 'A deep clean, sometime Thursday afternoon' ),
+					array( 'type' => 'tool', 'text' => '› get_open_times · service: deep clean · Thu' ),
+					array( 'type' => 'bot', 'text' => 'I have 1:00 PM, 2:30 PM and 4:00 PM open. Which works for you?' ),
+					array( 'type' => 'me', 'text' => '2:30 PM' ),
+					array( 'type' => 'tool', 'text' => '› book_appointment · validated · confirmed' ),
+					array( 'type' => 'bot', 'text' => 'You’re booked for Thursday at 2:30 PM. A confirmation is on its way to your email.' ),
+				),
+			),
+			'features'     => array(
+				'eyebrow' => '01 - features',
+				'title'   => 'Built to book, not just to chat',
+				'items'   => array(
+					array( 'title' => 'Bring your own AI', 'text' => 'Groq, Gemini, Ollama, OpenAI, Claude and DeepSeek. Switch models without touching booking setup.' ),
+					array( 'title' => 'Guarded tool calling', 'text' => 'Seven booking tools. Each request is validated on the server before anything runs.' ),
+					array( 'title' => 'Real availability', 'text' => 'Built-in calendar or Google Calendar, with buffers, notice rules and OTP-verified changes.' ),
+					array( 'title' => 'Your own knowledge base', 'text' => 'FAQs and uploaded documents give answers from your material, and never override booking rules.' ),
+					array( 'title' => 'Human handoff', 'text' => 'Trigger phrases pass the conversation to a person when a visitor asks for one.' ),
+					array( 'title' => 'Full observability', 'text' => 'Transcripts, tool traces, token usage and a booking funnel in one dashboard.' ),
+				),
+			),
+			'how'          => array(
+				'eyebrow' => '02 - how it works',
+				'title'   => 'The model asks. The plugin decides.',
+				'steps'   => array(
+					array( 'title' => 'Visitor chats', 'text' => 'The widget opens on your site, on the pages and hours you choose.' ),
+					array( 'title' => 'Model requests a tool', 'text' => 'It asks to check times, book, look up, reschedule or cancel.' ),
+					array( 'title' => 'Plugin validates', 'text' => 'Only enabled, approved tools run, and only with slots that pass your rules.' ),
+					array( 'title' => 'Appointment lands', 'text' => 'It appears in the calendar, the slot is blocked and the visitor gets a confirmation.' ),
+				),
+			),
+			// rows: large screenshots beside their text (alternating sides); tiles: the smaller grid after them.
+			'inside'       => array(
+				'eyebrow' => '03 - inside',
+				'title'   => 'Everything you manage from WordPress',
+				'rows'    => array(
+					array( 'title' => 'Overview dashboard', 'text' => 'A morning snapshot of conversations, confirmed bookings, conversion rate and live status over 7, 30 or 90 days.', 'image' => 'assets/images/nexs-ai/overview.jpg', 'alt' => 'Overview dashboard' ),
+					array( 'title' => 'Every chat, in one inbox', 'text' => 'Full transcripts with tool-call traces, the booking that resulted and a one-click GDPR export.', 'image' => 'assets/images/nexs-ai/activity.jpg', 'alt' => 'Conversations and bookings inbox' ),
+					array( 'title' => 'Calendar that blocks itself', 'text' => 'Booked slots are held for other visitors automatically, colour-coded by service.', 'image' => 'assets/images/nexs-ai/calendar.jpg', 'alt' => 'Appointments calendar' ),
+				),
+				'tiles'   => array(
+					array( 'title' => 'Choose the model', 'text' => 'Your key, six providers, encrypted storage and a built-in tool-calling test.', 'image' => 'assets/images/nexs-ai/ai-model.jpg', 'alt' => 'AI model settings' ),
+					array( 'title' => 'Set the rules', 'text' => 'Weekly hours, services, buffers and notice. The AI offers only slots that pass.', 'image' => 'assets/images/nexs-ai/hours.jpg', 'alt' => 'Hours and services' ),
+					array( 'title' => 'Match your brand', 'text' => 'Colours, avatar, position and visibility, with desktop and mobile preview.', 'image' => 'assets/images/nexs-ai/widget.jpg', 'alt' => 'Widget designer' ),
+					array( 'title' => 'Know what happened', 'text' => 'Requests, tool runs, errors and token use, explained in plain English.', 'image' => 'assets/images/nexs-ai/analytics.jpg', 'alt' => 'Logs and analytics' ),
+				),
+			),
+			'stack'        => array(
+				'eyebrow' => '04 - stack',
+				'title'   => 'Built on the WordPress you already run',
+				'items'   => array( 'PHP', 'WordPress', 'REST API', 'React', 'Groq', 'OpenAI', 'Claude', 'Gemini', 'Ollama', 'Google Calendar' ),
+			),
+			'cta'          => array(
+				'title' => 'Want it on your site?',
+				'text'  => 'Tell me about your services and how you take bookings today. I’ll show you how the assistant would handle them.',
+			),
+			'footer'       => 'Nexs AI – Appointment Booking Chatbot · by Nexs Origin',
 		),
 
 		// Printable CV (page template "CV", page-templates/cv.php): three 8.5 × 13 in pages, laid out page by page as in

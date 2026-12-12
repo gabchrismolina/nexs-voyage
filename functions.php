@@ -9,6 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'VOYAGE_VERSION', '2.35.29' );
 define( 'VOYAGE_CV_TEMPLATE', 'page-templates/cv.php' );
+define( 'VOYAGE_NEXS_AI_TEMPLATE', 'page-templates/nexs-ai.php' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/customizer.php';
@@ -50,6 +51,11 @@ function voyage_assets() {
 	// The printable CV page is a standalone document with its own styles and no site chrome.
 	if ( is_page_template( VOYAGE_CV_TEMPLATE ) ) {
 		wp_enqueue_style( 'voyage-cv', $uri . '/assets/css/cv.css', array( 'voyage-fonts' ), VOYAGE_VERSION );
+		return;
+	}
+	// The Nexs AI landing page is standalone too, with its own styles.
+	if ( is_page_template( VOYAGE_NEXS_AI_TEMPLATE ) ) {
+		wp_enqueue_style( 'voyage-nexs-ai', $uri . '/assets/css/nexs-ai.css', array( 'voyage-fonts' ), VOYAGE_VERSION );
 		return;
 	}
 

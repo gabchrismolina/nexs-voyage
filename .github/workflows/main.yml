@@ -12,7 +12,8 @@
 # Every push to main (or Actions > CI/CD > Run workflow on main) also deploys the
 # theme to the Spaceship hosting account over SSH, into
 # wp-content/themes/nexs-voyage. The previous copy is kept in
-# ~/.nexs-deploy/nexs-voyage/previous for a rollback. Setup, once:
+# ~/.nexs-deploy/nexs-voyage/previous for a rollback. It also installs
+# bin/purge-litespeed.sh at ~/.nexs-deploy/bin (outside the web root). Setup, once:
 #   1. cPanel > Manage Shell > Enable SSH access.
 #   2. Reuse the nexs-ai-chatbot deploy key, or make one for this repo:
 #        ssh-keygen -t ed25519 -N "" -f spaceship_deploy -C "nexs-voyage CI"
@@ -256,6 +257,28 @@ jobs:
           rm -rf "$stage/unpacked" "$stage/nexs-voyage.zip"
           echo "Deployed $2 to $target"
           REMOTE
+
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.ok == 'true' && env.DRY_RUN != 'yes'
+        with:
+          path: repo
+          sparse-checkout: bin/purge-litespeed.sh
+          sparse-checkout-cone-mode: false
+
+      # The LiteSpeed purge script goes to ~/.nexs-deploy/bin, outside the web root (bin/ is kept out of
+      # the theme ZIP), with the WordPress root saved beside it, so on the server
+      # "~/.nexs-deploy/bin/purge-litespeed.sh --local" purges the cache with no settings.
+      - name: Install the LiteSpeed purge script
+        if: steps.ready.outputs.ok == 'true' && env.DRY_RUN != 'yes'
+        run: |
+          set -e
+          remote="$SSH_USER@$SSH_HOST"
+          wp_path=$(printf '%s' "$THEMES_PATH" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e 's#^~/##' -e 's#/*$##' -e 's#/\{0,1\}wp-content/themes$##')
+          ssh $SSH_ARGS "$remote" 'mkdir -p "$HOME/.nexs-deploy/bin" && cat > "$HOME/.nexs-deploy/bin/purge-litespeed.sh" && chmod 755 "$HOME/.nexs-deploy/bin/purge-litespeed.sh"' \
+            < repo/bin/purge-litespeed.sh
+          printf 'WP_PATH=%s\n' "${wp_path:-.}" \
+            | ssh $SSH_ARGS "$remote" 'cat > "$HOME/.nexs-deploy/bin/purge-litespeed.conf"'
+          echo "Installed ~/.nexs-deploy/bin/purge-litespeed.sh (WordPress at ~/${wp_path:-})"
 
       - name: Check the site responds
         if: steps.ready.outputs.ok == 'true' && vars.SITE_URL != ''

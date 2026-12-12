@@ -111,7 +111,7 @@ function voyage_default_content() {
 			array( 'key' => 'hubspot', 'label' => __( 'HubSpot websites', 'nexs-voyage' ), 'kinds' => array( 'HubSpot website' ) ),
 		),
 
-		// icon: plug|cart|server|workflow|sparkles|shield. featured: highlighted card with a "focus" badge.
+		// icon: plug|cart|store|server|workflow|sparkles|shield|terminal. featured: highlighted card with a "focus" badge.
 		'expertise'      => array(
 			array(
 				'icon'  => 'plug',
@@ -124,6 +124,12 @@ function voyage_default_content() {
 				'title' => 'WooCommerce solutions',
 				'body'  => "Custom checkouts, gateways, subscriptions and order automation for stores that can't go down.",
 				'stack' => array( 'payments', 'subscriptions', 'hooks' ),
+			),
+			array(
+				'icon'  => 'store',
+				'title' => 'Magento 2 stores',
+				'body'  => 'Custom modules, theme work and Magento 1 to 2 migrations for large retail catalogs, with search, caching and API integrations built for scale.',
+				'stack' => array( 'modules', 'migrations', 'graphql', 'varnish' ),
 			),
 			array(
 				'icon'  => 'server',
@@ -149,6 +155,12 @@ function voyage_default_content() {
 				'title' => 'Production maintenance',
 				'body'  => 'Upgrades, performance tuning, security hardening and fast fixes for systems used every day.',
 				'stack' => array( 'performance', 'security', 'ci/cd' ),
+			),
+			array(
+				'icon'  => 'terminal',
+				'title' => 'Linux server management',
+				'body'  => 'Servers set up and run end to end — provisioning, DNS and domains, SSL/TLS certificates, caching layers and CI/CD pipelines.',
+				'stack' => array( 'linux', 'dns', 'ssl/tls', 'caching' ),
 			),
 		),
 

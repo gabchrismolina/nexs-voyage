@@ -4,15 +4,16 @@
 	var reduced = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 	var motion = document.body.classList.contains( 'voyage-motion' ) && ! reduced;
 
-	/* ── old links: the Projects section was #work until 2.35.16 ─────── */
-	var projects = document.getElementById( 'projects' );
-	if ( '#work' === location.hash && projects ) {
-		history.replaceState( null, '', '#projects' );
-		var toProjects = function () {
-			projects.scrollIntoView( { behavior: 'instant' } );
+	/* ── old links: Projects was #work until 2.35.16; the about section was #about, then labelled Founder ── */
+	var oldHashes = { '#work': 'projects', '#about': 'origin', '#founder': 'origin' };
+	var moved = oldHashes[ location.hash ] && document.getElementById( oldHashes[ location.hash ] );
+	if ( moved ) {
+		history.replaceState( null, '', '#' + moved.id );
+		var toMoved = function () {
+			moved.scrollIntoView( { behavior: 'instant' } );
 		};
-		toProjects();
-		window.addEventListener( 'load', toProjects, { once: true } );
+		toMoved();
+		window.addEventListener( 'load', toMoved, { once: true } );
 	}
 
 	/* ── mobile menu ───────────────────────────────────────────────── */

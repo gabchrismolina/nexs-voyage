@@ -300,13 +300,15 @@ function voyage_default_content() {
 
 		// Featured projects, each with a screenshot gallery. Remove an entry to hide it.
 		// key: unique slug used for element IDs; kind: the solid badge; meta: the outlined badge.
+		// note: optional line under the summary, e.g. why there is no live link.
 		// shots[].image: theme-relative path, attachment ID or URL.
 		'projects'       => array(
 			array(
 				'key'        => 'voiceai',
 				'kind'       => 'AI workflow automation',
 				'meta'       => 'voice ai · bpo · 2026',
-				'title'      => 'Athena — Inbound AI Voice Agent for BPO',
+				'title'      => 'Inbound AI Voice Agent for BPO — ConnexAI',
+				'note'       => 'Live project URL withheld due to a non-disclosure agreement (NDA)',
 				'summary'    => 'Inbound call automation for a BPO handling many home-service brands. Every brand’s calls reach an AI agent that books appointments, answers from configured FAQs and knowledge-base documents, and escalates to a live agent — built on ConnexAI’s drag-and-drop CRM workflows, with every call tracked in its dashboard.',
 				'tags'       => array( 'ConnexAI', 'Athena AI Agent', 'Drag-and-drop workflows', 'CRM', 'Laravel API', 'PHP', 'Google Calendar', 'GoHighLevel', 'Service Minder', 'Google Address Validation' ),
 				'highlights' => array(
@@ -399,8 +401,9 @@ function voyage_default_content() {
 				'key'        => 'twilio',
 				'kind'       => 'AI workflow automation',
 				'meta'       => 'voice ai · custom build · 2026',
-				'title'      => 'Twilio ConversationRelay Voice Agent',
-				'summary'    => 'A from-scratch inbound voice agent for the same BPO brands. Twilio ConversationRelay streams each call to a Node WebSocket server, where LangChain and LangGraph drive the LLM and its tools — backed by Laravel runtime endpoints — to book appointments, answer questions and hand off to a live agent.',
+				'title'      => 'Inbound AI Voice Agent for BPO — Twilio',
+				'note'       => 'Live project URL withheld due to a non-disclosure agreement (NDA)',
+				'summary'    => 'An inbound AI voice agent for BPO calls, built from scratch for the same home-service brands. Twilio ConversationRelay streams each call to a Node WebSocket server, where LangChain and LangGraph drive the LLM and its tools — backed by Laravel runtime endpoints — to book appointments, answer questions and hand off to a live agent.',
 				'tags'       => array( 'Twilio ConversationRelay', 'Node.js', 'WebSockets', 'LangChain', 'LangGraph', 'Claude', 'Deepgram Flux', 'ElevenLabs', 'Laravel runtime endpoints', 'PHP', 'Google Calendar', 'Google Address Validation' ),
 				'highlights' => array(
 					array( 'title' => 'Custom voice stack', 'text' => 'a Node WebSocket server connecting Twilio calls to the LLM in real time.' ),
@@ -505,6 +508,7 @@ function voyage_default_content() {
 				'kind'       => 'Workflow automation',
 				'meta'       => 'bookkeeping · n8n',
 				'title'      => 'Drive Expense Sync',
+				'note'       => 'Live project URL withheld due to a non-disclosure agreement (NDA)',
 				'summary'    => 'An n8n workflow that finds invoice PDFs and images in nested Google Drive folders, reads bookkeeping data from structured filenames, and keeps a Google Sheets expense ledger in sync — without duplicates, with every write verified and logged.',
 				'tags'       => array( 'n8n', 'Google Drive API', 'Google Sheets API', 'OAuth2', 'JavaScript' ),
 				'highlights' => array(

@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Get one block of front-page content.
  *
- * @param string $key nav|hero|stack|sections|project_filters|expertise|experience|projects|reviews|cv|nexs_ai.
+ * @param string $key nav|hero|stack|sections|project_filters|expertise|experience|projects|reviews|cv|nexs_ai|ereseller_hub.
  * @return array
  */
 function voyage_content( $key ) {
@@ -301,6 +301,8 @@ function voyage_default_content() {
 		// Featured projects, each with a screenshot gallery. Remove an entry to hide it.
 		// key: unique slug used for element IDs; kind: the solid badge; meta: the outlined badge.
 		// note: optional line under the summary, e.g. why there is no live link.
+		// site + site_label: a reference link after the summary; landing: a page template whose page is the link
+		// instead (skipped until such a page is published); site_break: put the link on its own line.
 		// shots[].image: theme-relative path, attachment ID or URL.
 		'projects'       => array(
 			array(
@@ -536,6 +538,9 @@ function voyage_default_content() {
 				'kind'       => 'WordPress plugin',
 				'meta'       => 'ai · booking · 2026',
 				'title'      => 'AI-Powered Appointment Booking Chatbot',
+				'landing'    => 'page-templates/nexs-ai.php',
+				'site_label' => 'Reference: Nexs AI – Appointment Booking Chatbot',
+				'site_break' => true,
 				'summary'    => 'A WordPress plugin that puts an AI booking assistant on any site. Visitors chat, ask questions from a knowledge base and book appointments — while the plugin, not the model, decides which actions actually run.',
 				'tags'       => array( 'PHP', 'WordPress', 'REST API', 'React', 'Groq', 'OpenAI', 'Claude', 'Gemini', 'Ollama', 'Google Calendar' ),
 				'highlights' => array(
@@ -706,6 +711,9 @@ function voyage_default_content() {
 				'kind'       => 'WordPress plugin',
 				'meta'       => 'e-commerce · marketplaces · 2026',
 				'title'      => 'EReseller Hub',
+				'landing'    => 'page-templates/ereseller-hub.php',
+				'site_label' => 'Reference: EReseller Hub',
+				'site_break' => true,
 				'summary'    => 'A complete e-commerce plugin for WordPress — storefront, checkout, orders, payments and shipping built in — that also publishes products to eBay and feeds resellers, with the store as the single source of truth.',
 				'tags'       => array( 'PHP', 'WordPress', 'REST API', 'JavaScript', 'eBay Sell API', 'OAuth', 'Stripe', 'PayPal', 'Webhooks' ),
 				'highlights' => array(
@@ -1139,6 +1147,7 @@ function voyage_default_content() {
 				'title'      => 'Edisons',
 				'site'       => 'https://edisons.com.au/',
 				'site_label' => 'Reference: edisons.com.au',
+				'site_break' => true,
 				'summary'    => 'An e-commerce retailer specialising in machinery, tools, power equipment and outdoor equipment for residential, commercial and industrial use — originally built on Magento 1.9x, then migrated to Magento 2.',
 				'tags'       => array( 'Magento 2.4', 'PHP', 'MySQL', 'Algolia Search', 'RequireJS', 'jQuery', 'Bootstrap', 'Redis / Varnish', 'REST / GraphQL', 'RabbitMQ' ),
 				'highlights' => array(
@@ -1233,6 +1242,7 @@ function voyage_default_content() {
 				'title'      => 'Mytopia',
 				'site'       => 'https://mytopia.com.au/',
 				'site_label' => 'Reference: mytopia.com.au',
+				'site_break' => true,
 				'summary'    => 'A multi-category e-commerce retailer specialising in home, lifestyle, fitness, leisure and recreational products — originally built on Magento 1.9x, then migrated to Magento 2.',
 				'tags'       => array( 'Magento 2.4', 'PHP', 'MySQL', 'Algolia Search', 'RequireJS', 'jQuery', 'Bootstrap', 'Redis / Varnish', 'REST / GraphQL', 'RabbitMQ' ),
 				'highlights' => array(
@@ -1499,6 +1509,8 @@ function voyage_default_content() {
 					array( 'icon' => 'book', 'title' => 'Your own knowledge base', 'text' => 'FAQs and uploaded documents give answers from your material, and never override booking rules.', 'meta' => 'faqs · documents · retrieval' ),
 					array( 'icon' => 'user', 'title' => 'Human handoff', 'text' => 'Trigger phrases pass the conversation to a person when a visitor asks for one.', 'meta' => 'triggers · handoff · fallback' ),
 					array( 'icon' => 'activity', 'title' => 'Full observability', 'text' => 'Transcripts, tool traces, token usage and a booking funnel in one dashboard.', 'meta' => 'transcripts · traces · funnel' ),
+					array( 'icon' => 'palette', 'title' => 'Matches your brand', 'text' => 'Set the colours, avatar, position and visibility, and preview it on desktop and mobile.', 'meta' => 'colours · avatar · preview' ),
+					array( 'icon' => 'lock', 'title' => 'Private by design', 'text' => 'Your AI keys are encrypted at rest, chats stay in your own database and transcripts export in one click for GDPR.', 'meta' => 'encrypted · your data · gdpr export' ),
 				),
 			),
 			// gate: the highlighted step (where the plugin checks the request).
@@ -1541,19 +1553,23 @@ function voyage_default_content() {
 					array( 'icon' => 'database', 'title' => 'Data & search', 'text' => 'Bookings and chats live in your own WordPress database. Answers are found with full-text search.', 'chips' => array( 'MySQL', 'FULLTEXT', 'WP-Cron' ) ),
 					array( 'icon' => 'calendar-check', 'title' => 'Calendar & email', 'text' => 'The built-in calendar by default, or Google Calendar. Confirmations go out by email with an invite.', 'chips' => array( 'Built-in calendar', 'Google Calendar (Pro)', '.ics invite' ) ),
 					array( 'icon' => 'lock', 'title' => 'Security', 'text' => 'API keys are encrypted at rest. Visitors get signed tokens and rate-limited routes.', 'chips' => array( 'libsodium', 'HMAC tokens', 'rate limits' ) ),
+					array( 'icon' => 'book', 'title' => 'Knowledge base', 'text' => 'Answers come from your own FAQs and uploaded documents, not from guesswork.', 'chips' => array( 'FAQs', 'PDF', 'DOCX', 'TXT', 'Markdown' ) ),
+					array( 'icon' => 'wrench', 'title' => 'Custom tools', 'text' => 'Connect your own APIs and webhooks with a tool builder and saved connections.', 'chips' => array( 'Custom API (Pro)', 'Webhooks (Pro)' ) ),
 				),
 			),
-			// featured: the highlighted plan (primary button). lead: a first line in full ink colour.
+			// featured: the highlighted plan. badge: a pill in the top corner (badge_style 'outline' for the quiet one).
+			// lead: a first line in full ink colour. Optional per plan: note (beside the price), cta + subject (a mail button).
 			'price'        => array(
 				'eyebrow' => '05 - price',
 				'title'   => 'Start free. Add Pro when you need more.',
 				'intro'   => 'The free plugin already books real appointments. Pro adds the tools for busier teams.',
 				'plans'   => array(
 					array(
-						'name'    => 'Free',
-						'price'   => '$0',
-						'note'    => 'on WordPress.org',
-						'items'   => array(
+						'name'        => 'Free',
+						'badge'       => 'coming to WordPress.org',
+						'badge_style' => 'outline',
+						'price'       => '$0',
+						'items'       => array(
 							'Six AI providers: Groq, OpenAI, Claude, Gemini, DeepSeek and Ollama',
 							'Knowledge base from FAQs and PDF, DOCX, TXT and Markdown uploads',
 							'Built-in calendar with hours, services, buffers, notice and days off',
@@ -1561,14 +1577,11 @@ function voyage_default_content() {
 							'Handoff by email or phone number',
 							'Activity, logs, token usage and analytics',
 						),
-						'cta'     => 'Ask about Free',
-						'subject' => 'Nexs AI – Appointment Booking Chatbot (Free)',
 					),
 					array(
 						'name'     => 'Pro',
 						'badge'    => 'coming soon',
 						'price'    => 'TBA',
-						'note'     => 'pricing to be announced',
 						'lead'     => 'Everything in Free, plus:',
 						'items'    => array(
 							'Custom API and webhook tools, with a tool builder and saved connections',
@@ -1577,13 +1590,11 @@ function voyage_default_content() {
 							'Webhook retries and a queued outbox',
 							'Safe outbound calls: HTTPS only, no redirects, private addresses blocked',
 						),
-						'cta'      => 'Join the Pro waitlist',
-						'subject'  => 'Nexs AI – Appointment Booking Chatbot (Pro waitlist)',
 						'featured' => true,
 					),
 				),
 			),
-			// Phone and email come from the Customizer.
+			// The demo button reuses hero.demo / hero.demo_subject.
 			'contact'      => array(
 				'eyebrow'    => '06 - contact',
 				'title'      => 'Want it on {your site?}',
@@ -1593,6 +1604,113 @@ function voyage_default_content() {
 					array( 'icon' => 'message', 'title' => 'It answers from your material', 'text' => 'Your FAQs and documents, not guesses.' ),
 					array( 'icon' => 'clock', 'title' => 'It offers real open times', 'text' => 'Checked against your hours, buffers and notice.' ),
 					array( 'icon' => 'calendar-check', 'title' => 'A booking lands in your calendar', 'text' => 'After the visitor confirms, never before.' ),
+				),
+			),
+		),
+
+		// Landing page for the EReseller Hub plugin (page template "EReseller Hub landing"). Same shape as nexs_ai,
+		// with a channel card ('channels') in the hero instead of the chat, and no price section.
+		'ereseller_hub'  => array(
+			'title'        => 'EReseller Hub',
+			'mail_subject' => 'EReseller Hub',
+			'back_label'   => 'Back to the portfolio',
+			'nav'          => array(
+				'features' => 'Features',
+				'how'      => 'How it works',
+				'inside'   => 'Inside',
+				'stack'    => 'Stack',
+			),
+			'hero'         => array(
+				'eyebrow'      => 'WordPress plugin · 2026',
+				'title'        => 'EReseller {Hub}',
+				'lede'         => 'An e-commerce plugin for WordPress that sells from your own store and publishes to eBay. Storefront, checkout, orders, payments and shipping are built in, and your store stays the single source of truth.',
+				'demo'         => 'Request a demo',
+				'demo_subject' => 'EReseller Hub demo',
+				'secondary'    => 'See the dashboard',
+			),
+			// source: the store at the top; targets: the channels it feeds, each with a small tag.
+			'channels'     => array(
+				'name'    => 'One store, every channel',
+				'status'  => 'Source of truth',
+				'source'  => array( 'icon' => 'bag', 'title' => 'Your WordPress store', 'text' => 'Products, prices and stock' ),
+				'targets' => array(
+					array( 'icon' => 'refresh', 'title' => 'eBay', 'text' => 'Listings kept in sync', 'tag' => 'sync' ),
+					array( 'icon' => 'send', 'title' => 'Resellers', 'text' => 'Datafeed delivered', 'tag' => 'webhook' ),
+					array( 'icon' => 'cart', 'title' => 'Your shop', 'text' => 'Orders and payments', 'tag' => 'checkout' ),
+				),
+			),
+			'features'     => array(
+				'eyebrow' => '01 - features',
+				'title'   => 'Sell in your store and on eBay',
+				'intro'   => 'One plugin for the shop, the marketplace listings and the reseller feeds, all run from the WordPress admin.',
+				'items'   => array(
+					array( 'icon' => 'bag', 'title' => 'Full storefront', 'text' => 'Filters, variable products, wishlist, cart and a five-step checkout.', 'meta' => 'storefront · checkout · wishlist', 'featured' => true ),
+					array( 'icon' => 'refresh', 'title' => 'eBay integration', 'text' => 'Category mapping, item specifics, pricing rules and automatic sync.', 'meta' => 'ebay sell api · oauth · sync' ),
+					array( 'icon' => 'card', 'title' => 'Payments and shipping', 'text' => 'Stripe on-site or hosted, PayPal and cash on delivery, with shipping zones and store pickup.', 'meta' => 'stripe · paypal · cod' ),
+					array( 'icon' => 'send', 'title' => 'Reseller datafeed', 'text' => 'Scheduled JSON exports, delivered by webhook or fetched as files.', 'meta' => 'json · webhooks · schedule' ),
+					array( 'icon' => 'dashboard', 'title' => 'Store admin', 'text' => 'Orders, customers, reviews, discount codes and sales analytics inside WordPress.', 'meta' => 'orders · customers · analytics' ),
+					array( 'icon' => 'lock', 'title' => 'Safe by design', 'text' => 'Encrypted eBay authorisation, tokens kept out of logs and a sandbox mode for testing.', 'meta' => 'oauth · encrypted · sandbox' ),
+					array( 'icon' => 'layers', 'title' => 'Variations and markets', 'text' => 'A variable product goes to eBay as one listing with all its variations, on the AU, US, UK or DE marketplace.', 'meta' => 'variations · one listing · au us uk de' ),
+					array( 'icon' => 'users', 'title' => 'Customer accounts', 'text' => 'Buyers can check out as a guest or create an account with a verified email, an address book and a wishlist.', 'meta' => 'guest · accounts · address book' ),
+				),
+			),
+			'how'          => array(
+				'eyebrow' => '02 - how it works',
+				'title'   => 'Edit once. Sell everywhere.',
+				'intro'   => 'Your WordPress store is the source of truth. Changes there are queued out to eBay and exported to resellers, so you never maintain the same listing twice.',
+				'steps'   => array(
+					array( 'icon' => 'package', 'title' => 'Build the store', 'text' => 'Add products, variations and attributes in the WordPress editor. Prices, stock and images live here.', 'meta' => 'products · variations · attributes' ),
+					array( 'icon' => 'arrows', 'title' => 'Map to eBay', 'text' => 'Map each category once, fill the item specifics and set a pricing rule for AU, US, UK or DE. Publishing stays blocked until everything required is ready.', 'meta' => 'categories · specifics · readiness check' ),
+					array( 'icon' => 'refresh', 'title' => 'Sync automatically', 'text' => 'In automatic mode, a change joins a queue: stock goes first, everything else after your sync interval. Temporary failures retry on their own.', 'meta' => 'queue · backoff · retries', 'gate' => true ),
+					array( 'icon' => 'pulse', 'title' => 'Watch every listing', 'text' => 'Each listing shows its state: active, out of sync, retrying or failed. A log records what was sent to eBay.', 'meta' => 'status · out of sync · log' ),
+					array( 'icon' => 'cart', 'title' => 'Orders and resellers', 'text' => 'Buyers pay by Stripe, PayPal or cash on delivery. Resellers get CSV, XLSX or JSON files, announced by webhook.', 'meta' => 'checkout · datafeed · webhook' ),
+				),
+			),
+			// No shared url_prefix: each tab's page is the full address shown in the window bar.
+			'inside'       => array(
+				'eyebrow'    => '03 - inside',
+				'title'      => 'Everything inside one plugin',
+				'intro'      => 'The shop your buyers see, the channels you sell on and the admin that runs them.',
+				'compact'    => true,
+				'tabs_label' => 'Plugin screens',
+				'url_prefix' => '',
+				'tabs'       => array(
+					array( 'title' => 'Shop and filters', 'text' => 'The product grid, with a filter sidebar buyers can actually use.', 'page' => 'yoursite.com/shop', 'image' => 'assets/images/ereseller/shop.png' ),
+					array( 'title' => 'Product page', 'text' => 'Gallery, rich description, specification table and customer ratings.', 'page' => 'yoursite.com/product', 'image' => 'assets/images/ereseller/product.jpg' ),
+					array( 'title' => 'Checkout', 'text' => 'Contact, billing, shipping method, order notes and payment in five steps.', 'page' => 'yoursite.com/checkout', 'image' => 'assets/images/ereseller/checkout.jpg' ),
+					array( 'title' => 'eBay overview', 'text' => 'Account status, sync health and a setup checklist for the eBay channel.', 'page' => 'yoursite.com/wp-admin · EReseller Hub · eBay', 'image' => 'assets/images/ereseller/ebay-overview.jpg' ),
+					array( 'title' => 'Category mapping', 'text' => 'Map each store category to an eBay category once. Products inherit it.', 'page' => 'yoursite.com/wp-admin · EReseller Hub · eBay · Categories', 'image' => 'assets/images/ereseller/ebay-categories.jpg' ),
+					array( 'title' => 'Pricing rule', 'text' => 'Turn store prices into eBay prices to cover fees, without touching the store.', 'page' => 'yoursite.com/wp-admin · EReseller Hub · eBay · Pricing', 'image' => 'assets/images/ereseller/ebay-pricing.jpg' ),
+					array( 'title' => 'Reseller datafeed', 'text' => 'Map product data to a file and deliver it by webhook, or let resellers fetch it.', 'page' => 'yoursite.com/wp-admin · EReseller Hub · Datafeed', 'image' => 'assets/images/ereseller/datafeed.jpg' ),
+					array( 'title' => 'Order management', 'text' => 'Every order in one place: track payment, review customers and manage fulfilment.', 'page' => 'yoursite.com/wp-admin · EReseller Hub · Orders', 'image' => 'assets/images/ereseller/orders.jpg' ),
+					array( 'title' => 'Analytics', 'text' => 'Sales at a glance, with a revenue chart and a searchable transaction log.', 'page' => 'yoursite.com/wp-admin · EReseller Hub · Analytics', 'image' => 'assets/images/ereseller/analytics.jpg' ),
+					array( 'title' => 'Payment methods', 'text' => 'Stripe on-site or hosted, PayPal and cash on delivery.', 'page' => 'yoursite.com/wp-admin · EReseller Hub · Settings', 'image' => 'assets/images/ereseller/settings-payments.jpg' ),
+				),
+			),
+			'stack'        => array(
+				'eyebrow' => '04 - stack',
+				'title'   => 'Built on the WordPress you already run',
+				'intro'   => 'A PHP plugin with a JavaScript storefront, the eBay Sell API and your choice of payment provider.',
+				'items'   => array(
+					array( 'icon' => 'server', 'title' => 'Backend', 'text' => 'A WordPress plugin in PHP, with its own storefront, cart and order management.', 'chips' => array( 'PHP', 'WordPress', 'REST API' ) ),
+					array( 'icon' => 'bag', 'title' => 'Storefront', 'text' => 'Product filters, wishlist, cart and a five-step checkout in the browser.', 'chips' => array( 'JavaScript', 'Cart', 'Checkout' ) ),
+					array( 'icon' => 'refresh', 'title' => 'Marketplaces', 'text' => 'Official eBay Sell API with OAuth. Amazon, Shopee and Lazada are on the roadmap.', 'chips' => array( 'eBay Sell API', 'OAuth' ) ),
+					array( 'icon' => 'card', 'title' => 'Payments', 'text' => 'Stripe on-site or hosted Checkout, PayPal and cash on delivery.', 'chips' => array( 'Stripe', 'PayPal', 'COD' ) ),
+					array( 'icon' => 'send', 'title' => 'Datafeed', 'text' => 'Scheduled JSON exports delivered by webhook, or fetched as files.', 'chips' => array( 'JSON', 'Webhooks' ) ),
+					array( 'icon' => 'lock', 'title' => 'Security', 'text' => 'eBay authorisation is encrypted and tokens are never written to logs.', 'chips' => array( 'OAuth', 'Encrypted', 'Sandbox' ) ),
+					array( 'icon' => 'database', 'title' => 'Data', 'text' => 'Orders and eBay listings are kept in their own database tables, not mixed into your posts.', 'chips' => array( 'MySQL', 'Custom tables' ) ),
+					array( 'icon' => 'clock', 'title' => 'Background jobs', 'text' => 'eBay sync and datafeed exports run on WP-Cron queues, so the shop stays fast.', 'chips' => array( 'WP-Cron', 'Queue', 'Retries' ) ),
+				),
+			),
+			'contact'      => array(
+				'eyebrow'    => '05 - contact',
+				'title'      => 'Want it for {your store?}',
+				'text'       => 'Tell me which channels you sell on and how you ship today. I’ll show you how the plugin would fit.',
+				'card_label' => 'in the demo',
+				'points'     => array(
+					array( 'icon' => 'arrows', 'title' => 'One catalogue, many channels', 'text' => 'Products live in WordPress and feed eBay and your resellers.' ),
+					array( 'icon' => 'percent', 'title' => 'Pricing that covers the fees', 'text' => 'Rules turn store prices into eBay prices automatically.' ),
+					array( 'icon' => 'cart', 'title' => 'Orders in one place', 'text' => 'Checkout, payments and fulfilment in your own store.' ),
 				),
 			),
 		),

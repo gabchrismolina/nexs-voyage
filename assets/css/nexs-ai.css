@@ -96,6 +96,19 @@ body.v-lp-body { margin: 0; background: var(--bg); color: var(--ink); font-famil
 .lp-chat__name { font-weight: 600; font-size: 15px; }
 .lp-chat__status { margin-left: auto; font-size: 12px; color: var(--muted); }
 .lp-chat__log { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; }
+/* Channel card (EReseller Hub hero): the store on top, a dashed line, then the channels it feeds. */
+.lp-chan__body { display: flex; flex-direction: column; padding-top: 16px; }
+.lp-chan__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lp-chan__row { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel2); }
+.lp-chan__row--source { padding: 14px; border-color: color-mix(in oklch, var(--accent) 40%, transparent); background: linear-gradient(160deg, color-mix(in oklch, var(--accent) 10%, var(--panel2)), var(--panel2) 70%); }
+.lp-chan__icon { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in oklch, var(--accent) 12%, transparent); color: var(--accent); }
+.lp-chan__row--source .lp-chan__icon { width: 40px; height: 40px; border-radius: 11px; background: var(--accent); color: var(--accent-ink); }
+.lp-chan__copy { min-width: 0; }
+.lp-chan__title { font-weight: 600; font-size: 15px; }
+.lp-chan__row--source .lp-chan__title { font-size: 16px; }
+.lp-chan__text { font-size: 13px; color: var(--muted); }
+.lp-chan__tag { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--accent); white-space: nowrap; }
+.lp-chan__line { height: 22px; width: 2px; margin-left: 31px; background: repeating-linear-gradient(180deg, color-mix(in oklch, var(--accent) 70%, transparent) 0 6px, transparent 6px 11px); }
 .lp-msg { max-width: 84%; padding: 12px 15px; border-radius: 16px; font-size: 15px; line-height: 1.45; }
 .lp-bot { background: var(--panel2); border-bottom-left-radius: 5px; align-self: flex-start; }
 .lp-me { background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 5px; align-self: flex-end; }
@@ -178,6 +191,17 @@ body.v-lp-body { margin: 0; background: var(--bg); color: var(--ink); font-famil
 .lp-win__load span { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(27, 38, 50, .15); border-top-color: var(--accent); animation: lp-spin .8s linear infinite; }
 @keyframes lp-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .lp-win__load span { animation-duration: 2.4s; } }
+/* Compact tabs (many screens): on wide screens the list fills the window's height and only the open tab shows its text. */
+@media (min-width: 901px) {
+  .lp-tabs--compact { align-items: stretch; }
+  .lp-tabs--compact .lp-tablist { justify-content: stretch; }
+  .lp-tabs--compact .lp-tab { flex: 1 1 auto; justify-content: center; padding-top: 10px; padding-bottom: 10px; }
+  .lp-tabs--compact .lp-tab b { font-size: 18px; }
+  .lp-tabs--compact .lp-tab:not([aria-selected="true"]) span { display: none; }
+  .lp-tabs--compact .lp-win { display: flex; flex-direction: column; }
+  .lp-tabs--compact .lp-win__stage { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .lp-tabs--compact .lp-win__body { flex: 1; }
+}
 @media (max-width: 900px) {
   .lp-tabs { grid-template-columns: 1fr; }
   .lp-tablist { flex-direction: row; overflow-x: auto; gap: 8px; padding-bottom: 4px; }
@@ -187,10 +211,10 @@ body.v-lp-body { margin: 0; background: var(--bg); color: var(--ink); font-famil
 
 /* Price */
 .lp-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; max-width: 1000px; }
-.lp-plan { padding: 32px; gap: 22px; }
+.lp-plan { position: relative; padding: 32px; gap: 22px; }
 .lp-plan__head { display: flex; flex-direction: column; gap: 6px; }
-.lp-plan__name { display: flex; align-items: center; gap: 10px; }
-.lp-badge { font-family: var(--mono); font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 500; }
+.lp-badge { position: absolute; top: 24px; right: 24px; font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 500; }
+.lp-badge--outline { background: none; border: 1px solid color-mix(in oklch, var(--accent) 45%, transparent); color: var(--accent); }
 .lp-plan__price { display: flex; align-items: baseline; gap: 10px; }
 .lp-plan__amount { font-weight: 600; font-size: 48px; line-height: 1; letter-spacing: -0.04em; }
 .lp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5; color: var(--muted); }

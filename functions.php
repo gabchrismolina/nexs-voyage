@@ -7,9 +7,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VOYAGE_VERSION', '2.35.30' );
+define( 'VOYAGE_VERSION', '2.36.0' );
 define( 'VOYAGE_CV_TEMPLATE', 'page-templates/cv.php' );
 define( 'VOYAGE_NEXS_AI_TEMPLATE', 'page-templates/nexs-ai.php' );
+define( 'VOYAGE_EHUB_TEMPLATE', 'page-templates/ereseller-hub.php' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/customizer.php';
@@ -53,9 +54,9 @@ function voyage_assets() {
 		wp_enqueue_style( 'voyage-cv', $uri . '/assets/css/cv.css', array( 'voyage-fonts' ), VOYAGE_VERSION );
 		return;
 	}
-	// The Nexs AI landing page is standalone too, with its own styles. It reuses voyage.js for the hero
-	// network canvas and the nav highlight, plus its own script for the screenshot tabs.
-	if ( is_page_template( VOYAGE_NEXS_AI_TEMPLATE ) ) {
+	// The plugin landing pages (template-parts/landing.php) are standalone too, sharing one stylesheet. They reuse
+	// voyage.js for the hero network canvas and the nav highlight, plus their own script for the screenshot tabs.
+	if ( is_page_template( array( VOYAGE_NEXS_AI_TEMPLATE, VOYAGE_EHUB_TEMPLATE ) ) ) {
 		wp_enqueue_style( 'voyage-nexs-ai', $uri . '/assets/css/nexs-ai.css', array( 'voyage-fonts' ), VOYAGE_VERSION );
 		foreach ( array( 'voyage' => 'voyage.js', 'voyage-nexs-ai' => 'nexs-ai.js' ) as $handle => $file ) {
 			wp_enqueue_script(
@@ -148,6 +149,24 @@ function voyage_cv_pdf() {
 }
 
 /**
+ * The URL of the first published page using a page template.
+ *
+ * @param string $template Template file, e.g. 'page-templates/cv.php'.
+ * @return string URL, or '' when no published page uses it.
+ */
+function voyage_template_page_url( $template ) {
+	$pages = get_pages(
+		array(
+			'meta_key'    => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- small, cached lookup.
+			'meta_value'  => $template, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			'number'      => 1,
+			'post_status' => 'publish',
+		)
+	);
+	return $pages ? (string) get_permalink( $pages[0] ) : '';
+}
+
+/**
  * Where "Download CV" points: the Customizer URL if set, else the CV preview page (the first published page
  * using the CV template, whose "Save as PDF" downloads the theme's PDF), else that PDF itself.
  *
@@ -158,16 +177,9 @@ function voyage_cv_url() {
 	if ( $url ) {
 		return $url;
 	}
-	$pages = get_pages(
-		array(
-			'meta_key'    => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- small, cached lookup.
-			'meta_value'  => VOYAGE_CV_TEMPLATE, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
-			'number'      => 1,
-			'post_status' => 'publish',
-		)
-	);
-	if ( $pages ) {
-		return (string) get_permalink( $pages[0] );
+	$page = voyage_template_page_url( VOYAGE_CV_TEMPLATE );
+	if ( $page ) {
+		return $page;
 	}
 	$pdf = voyage_cv_pdf();
 	return $pdf ? $pdf['url'] : '';
@@ -392,6 +404,18 @@ function voyage_icon( $name, $size = 18, $stroke = 1.75, $class = '' ) {
 		'database' => '<ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path>',
 		'lock'     => '<rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>',
 		'clock'    => '<circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path>',
+		'bag'      => '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path>',
+		'refresh'  => '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path>',
+		'send'     => '<path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path>',
+		'card'     => '<rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line>',
+		'dashboard' => '<rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect>',
+		'layers'   => '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path>',
+		'users'    => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>',
+		'package'  => '<path d="m7.5 4.27 9 5.15"></path><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path>',
+		'arrows'   => '<path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path>',
+		'pulse'    => '<path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>',
+		'percent'  => '<line x1="19" x2="5" y1="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle>',
+		'palette'  => '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>',
 	);
 	if ( ! isset( $paths[ $name ] ) ) {
 		return;

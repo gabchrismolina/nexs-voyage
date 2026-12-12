@@ -69,9 +69,9 @@ function voyage_default_content() {
 
 		// About: the first paragraph is the lead (full ink), the rest are muted.
 		'about'          => array(
-			"I'm an AI Software Engineer based in Davao, Philippines, working as Nexs Origin, with 10+ years of experience building and maintaining production web systems. My recent focus is AI workflow automation: I build voice agents and LLM tool-calling pipelines on LangChain and LangGraph, integrated with the CRMs, telephony, calendars and internal systems a business already runs on. Underneath that is a PHP core: custom Laravel applications, third-party API integrations, and e-commerce on Magento and WooCommerce. For application and frontend work I use Node.js (mainly WebSockets), TypeScript and React.js, with basic Python for scripting. I also develop WordPress plugins and themes.",
-			"I've worked with AI for around two years, and it is now a core part of my web development workflow, where it significantly boosts my productivity. My AI-assisted workflow starts with orchestrating the infrastructure, filesystem architecture and database schema design. From there, I move on to codebase implementation and quality assurance testing.",
-			"I also handle the infrastructure side of a website project from the ground up: Linux server provisioning, DNS and domain configuration, and SSL/TLS certificates. On top of that, I implement caching layers, CI/CD pipelines and other tooling to fit each project's requirements.",
+			"I'm an AI Software Engineer in Davao, Philippines, working as Nexs Origin, with 10+ years of building and running production systems. My focus is AI workflow automation: voice agents and LLM tool-calling pipelines on LangChain and LangGraph, wired into the CRMs, telephony, calendars and internal systems a business already uses. Underneath is a PHP core: custom Laravel applications, API integrations, and e-commerce on Magento and WooCommerce. On the application side I work with Node.js (WebSockets), TypeScript and React.js, and use Python for scripting. I also build WordPress plugins and themes.",
+			"I've been working with AI for about two years, and it runs through my whole development workflow. I begin by orchestrating the infrastructure, filesystem architecture and database schema, then move on to implementation and QA testing.",
+			"I also manage the infrastructure for the systems I build: Linux servers, DNS and domains, SSL/TLS certificates, caching layers and CI/CD pipelines, configured to fit what each project needs in production.",
 		),
 
 		'sections'       => array(

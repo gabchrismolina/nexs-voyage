@@ -90,6 +90,7 @@ jobs:
           rsync -a ./ dist/nexs-voyage/ \
             --exclude='.git/' \
             --exclude='.github/' \
+            --exclude='.claude/' \
             --exclude='bin/' \
             --exclude='dist/' \
             --exclude='node_modules/' \
@@ -111,8 +112,8 @@ jobs:
           for f in style.css index.php functions.php front-page.php assets/css/voyage.css assets/js/voyage.js; do
             echo "$list" | grep -qx "nexs-voyage/$f" || { echo "::error::nexs-voyage/$f is missing from the ZIP"; exit 1; }
           done
-          if echo "$list" | grep -qE '^nexs-voyage/\.(git|github)/'; then
-            echo "::error::.git or .github is in the ZIP"; exit 1
+          if echo "$list" | grep -qE '^nexs-voyage/\.(git|github|claude)/'; then
+            echo "::error::.git, .github or .claude is in the ZIP"; exit 1
           fi
           grep -qE '^Theme Name:' dist/nexs-voyage/style.css || { echo "::error file=style.css::No Theme Name header"; exit 1; }
           ls -lh dist/nexs-voyage.zip

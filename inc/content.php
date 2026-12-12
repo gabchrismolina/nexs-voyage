@@ -114,22 +114,11 @@ function voyage_default_content() {
 		// icon: plug|cart|store|server|workflow|sparkles|shield|terminal. featured: true for a highlighted card, or a string to also show it as a badge.
 		'expertise'      => array(
 			array(
-				'icon'  => 'plug',
-				'title' => 'WordPress Plugin',
-				'body'  => 'Custom plugins that extend WordPress cleanly — admin tools, custom post types, Gutenberg blocks and integrations, built to core coding standards.',
-				'stack' => array( 'gutenberg', 'acf', 'rest-api', 'multisite' ),
-			),
-			array(
-				'icon'  => 'cart',
-				'title' => 'WooCommerce solutions',
-				'body'  => "Custom checkouts, gateways, subscriptions and order automation for stores that can't go down.",
-				'stack' => array( 'payments', 'subscriptions', 'hooks' ),
-			),
-			array(
-				'icon'  => 'store',
-				'title' => 'Magento 2 stores',
-				'body'  => 'Custom modules, theme work and Magento 1 to 2 migrations for large retail catalogs, with search, caching and API integrations built for scale.',
-				'stack' => array( 'modules', 'migrations', 'graphql', 'varnish' ),
+				'icon'     => 'sparkles',
+				'title'    => 'AI workflow automation',
+				'body'     => 'LLM pipelines that classify, draft, enrich and route — replacing repetitive steps inside your existing tools.',
+				'stack'    => array( 'openai', 'claude', 'n8n' ),
+				'featured' => true,
 			),
 			array(
 				'icon'  => 'server',
@@ -144,11 +133,22 @@ function voyage_default_content() {
 				'stack' => array( 'rest', 'webhooks', 'oauth' ),
 			),
 			array(
-				'icon'     => 'sparkles',
-				'title'    => 'AI workflow automation',
-				'body'     => 'LLM pipelines that classify, draft, enrich and route — replacing repetitive steps inside your existing tools.',
-				'stack'    => array( 'openai', 'claude', 'n8n' ),
-				'featured' => true,
+				'icon'  => 'store',
+				'title' => 'Magento 2 stores',
+				'body'  => 'Custom modules, theme work and Magento 1 to 2 migrations for large retail catalogs, with search, caching and API integrations built for scale.',
+				'stack' => array( 'modules', 'migrations', 'graphql', 'varnish' ),
+			),
+			array(
+				'icon'  => 'cart',
+				'title' => 'WooCommerce solutions',
+				'body'  => "Custom checkouts, gateways, subscriptions and order automation for stores that can't go down.",
+				'stack' => array( 'payments', 'subscriptions', 'hooks' ),
+			),
+			array(
+				'icon'  => 'plug',
+				'title' => 'WordPress Plugin',
+				'body'  => 'Custom plugins that extend WordPress cleanly — admin tools, custom post types, Gutenberg blocks and integrations, built to core coding standards.',
+				'stack' => array( 'gutenberg', 'acf', 'rest-api', 'multisite' ),
 			),
 			array(
 				'icon'  => 'shield',

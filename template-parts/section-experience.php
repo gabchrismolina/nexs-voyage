@@ -12,7 +12,9 @@ $voyage_cv    = voyage_cv_url();
 <section id="experience" class="v-section" data-screen-label="Experience">
 	<div class="v-exp">
 		<div class="v-exp__intro">
-			<div class="v-eyebrow"><?php echo esc_html( $voyage_head['eyebrow'] ); ?></div>
+			<?php if ( ! empty( $voyage_head['eyebrow'] ) ) : ?>
+				<div class="v-eyebrow"><?php echo esc_html( $voyage_head['eyebrow'] ); ?></div>
+			<?php endif; ?>
 			<h2 class="v-h2"><?php echo esc_html( $voyage_head['title'] ); ?></h2>
 			<?php if ( ! empty( $voyage_head['intro'] ) ) : ?>
 				<p><?php echo esc_html( $voyage_head['intro'] ); ?></p>

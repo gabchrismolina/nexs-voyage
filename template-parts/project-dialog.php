@@ -66,6 +66,7 @@ $voyage_multi = count( $voyage_shots ) > 1;
 								<?php foreach ( $voyage_shots as $voyage_i => $voyage_shot ) : ?>
 									<button type="button" class="v-pm__slide" data-gallery-open
 										aria-label="<?php echo esc_attr( sprintf( /* translators: 1: screenshot number, 2: screen name. */ __( 'Expand screenshot %1$s: %2$s', 'nexs-voyage' ), $voyage_shot['num'], $voyage_shot['title'] ) ); ?>">
+										<span class="v-ld" aria-hidden="true"></span>
 										<img src="<?php echo esc_url( $voyage_shot['full'] ); ?>" alt="<?php echo esc_attr( $voyage_shot['alt'] ); ?>" loading="lazy" decoding="async">
 									</button>
 								<?php endforeach; ?>
@@ -87,6 +88,7 @@ $voyage_multi = count( $voyage_shots ) > 1;
 								<?php foreach ( $voyage_shots as $voyage_i => $voyage_shot ) : ?>
 									<button type="button" class="v-pm__thumb" data-gallery-go="<?php echo (int) $voyage_i; ?>"<?php echo $voyage_i ? '' : ' aria-current="true"'; ?>
 										aria-label="<?php echo esc_attr( sprintf( /* translators: 1: screenshot number, 2: screen name. */ __( 'Show screenshot %1$s: %2$s', 'nexs-voyage' ), $voyage_shot['num'], $voyage_shot['title'] ) ); ?>">
+										<span class="v-ld v-ld--sm" aria-hidden="true"></span>
 										<img src="<?php echo esc_url( $voyage_shot['full'] ); ?>" alt="" loading="lazy" decoding="async">
 									</button>
 								<?php endforeach; ?>
@@ -129,7 +131,9 @@ $voyage_multi = count( $voyage_shots ) > 1;
 				<?php endif; ?>
 				<button type="button" data-gallery-close autofocus aria-label="<?php esc_attr_e( 'Close', 'nexs-voyage' ); ?>"><?php voyage_icon( 'close', 18 ); ?></button>
 			</div>
-			<img class="v-lightbox__img" src="" alt="" decoding="async" data-gallery-full>
+			<div class="v-lightbox__frame" data-gallery-frame>
+				<img class="v-lightbox__img" src="" alt="" decoding="async" data-gallery-full>
+			</div>
 		</dialog>
 	<?php endif; ?>
 </div>

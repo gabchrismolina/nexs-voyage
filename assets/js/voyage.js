@@ -264,6 +264,7 @@
 		var marks = [].slice.call( g.querySelectorAll( '[data-gallery-go]' ) ); // dots and thumbnails
 		var box = g.querySelector( '[data-gallery-lightbox]' );
 		var full = g.querySelector( '[data-gallery-full]' );
+		var frame = g.querySelector( '[data-gallery-frame]' );
 		var count = g.querySelector( '[data-gallery-count]' );
 		var title = g.querySelector( '[data-gallery-title]' );
 		// One entry per screenshot, read from its text panel.
@@ -277,9 +278,20 @@
 		// Keep the page still while this project's dialog or full-screen view is open.
 		function lock() { root.style.overflow = dlg.open || ( box && box.open ) ? 'hidden' : ''; }
 
+		// The full-size image has loaded (or failed): drop the spinner.
+		function loaded() { if ( frame ) { frame.classList.remove( 'is-loading' ); } }
+		if ( full ) {
+			full.addEventListener( 'load', loaded );
+			full.addEventListener( 'error', loaded );
+		}
+
 		function syncBox() {
 			if ( ! box || ! n ) { return; }
-			full.src = shots[ cur ].full;
+			if ( full.getAttribute( 'src' ) !== shots[ cur ].full ) {
+				if ( frame ) { frame.classList.add( 'is-loading' ); }
+				full.src = shots[ cur ].full;
+				if ( full.complete && full.naturalWidth ) { loaded(); } // already cached
+			}
 			full.alt = shots[ cur ].alt;
 			count.textContent = num( cur ) + ' / ' + num( n - 1 );
 			title.textContent = shots[ cur ].title;

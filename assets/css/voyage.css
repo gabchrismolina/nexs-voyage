@@ -438,7 +438,25 @@ img, video, canvas, svg, iframe { max-width: 100%; }
   background: transparent; color: inherit; display: grid; place-items: center; cursor: pointer;
 }
 .v-lightbox__bar button:hover { background: oklch(1 0 0 / 0.08); }
-.v-lightbox__img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 12px; box-shadow: 0 30px 80px -20px oklch(0 0 0 / 0.6); }
+.v-lightbox__img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 12px; box-shadow: 0 30px 80px -20px oklch(0 0 0 / 0.6); transition: opacity .25s; }
+/* While the full-size screenshot loads: hold some height, hide the image and spin in the middle. */
+.v-lightbox__frame { position: relative; }
+.v-lightbox__frame.is-loading { min-height: 50vh; }
+.v-lightbox__frame.is-loading .v-lightbox__img { opacity: 0; }
+.v-lightbox__frame.is-loading::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+  border: 3px solid oklch(1 0 0 / 0.18); border-top-color: var(--accent); animation: v-spin .8s linear infinite;
+}
+
+/* Loading spinner behind a screenshot; the image covers it once it has loaded. */
+.v-ld {
+  position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
+  border: 3px solid color-mix(in oklch, var(--ink) 16%, transparent); border-top-color: var(--accent);
+  animation: v-spin .8s linear infinite; pointer-events: none;
+}
+.v-ld--sm { width: 16px; height: 16px; margin: -8px 0 0 -8px; border-width: 2px; }
+@keyframes v-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .v-ld, .v-lightbox__frame.is-loading::before { animation-duration: 2.4s; } }
 
 /* ── reviews ────────────────────────────────────────────────────────── */
 .v-reviews__track {

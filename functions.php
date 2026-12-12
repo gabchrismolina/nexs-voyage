@@ -53,9 +53,22 @@ function voyage_assets() {
 		wp_enqueue_style( 'voyage-cv', $uri . '/assets/css/cv.css', array( 'voyage-fonts' ), VOYAGE_VERSION );
 		return;
 	}
-	// The Nexs AI landing page is standalone too, with its own styles.
+	// The Nexs AI landing page is standalone too, with its own styles. It reuses voyage.js for the hero
+	// network canvas and the nav highlight, plus its own script for the screenshot tabs.
 	if ( is_page_template( VOYAGE_NEXS_AI_TEMPLATE ) ) {
 		wp_enqueue_style( 'voyage-nexs-ai', $uri . '/assets/css/nexs-ai.css', array( 'voyage-fonts' ), VOYAGE_VERSION );
+		foreach ( array( 'voyage' => 'voyage.js', 'voyage-nexs-ai' => 'nexs-ai.js' ) as $handle => $file ) {
+			wp_enqueue_script(
+				$handle,
+				$uri . '/assets/js/' . $file,
+				array(),
+				VOYAGE_VERSION,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
 		return;
 	}
 
@@ -194,11 +207,12 @@ function voyage_tel_url( $phone ) {
 /**
  * LinkedIn / call / email icon buttons (each only when set in the Customizer).
  *
- * @param string $class     Class for each link (size variant).
- * @param int    $icon_size Icon size in px.
+ * @param string $class        Class for each link (size variant).
+ * @param int    $icon_size    Icon size in px.
+ * @param string $mail_subject Optional subject for the email link.
  * @return string Safe HTML, or '' when none are set.
  */
-function voyage_contact_links( $class = 'v-contact', $icon_size = 15 ) {
+function voyage_contact_links( $class = 'v-contact', $icon_size = 15, $mail_subject = '' ) {
 	$links = array();
 	if ( voyage_mod( 'linkedin' ) ) {
 		$links[] = array( voyage_mod( 'linkedin' ), 'linkedin', __( 'LinkedIn', 'nexs-voyage' ), true );
@@ -210,7 +224,7 @@ function voyage_contact_links( $class = 'v-contact', $icon_size = 15 ) {
 	}
 	if ( voyage_mod( 'email' ) ) {
 		/* translators: %s: email address. */
-		$links[] = array( 'mailto:' . voyage_mod( 'email' ), 'mail', sprintf( __( 'Email %s', 'nexs-voyage' ), voyage_mod( 'email' ) ), false );
+		$links[] = array( 'mailto:' . voyage_mod( 'email' ) . ( $mail_subject ? '?subject=' . rawurlencode( $mail_subject ) : '' ), 'mail', sprintf( __( 'Email %s', 'nexs-voyage' ), voyage_mod( 'email' ) ), false );
 	}
 	$solid = array(
 		'linkedin' => 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z',
@@ -367,6 +381,17 @@ function voyage_icon( $name, $size = 18, $stroke = 1.75, $class = '' ) {
 		'next'     => '<path d="m9 18 6-6-6-6"></path>',
 		'expand'   => '<path d="M15 3h6v6"></path><path d="M9 21H3v-6"></path><path d="M21 3l-7 7"></path><path d="M3 21l7-7"></path>',
 		'shield'   => '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path>',
+		'calendar-check' => '<path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="m9 16 2 2 4-4"></path>',
+		'book'     => '<path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>',
+		'user'     => '<circle cx="12" cy="8" r="5"></circle><path d="M20 21a8 8 0 0 0-16 0"></path>',
+		'activity' => '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path>',
+		'message'  => '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>',
+		'wrench'   => '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"></path>',
+		'check'    => '<circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path>',
+		'layout'   => '<rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path>',
+		'database' => '<ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path>',
+		'lock'     => '<rect width="18" height="11" x="3" y="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>',
+		'clock'    => '<circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path>',
 	);
 	if ( ! isset( $paths[ $name ] ) ) {
 		return;

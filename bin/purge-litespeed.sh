@@ -18,6 +18,11 @@
 #
 #   WP_PATH=public_html bin/purge-litespeed.sh --local
 #
+# Each deploy installs a copy at ~/.nexs-deploy/bin/purge-litespeed.sh, beside a purge-litespeed.conf
+# that holds the WordPress root, so on the server this is enough:
+#
+#   ~/.nexs-deploy/bin/purge-litespeed.sh --local
+#
 # On the server it uses WP-CLI's "wp litespeed-purge all" when WP-CLI is installed, and otherwise
 # loads WordPress with PHP and fires the plugin's own "litespeed_purge_all" action.
 set -euo pipefail
@@ -61,6 +66,10 @@ wp_path() {
 }
 
 if [ "${1:-}" = "--local" ]; then
+	conf="$(dirname "$0")/purge-litespeed.conf"
+	if [ -z "${WP_PATH:-}${SPACESHIP_THEMES_PATH:-}" ] && [ -f "$conf" ]; then
+		WP_PATH="$(sed -n 's/^WP_PATH=//p' "$conf" | head -n 1)"
+	fi
 	sh -s -- "$(wp_path)" <<<"$(remote_script)"
 	exit
 fi

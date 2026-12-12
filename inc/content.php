@@ -76,22 +76,27 @@ function voyage_default_content() {
 
 		'sections'       => array(
 			'about'          => array(
+				'eyebrow' => '01 - origin',
 				'title'   => "Hi, I'm Gabriel",
 				'intro'   => 'AI Software Engineer based in Davao, Philippines.',
 			),
 			'expertise'      => array(
+				'eyebrow' => '02 - expertise',
 				'title'   => 'What I build',
 				'intro'   => 'Production-grade work across WordPress and Laravel, wired into the services a business already depends on.',
 			),
 			'experience'     => array(
+				'eyebrow' => '03 - experience',
 				'title'   => "Where I've shipped",
 				'intro'   => 'A decade across WordPress, Magento and Laravel — from agency e‑commerce to AI automation.',
 			),
 			'projects'       => array(
+				'eyebrow' => '04 - projects',
 				'title'   => "Projects I've worked on",
 				'intro'   => 'The problem, the build, and what changed.',
 			),
 			'reviews'        => array(
+				'eyebrow' => '05 - reviews',
 				'title'   => 'What clients & teams say',
 				'intro'   => 'Feedback from the clients and teams I’ve shipped with.',
 			),

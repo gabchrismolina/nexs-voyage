@@ -31,7 +31,9 @@ foreach ( (array) voyage_content( 'project_filters' ) as $voyage_filter ) {
 <section id="projects" class="v-section" data-screen-label="Portfolio">
 	<div class="v-head">
 		<div class="v-head__titles">
-			<div class="v-eyebrow"><?php echo esc_html( $voyage_head['eyebrow'] ); ?></div>
+			<?php if ( ! empty( $voyage_head['eyebrow'] ) ) : ?>
+				<div class="v-eyebrow"><?php echo esc_html( $voyage_head['eyebrow'] ); ?></div>
+			<?php endif; ?>
 			<h2 class="v-h2"><?php echo esc_html( $voyage_head['title'] ); ?></h2>
 		</div>
 		<?php if ( ! empty( $voyage_head['intro'] ) ) : ?>

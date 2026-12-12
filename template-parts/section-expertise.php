@@ -11,7 +11,9 @@ $voyage_items = voyage_content( 'expertise' );
 <section id="expertise" class="v-section v-section--expertise" data-screen-label="Expertise">
 	<div class="v-head">
 		<div class="v-head__titles">
-			<div class="v-eyebrow"><?php echo esc_html( $voyage_head['eyebrow'] ); ?></div>
+			<?php if ( ! empty( $voyage_head['eyebrow'] ) ) : ?>
+				<div class="v-eyebrow"><?php echo esc_html( $voyage_head['eyebrow'] ); ?></div>
+			<?php endif; ?>
 			<h2 class="v-h2"><?php echo esc_html( $voyage_head['title'] ); ?></h2>
 		</div>
 		<?php if ( ! empty( $voyage_head['intro'] ) ) : ?>

@@ -70,7 +70,7 @@ function voyage_default_content() {
 		// About: the first paragraph is the lead (full ink), the rest are muted.
 		'about'          => array(
 			"I'm an AI Software Engineer in Davao, Philippines, working as Nexs Origin, with 10+ years of building and running production systems. My focus is AI workflow automation: voice agents and LLM tool-calling pipelines on LangChain and LangGraph, wired into the CRMs, telephony, calendars and internal systems a business already uses. Underneath is a PHP core: custom Laravel applications, API integrations, and e-commerce on Magento and WooCommerce. On the application side I work with Node.js (WebSockets), TypeScript and React.js, and use Python for scripting. I also build WordPress plugins and themes.",
-			"I've been working with AI for about two years, and it runs through my whole development workflow. I begin by orchestrating the infrastructure, filesystem architecture and database schema, then move on to implementation and QA testing.",
+			"I leverage AI throughout my whole development workflow. I begin by orchestrating the infrastructure, filesystem architecture and database schema, then move on to implementation and QA testing.",
 			"I also manage the infrastructure for the systems I build: Linux servers, DNS and domains, SSL/TLS certificates, caching layers and CI/CD pipelines, configured to fit what each project needs in production.",
 		),
 

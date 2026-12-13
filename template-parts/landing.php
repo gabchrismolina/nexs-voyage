@@ -78,10 +78,36 @@ $voyage_demo_href = $voyage_mailto( $voyage_hero['demo_subject'] ?? '' );
 			</div>
 		<?php endif; ?>
 		<?php $voyage_contacts = voyage_contact_links( 'lp-soc', 13, (string) ( $voyage_lp['mail_subject'] ?? '' ) ); ?>
-		<?php if ( $voyage_contacts ) : ?>
-			<div class="lp-bar__contact"><?php echo $voyage_contacts; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></div>
-		<?php endif; ?>
+		<div class="lp-bar__end">
+			<?php if ( $voyage_contacts ) : ?>
+				<div class="lp-bar__contact"><?php echo $voyage_contacts; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></div>
+			<?php endif; ?>
+			<?php if ( $voyage_nav || $voyage_contacts ) : ?>
+				<?php // Small screens: links and contact buttons move into the panel below; voyage.js opens it. ?>
+				<button type="button" class="lp-menu-btn" data-menu-toggle aria-expanded="false" aria-controls="lp-menu"
+					aria-label="<?php esc_attr_e( 'Open menu', 'nexs-voyage' ); ?>"
+					data-label-open="<?php esc_attr_e( 'Open menu', 'nexs-voyage' ); ?>"
+					data-label-close="<?php esc_attr_e( 'Close menu', 'nexs-voyage' ); ?>">
+					<?php voyage_icon( 'menu', 18, 1.75, 'lp-menu-btn__open' ); ?>
+					<?php voyage_icon( 'close', 18, 1.75, 'lp-menu-btn__close' ); ?>
+				</button>
+			<?php endif; ?>
+		</div>
 	</nav>
+	<?php if ( $voyage_nav || $voyage_contacts ) : ?>
+		<div id="lp-menu" class="lp-menu" hidden>
+			<?php if ( $voyage_nav ) : ?>
+				<div class="lp-menu__links v-menu__links">
+					<?php foreach ( $voyage_nav as $voyage_id => $voyage_label ) : ?>
+						<a href="#<?php echo esc_attr( $voyage_id ); ?>"><?php echo esc_html( $voyage_label ); ?></a>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+			<?php if ( $voyage_contacts ) : ?>
+				<div class="lp-menu__contact"><?php echo $voyage_contacts; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></div>
+			<?php endif; ?>
+		</div>
+	<?php endif; ?>
 </header>
 
 <main id="lp-main">

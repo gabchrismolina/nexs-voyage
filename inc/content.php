@@ -1475,7 +1475,6 @@ function voyage_default_content() {
 				'how'      => 'How it works',
 				'inside'   => 'Inside',
 				'stack'    => 'Stack',
-				'price'    => 'Price',
 			),
 			'hero'         => array(
 				'eyebrow'      => 'WordPress plugin · 2026',
@@ -1559,46 +1558,9 @@ function voyage_default_content() {
 					array( 'icon' => 'wrench', 'title' => 'Custom tools', 'text' => 'Connect your own APIs and webhooks with a tool builder and saved connections.', 'chips' => array( 'Custom API (Pro)', 'Webhooks (Pro)' ) ),
 				),
 			),
-			// featured: the highlighted plan. badge: a pill in the top corner (badge_style 'outline' for the quiet one).
-			// lead: a first line in full ink colour. Optional per plan: note (beside the price), cta + subject (a mail button).
-			'price'        => array(
-				'eyebrow' => '05 - price',
-				'title'   => 'Start free. Add Pro when you need more.',
-				'intro'   => 'The free plugin already books real appointments. Pro adds the tools for busier teams.',
-				'plans'   => array(
-					array(
-						'name'        => 'Free',
-						'badge'       => 'coming to WordPress.org',
-						'badge_style' => 'outline',
-						'price'       => '$0',
-						'items'       => array(
-							'Six AI providers: Groq, OpenAI, Claude, Gemini, DeepSeek and Ollama',
-							'Knowledge base from FAQs and PDF, DOCX, TXT and Markdown uploads',
-							'Built-in calendar with hours, services, buffers, notice and days off',
-							'Bookings confirmed by the visitor, with email and .ics invite',
-							'Handoff by email or phone number',
-							'Activity, logs, token usage and analytics',
-						),
-					),
-					array(
-						'name'     => 'Pro',
-						'badge'    => 'coming soon',
-						'price'    => 'TBA',
-						'lead'     => 'Everything in Free, plus:',
-						'items'    => array(
-							'Custom API and webhook tools, with a tool builder and saved connections',
-							'Live agent: your team replies to visitors from Activity',
-							'Google Calendar with free/busy, events and two-way sync',
-							'Webhook retries and a queued outbox',
-							'Safe outbound calls: HTTPS only, no redirects, private addresses blocked',
-						),
-						'featured' => true,
-					),
-				),
-			),
 			// The demo button reuses hero.demo / hero.demo_subject.
 			'contact'      => array(
-				'eyebrow'    => '06 - contact',
+				'eyebrow'    => '05 - contact',
 				'title'      => 'Want it on {your site?}',
 				'text'       => 'Tell me about your services and how you take bookings today. I’ll show you how the assistant would handle them.',
 				'card_label' => 'in the demo',

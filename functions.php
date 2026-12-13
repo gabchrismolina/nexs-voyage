@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VOYAGE_VERSION', '2.36.2' );
+define( 'VOYAGE_VERSION', '2.36.3' );
 define( 'VOYAGE_CV_TEMPLATE', 'page-templates/cv.php' );
 define( 'VOYAGE_NEXS_AI_TEMPLATE', 'page-templates/nexs-ai.php' );
 define( 'VOYAGE_EHUB_TEMPLATE', 'page-templates/ereseller-hub.php' );
@@ -164,6 +164,22 @@ function voyage_template_page_url( $template ) {
 		)
 	);
 	return $pages ? (string) get_permalink( $pages[0] ) : '';
+}
+
+/**
+ * A project's landing page URL: the published page using its template, else the published page with its slug.
+ *
+ * @param string $template Template file, e.g. 'page-templates/nexs-ai.php'.
+ * @param string $slug     Fallback page slug.
+ * @return string URL, or '' when neither page exists.
+ */
+function voyage_landing_url( $template, $slug = '' ) {
+	$url = voyage_template_page_url( $template );
+	if ( ! $url && $slug ) {
+		$page = get_page_by_path( $slug );
+		$url  = ( $page && 'publish' === $page->post_status ) ? (string) get_permalink( $page ) : '';
+	}
+	return $url;
 }
 
 /**

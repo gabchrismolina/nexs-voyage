@@ -301,8 +301,9 @@ function voyage_default_content() {
 		// Featured projects, each with a screenshot gallery. Remove an entry to hide it.
 		// key: unique slug used for element IDs; kind: the solid badge; meta: the outlined badge.
 		// note: optional line under the summary, e.g. why there is no live link.
-		// site + site_label: a reference link after the summary; landing: a page template whose page is the link
-		// instead (skipped until such a page is published); site_break: put the link on its own line.
+		// site + site_label: a reference link after the summary; landing (+ landing_slug): the link is the published
+		// page using that page template, or else the published page with that slug (skipped if neither exists);
+		// site_break: put the link on its own line.
 		// shots[].image: theme-relative path, attachment ID or URL.
 		'projects'       => array(
 			array(
@@ -538,7 +539,8 @@ function voyage_default_content() {
 				'kind'       => 'WordPress plugin',
 				'meta'       => 'ai · booking · 2026',
 				'title'      => 'AI-Powered Appointment Booking Chatbot',
-				'landing'    => 'page-templates/nexs-ai.php',
+				'landing'      => 'page-templates/nexs-ai.php',
+				'landing_slug' => 'nexs-ai-appointment-booking-chatbot',
 				'site_label' => 'Reference: Nexs AI – Appointment Booking Chatbot',
 				'site_break' => true,
 				'summary'    => 'A WordPress plugin that puts an AI booking assistant on any site. Visitors chat, ask questions from a knowledge base and book appointments — while the plugin, not the model, decides which actions actually run.',
@@ -711,7 +713,8 @@ function voyage_default_content() {
 				'kind'       => 'WordPress plugin',
 				'meta'       => 'e-commerce · marketplaces · 2026',
 				'title'      => 'EReseller Hub',
-				'landing'    => 'page-templates/ereseller-hub.php',
+				'landing'      => 'page-templates/ereseller-hub.php',
+				'landing_slug' => 'ereseller-hub',
 				'site_label' => 'Reference: EReseller Hub',
 				'site_break' => true,
 				'summary'    => 'A complete e-commerce plugin for WordPress — storefront, checkout, orders, payments and shipping built in — that also publishes products to eBay and feeds resellers, with the store as the single source of truth.',

@@ -66,7 +66,38 @@ body.v-lp-body { margin: 0; background: var(--bg); color: var(--ink); font-famil
 .lp-soc { flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; color: var(--accent-ink) !important; background: var(--accent); transition: filter .2s; }
 .lp-soc:hover { filter: brightness(1.08); }
 .lp-soc svg { width: 13px; height: 13px; display: block; fill: currentColor; shape-rendering: geometricPrecision; }
-@media (max-width: 720px) { .lp-bar__links { display: none; } }
+.lp-bar__end { display: flex; gap: 6px; align-items: center; }
+/* Menu button and panel: below 900px the links and contact buttons move into the panel. */
+.lp-menu-btn {
+  display: none; width: 44px; height: 44px; padding: 0; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--panel2); color: var(--ink); place-items: center; cursor: pointer;
+}
+.lp-menu-btn svg { display: block; }
+.lp-menu-btn__close,
+.lp-menu-btn[aria-expanded="true"] .lp-menu-btn__open { display: none; }
+.lp-menu-btn[aria-expanded="true"] .lp-menu-btn__close { display: block; }
+.lp-menu {
+  margin-top: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 24px;
+  background: color-mix(in oklch, var(--bg) 92%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px -20px oklch(0 0 0 / 0.5); display: flex; flex-direction: column; gap: 2px;
+}
+.lp-menu[hidden] { display: none; }
+.lp-menu__links { display: flex; flex-direction: column; gap: 2px; }
+.lp-menu__links a {
+  display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 18px;
+  border-radius: 14px; color: var(--ink); font-size: 17px; font-weight: 500;
+}
+.lp-menu__links a::after { content: "→"; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.lp-menu__links a:hover, .lp-menu__links a[aria-current="true"] { background: var(--panel2); color: var(--ink); }
+.lp-menu__contact { display: flex; justify-content: flex-start; gap: 8px; margin-top: 8px; padding: 6px 18px 10px; }
+@media (max-width: 899.98px) {
+  .lp-bar { flex-wrap: nowrap; gap: 10px; }
+  .lp-brand { min-width: 0; }
+  .lp-brand__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lp-bar__links, .lp-bar__contact { display: none; }
+  .lp-menu-btn { display: grid; }
+}
+@media (min-width: 900px) { .lp-menu { display: none; } }
 
 /* Sections */
 .lp-section { padding-bottom: clamp(64px, 9vw, 110px); scroll-margin-top: 96px; }

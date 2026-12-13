@@ -73,7 +73,8 @@ body.v-lp-body { margin: 0; background: var(--bg); color: var(--ink); font-famil
   background: var(--panel2); color: var(--ink); place-items: center; cursor: pointer;
 }
 .lp-menu-btn svg { display: block; }
-.lp-menu-btn__close,
+/* Bars while closed, X while open (scoped to the button so they beat the svg rule above). */
+.lp-menu-btn .lp-menu-btn__close,
 .lp-menu-btn[aria-expanded="true"] .lp-menu-btn__open { display: none; }
 .lp-menu-btn[aria-expanded="true"] .lp-menu-btn__close { display: block; }
 .lp-menu {

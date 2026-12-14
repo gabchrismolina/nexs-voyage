@@ -166,7 +166,7 @@ function voyage_default_content() {
 		// The first role gets the glowing "current" dot. points: bullet list; skills: optional chips under a divider.
 		'experience'     => array(
 			array(
-				'dates'  => 'Aug 2024 — Dec 2026',
+				'dates'  => 'Aug 2024 — Present',
 				'role'   => 'Software Engineer',
 				'org'    => 'Pronexis · United States',
 				'points' => array(
@@ -1720,7 +1720,7 @@ function voyage_default_content() {
 						array( 'type' => 'title', 'text' => 'Overview' ),
 						array( 'type' => 'text', 'text' => 'Software engineer with 10+ years building and maintaining production systems - Laravel backends, AI workflow automation, API integrations, Magento 2 and WooCommerce stores, WordPress plugins and themes development, and HubSpot websites.' ),
 						array( 'type' => 'title', 'text' => 'Professional Experience' ),
-						array( 'type' => 'company', 'name' => 'Pronexis', 'dates' => 'Aug. 2024 – Dec. 2026' ),
+						array( 'type' => 'company', 'name' => 'Pronexis', 'dates' => 'Aug. 2024 – Present' ),
 						array(
 							'type'   => 'role',
 							'title'  => 'Software Engineer',

@@ -82,7 +82,7 @@ function voyage_default_content() {
 			'expertise'      => array(
 				'eyebrow' => '02 - expertise',
 				'title'   => 'What I build',
-				'intro'   => 'Production-grade work across WordPress and Laravel, wired into the services a business already depends on.',
+				'intro'   => 'Production-grade AI workflow automation, Laravel applications and WordPress plugins, wired into the services a business already depends on.',
 			),
 			'experience'     => array(
 				'eyebrow' => '03 - experience',

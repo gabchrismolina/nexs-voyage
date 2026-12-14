@@ -1314,10 +1314,10 @@ function voyage_default_content() {
 				'key'        => 'sharesource',
 				'kind'       => 'HubSpot website',
 				'meta'       => 'corporate · workforce solutions',
-				'title'      => 'Sharesource',
+				'title'      => 'Sharesource Website',
 				'video'      => 'https://www.youtube.com/watch?v=6S1FI-eA548',
 				'summary'    => 'A corporate service website built from scratch on HubSpot for an ethical offshoring company — showcasing global talent recruitment and remote workforce solutions, from recruitment and candidate screening to onboarding, employee management, professional development and operational support.',
-				'tags'       => array( 'HubSpot CMS', 'HubL', 'Custom modules', 'HubSpot Forms', 'JavaScript', 'jQuery', 'HTML / CSS' ),
+				'tags'       => array( 'HubSpot CMS', 'HubL', 'Custom modules', 'HubSpot Forms', 'JavaScript', 'jQuery', 'Python', 'HTML / CSS' ),
 				'highlights' => array(
 					array( 'title' => 'Built from scratch', 'text' => 'theme, templates and page layouts developed on HubSpot CMS.' ),
 					array( 'title' => 'Custom modules', 'text' => 'carousels, map reveal, job filters, interview stepper and tabbed forms — one per page need.' ),

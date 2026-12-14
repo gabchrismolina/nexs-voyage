@@ -97,7 +97,7 @@ $voyage_head = voyage_content( 'sections' )['reviews'] ?? array();
 			<article class="v-rv__card">
 				<div class="v-rv__top">
 					<span class="v-review__source" data-rv="source"></span>
-					<button type="button" class="v-rv__close" data-review-close aria-label="<?php esc_attr_e( 'Close', 'nexs-voyage' ); ?>"><?php voyage_icon( 'close', 18 ); ?></button>
+					<button type="button" class="v-rv__close" data-review-close aria-label="<?php esc_attr_e( 'Close review', 'nexs-voyage' ); ?>"><?php voyage_icon( 'close', 18 ); ?></button>
 				</div>
 				<h3 class="v-rv__title" id="voyage-rv-title" data-rv="title"></h3>
 				<p class="v-rv__quote" data-rv="quote"></p>

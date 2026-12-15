@@ -1793,7 +1793,7 @@ function voyage_default_content() {
 								'DevOps for any Linux-based servers.',
 							),
 						),
-						array( 'type' => 'skills', 'text' => 'PHP, Magento, Laravel, WooCommerce, HubSpot, Joomla, Drupal, React Native, ReactJS, VueJS, NodeJS, TypeScript, Knockout JS, jQuery, REST API, MySQL, Vanilla JavaScript, Redux, CSS, HTML, AI Workflows, AWS, Docker, CI/CD' ),
+						array( 'type' => 'skills', 'text' => 'PHP, Python, Magento, Laravel, WooCommerce, HubSpot, Joomla, Drupal, React Native, ReactJS, VueJS, NodeJS, TypeScript, Knockout JS, jQuery, REST API, MySQL, Vanilla JavaScript, Redux, CSS, HTML, AI Workflows, AWS, Docker, CI/CD' ),
 						array( 'type' => 'company', 'name' => 'Crylls Inc.', 'dates' => 'Sept. 2016 – Aug. 2019' ),
 						array(
 							'type'   => 'role',

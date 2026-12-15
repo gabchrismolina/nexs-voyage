@@ -201,7 +201,7 @@ function voyage_default_content() {
 					'System development using Laravel Framework, Backpack, AdminLTE, Vue.js.',
 					'DevOps for any Linux-based servers.',
 				),
-				'skills' => array( 'PHP', 'Magento', 'Laravel', 'WooCommerce', 'HubSpot', 'Joomla', 'Drupal', 'React Native', 'ReactJS', 'VueJS', 'NodeJS', 'TypeScript', 'Knockout JS', 'jQuery', 'REST API', 'MySQL', 'Vanilla JavaScript', 'Redux', 'CSS', 'HTML', 'AI Workflows', 'AWS', 'Docker', 'CI/CD' ),
+				'skills' => array( 'PHP', 'Python', 'Magento', 'Laravel', 'WooCommerce', 'HubSpot', 'Joomla', 'Drupal', 'React Native', 'ReactJS', 'VueJS', 'NodeJS', 'TypeScript', 'Knockout JS', 'jQuery', 'REST API', 'MySQL', 'Vanilla JavaScript', 'Redux', 'CSS', 'HTML', 'AI Workflows', 'AWS', 'Docker', 'CI/CD' ),
 			),
 			array(
 				'dates'  => 'Feb 2019 — Aug 2019',

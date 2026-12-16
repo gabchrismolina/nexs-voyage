@@ -176,7 +176,7 @@ function voyage_seo_role() {
 }
 
 /**
- * Front-page title: "Gabriel Molina · AI Software Engineer" instead of "Site name – tagline".
+ * Front-page title: "Gabriel Molina · AI Senior Software Engineer" instead of "Site name – tagline".
  *
  * @param array $parts Title parts.
  * @return array

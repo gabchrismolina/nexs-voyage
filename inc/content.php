@@ -57,7 +57,7 @@ function voyage_default_content() {
 			'command'     => 'whoami',
 			// Typed out under the command: name in full colour, then the role.
 			'name'        => 'Gabriel Molina',
-			'role'        => 'AI Software Engineer',
+			'role'        => 'AI Senior Software Engineer',
 			'title'       => 'I engineer {PHP systems} and automate {AI workflows} that businesses run on every day.',
 			'lede'        => '10+ years building and maintaining production systems: custom PHP applications and Laravel backends, third-party API integrations, LLM-driven AI workflow automation, and WordPress plugins and themes alongside WooCommerce and Magento 2 stores.',
 			'primary'     => 'Download CV', // Opens the CV page, whose "Save as PDF" downloads the PDF (see voyage_cv_url()); hidden when there is none.
@@ -69,7 +69,7 @@ function voyage_default_content() {
 
 		// About: the first paragraph is the lead (full ink), the rest are muted.
 		'about'          => array(
-			"I'm an AI Software Engineer in Davao, Philippines, working as Nexs Origin, with 10+ years of building and running production systems. My focus is AI workflow automation: voice agents and LLM tool-calling pipelines on LangChain and LangGraph, wired into the CRMs, telephony, calendars and internal systems a business already uses. Underneath is a PHP core: custom Laravel applications, API integrations, and e-commerce on Magento and WooCommerce. On the application side I work with Node.js (WebSockets), TypeScript and React.js, and use Python for scripting. I also build WordPress plugins and themes.",
+			"I'm an AI Senior Software Engineer in Davao, Philippines, working as Nexs Origin, with 10+ years of building and running production systems. My focus is AI workflow automation: voice agents and LLM tool-calling pipelines on LangChain and LangGraph, wired into the CRMs, telephony, calendars and internal systems a business already uses. Underneath is a PHP core: custom Laravel applications, API integrations, and e-commerce on Magento and WooCommerce. On the application side I work with Node.js (WebSockets), TypeScript and React.js, and use Python for scripting. I also build WordPress plugins and themes.",
 			"I leverage AI throughout my whole development workflow. I begin by orchestrating the infrastructure, filesystem architecture and database schema, then move on to implementation and QA testing. I also manage the infrastructure for the systems I build: Linux servers, DNS and domains, SSL/TLS certificates, caching layers and CI/CD pipelines, configured to fit what each project needs in production.",
 		),
 
@@ -77,7 +77,7 @@ function voyage_default_content() {
 			'about'          => array(
 				'eyebrow' => '01 - origin',
 				'title'   => "Hi, I'm Gabriel",
-				'intro'   => 'AI Software Engineer based in Davao, Philippines.',
+				'intro'   => 'AI Senior Software Engineer based in Davao, Philippines.',
 			),
 			'expertise'      => array(
 				'eyebrow' => '02 - expertise',
@@ -1684,7 +1684,7 @@ function voyage_default_content() {
 		// from the Customizer; the website below is the CV's own.
 		'cv'             => array(
 			'name'     => 'Gabriel Christopher Molina',
-			'headline' => 'AI Software Engineer · PHP, Laravel, AI Workflow Automation, Magento and WordPress',
+			'headline' => 'AI Senior Software Engineer · PHP, Laravel, AI Workflow Automation, Magento and WordPress',
 			'photo'    => 'assets/images/cv/gabriel-molina-v2.png',
 			'website'  => 'https://nexsorigin.com',
 			// Downloadable PDF of this CV, built from the CV page by bin/build-cv-pdf.sh; rebuild it after changing the CV.
@@ -1718,7 +1718,7 @@ function voyage_default_content() {
 					),
 					'main' => array(
 						array( 'type' => 'title', 'text' => 'Overview' ),
-						array( 'type' => 'text', 'text' => 'Software engineer with 10+ years building and maintaining production systems - Laravel backends, AI workflow automation, API integrations, Magento 2 and WooCommerce stores, WordPress plugins and themes development, and HubSpot websites.' ),
+						array( 'type' => 'text', 'text' => 'Senior software engineer with 10+ years building and maintaining production systems - Laravel backends, AI workflow automation, API integrations, Magento 2 and WooCommerce stores, WordPress plugins and themes development, and HubSpot websites.' ),
 						array( 'type' => 'title', 'text' => 'Professional Experience' ),
 						array( 'type' => 'company', 'name' => 'Pronexis', 'dates' => 'Aug. 2024 – Dec. 2026' ),
 						array(

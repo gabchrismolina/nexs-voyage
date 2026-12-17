@@ -321,17 +321,6 @@ function voyage_default_content() {
 				),
 				'shots'      => array(
 					array(
-						'image'  => 'assets/images/voice-ai/main-flow.png',
-						'group'  => 'ConnexAI · Athena',
-						'title'  => 'Main call flow',
-						'desc'   => 'The routing behind every inbound call, from caller lookup to the outcome it ends on.',
-						'points' => array(
-							'Checks for an existing appointment and SMS context first',
-							'Agent intents branch to booking, cancellation, escalation and out-of-service',
-							'Every path ends on a tagged result for reporting',
-						),
-					),
-					array(
 						'image'  => 'assets/images/voice-ai/agent-journey.png',
 						'group'  => 'ConnexAI · Athena',
 						'title'  => 'Brand agent journey',
@@ -343,6 +332,50 @@ function voyage_default_content() {
 						),
 					),
 					array(
+						'image'  => 'assets/images/voice-ai/main-flow.png',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Main call flow',
+						'desc'   => 'The routing behind every inbound call, from caller lookup to the outcome it ends on.',
+						'points' => array(
+							'Updates the conversation topic and checks for an active appointment first',
+							'Agent intents branch to calendar lookup, out-of-service, bot detection and not-interested',
+							'Every path ends on a tagged result for reporting',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/appointment-booking.png',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Appointment booking journey',
+						'desc'   => 'The journey that finds an open slot and books it, with fallbacks when the requested time isn’t available.',
+						'points' => array(
+							'Checks availability for the requested date through the booking API',
+							'Offers alternative times, or hands off to a person when something goes wrong',
+							'Confirms the booking and tags the result',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/questions-intake.png',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Questions intake journey',
+						'desc'   => 'The agent asks the brand’s intake questions, saves the answers to the contact and falls back to a person if something fails.',
+						'points' => array(
+							'Agent with Transfer To Human and Questions Answered intents',
+							'Answers posted to the contact, then saved on the record',
+							'Any error is tagged and transferred to a human',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/escalation.png',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Human agent escalation',
+						'desc'   => 'When a caller clearly asks for a person, the journey checks for an available live agent before transferring.',
+						'points' => array(
+							'Triggers only on an explicit request to speak to a human',
+							'Checks live agent availability before the hand-off',
+							'Transfers to the agent, or to the queue when none is free',
+						),
+					),
+					array(
 						'image'  => 'assets/images/voice-ai/out-of-coverage.jpg',
 						'group'  => 'ConnexAI · Athena',
 						'title'  => 'Out-of-coverage handling',
@@ -351,28 +384,6 @@ function voyage_default_content() {
 							'Validated address and ZIP drive the coverage branch',
 							'Transfers or ends politely based on the caller’s choice',
 							'Result tags record why the call ended',
-						),
-					),
-					array(
-						'image'  => 'assets/images/voice-ai/escalation.png',
-						'group'  => 'ConnexAI · Athena',
-						'title'  => 'Existing appointments & escalation',
-						'desc'   => 'Callers with a booking can reschedule, cancel or reach a person — each handled as its own journey.',
-						'points' => array(
-							'Reschedule hands off to the booking journey',
-							'Cancellation is confirmed before it runs',
-							'Human agent escalation as a reusable journey',
-						),
-					),
-					array(
-						'image'  => 'assets/images/voice-ai/disposition.jpg',
-						'group'  => 'ConnexAI · Athena',
-						'title'  => 'Disposition workflow',
-						'desc'   => 'After each call, the outcome is dispositioned and synced back to the CRM automatically.',
-						'points' => array(
-							'Success, reschedule, cancellation, voicemail and not-interested branches',
-							'Transcript and conversation messages saved to the contact',
-							'SMS follow-ups and CRM updates per outcome',
 						),
 					),
 					array(
@@ -395,6 +406,28 @@ function voyage_default_content() {
 							'Top results and journeys by share of calls',
 							'Conversation log with result and timestamps',
 							'Filter by brand and environment',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/overall-workflow.png',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Voice automation workflow',
+						'desc'   => 'The production workflow behind the voice agent: every brand’s inbound line enters one flow that finds the contact, routes to the right brand agent and records how the call ended.',
+						'points' => array(
+							'Inbound numbers for each brand feed a shared call flow',
+							'Caller lookup in the CRM, then routing to the brand’s Athena agent',
+							'Call outcomes and tags recorded back in the CRM',
+						),
+					),
+					array(
+						'image'  => 'assets/images/voice-ai/disposition.png',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'Disposition workflow',
+						'desc'   => 'After each call, the outcome is dispositioned and synced back to the CRM automatically.',
+						'points' => array(
+							'Success, reschedule, cancellation, voicemail and not-interested branches',
+							'Transcript and conversation messages saved to the contact',
+							'SMS follow-ups and CRM updates per outcome',
 						),
 					),
 				),

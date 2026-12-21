@@ -4,8 +4,8 @@
  * Draws the nexs-agentic agents from the snapshot their orchestrator pushes to this
  * site, then keeps reading that snapshot: every 5 s while the agents are live, every
  * 30 s while they are offline, and not at all while the tab is hidden. The drawing
- * moves only while jobs are running or queued, and is still otherwise, live or not;
- * the status dot is what says the connection is online (it blinks). While offline
+ * moves only while jobs are running or queued; the status dot (it blinks) and the
+ * scan line say the connection is online, and both are still while it is not. While offline
  * the cards and the last jobs are dimmed, with when they were last seen.
  *
  * The drawing follows the dashboard's agent graph in nexs-agentic

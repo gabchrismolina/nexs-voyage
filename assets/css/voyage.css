@@ -225,7 +225,7 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-ag__status { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
 .v-ag__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
 .v-ag__status[data-state="live"] .v-ag__dot { background: var(--ag-test); box-shadow: 0 0 0 0 color-mix(in oklch, var(--ag-test) 60%, transparent); }
-/* The dot blinks only while the connection is online; the drawing moves only while jobs run or wait (.is-busy). */
+/* The dot blinks and the scan line runs only while the connection is online; the rest of the drawing moves only while jobs run or wait (.is-busy). */
 .v-ag:not(.is-still) .v-ag__status[data-state="live"] .v-ag__dot { animation: v-ag-ping 2s ease-out infinite, v-ag-blink 1.2s ease-in-out infinite; }
 
 .v-ag__stage { position: relative; min-width: 0; height: 456px; }
@@ -288,7 +288,8 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 }
 
 /* Motion: only with the theme's motion setting on and no reduced-motion preference (agentic.js sets is-still otherwise). */
-.v-ag.is-busy:not(.is-still) .v-ag__scan { animation: v-ag-scan 7s linear infinite; }
+/* The scan line runs while the connection is live, jobs or not. */
+.v-ag:not(.is-offline):not(.is-still) .v-ag__scan { animation: v-ag-scan 7s linear infinite; }
 .v-ag:not(.is-still) .v-ag__spin { animation: v-ag-spin 26s linear infinite paused; }
 .v-ag:not(.is-still) .v-ag__spin.is-go { animation-play-state: running; }
 .v-ag:not(.is-still) .v-ag__rev { animation-direction: reverse; animation-duration: 16s; }

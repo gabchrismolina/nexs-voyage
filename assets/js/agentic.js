@@ -6,7 +6,8 @@
  * 30 s while they are offline, and not at all while the tab is hidden. The drawing
  * moves only while jobs are running or queued; the status dot (it blinks), the
  * scan line and the turning rings around Redis say the connection is online, and
- * all three are still while it is not. While offline
+ * all three are still while it is not. An agent's border beats while its worker
+ * reports in, faster while it works. While offline
  * the cards and the last jobs are dimmed, with when they were last seen.
  *
  * The drawing follows the dashboard's agent graph in nexs-agentic
@@ -414,7 +415,9 @@
 		var words = [];
 		ORDER.forEach( function ( id ) {
 			var a = AGENTS[ id ], s = st[ id ], word = stateWord( byId[ id ], live );
-			a.box.className = 'v-ag__br v-ag__hud' + ( s === 'working' ? ' is-go' : s === 'queued' ? ' is-wait' : s === 'failed' ? ' is-bad' : '' );
+			a.box.className = 'v-ag__br v-ag__hud' + ( s === 'working' ? ' is-go' : s === 'queued' ? ' is-wait' : s === 'failed' ? ' is-bad' : '' )
+				// Its border beats while the agent's worker is reporting in.
+				+ ( live && byId[ id ] && byId[ id ].worker !== 'offline' ? ' is-alive' : '' );
 			a.stateLine.className = 'v-ag__state is-' + ( live ? s : 'idle' );
 			a.stateText.textContent = word;
 			words.push( a.name + ' ' + word );

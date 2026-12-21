@@ -295,6 +295,10 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-ag:not(.is-offline):not(.is-still) .v-ag__rev { animation-direction: reverse; animation-duration: 9s; }
 .v-ag:not(.is-still) .v-ag__hud.is-go, .v-ag:not(.is-still) .v-ag__redis.is-go { animation: v-ag-pulse 2s ease-in-out infinite; }
 .v-ag.is-busy:not(.is-still) .v-ag__hud.is-bad { animation: v-ag-flicker 1.2s steps(2) infinite; }
+/* An agent's border beats while its worker reports in (is-alive), faster while it works. */
+.v-ag:not(.is-offline):not(.is-still) .v-ag__hud.is-alive { animation: v-ag-heart 1.8s ease-out infinite; }
+.v-ag:not(.is-offline):not(.is-still) .v-ag__hud.is-alive.is-go { animation: v-ag-pulse 2s ease-in-out infinite, v-ag-heart 1.1s ease-out infinite; }
+.v-ag.is-busy:not(.is-offline):not(.is-still) .v-ag__hud.is-alive.is-bad { animation: v-ag-flicker 1.2s steps(2) infinite, v-ag-heart 1.8s ease-out infinite; }
 .v-ag:not(.is-still) .v-ag__pk.is-go { opacity: 1; animation: v-ag-travel 2s linear infinite; }
 .v-ag:not(.is-still) .v-ag__pk.is-wait { opacity: 1; offset-distance: 14%; animation: v-ag-blink 1.6s ease-in-out infinite; }
 .v-ag.is-still .v-ag__pk.is-go, .v-ag.is-still .v-ag__pk.is-wait { opacity: 1; offset-distance: 50%; }
@@ -306,6 +310,7 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 @keyframes v-ag-blink { 50% { opacity: .25; } }
 @keyframes v-ag-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in oklch, var(--ink) 7%, transparent); } }
 @keyframes v-ag-flicker { 50% { opacity: .7; } }
+@keyframes v-ag-heart { 0%, 34%, 100% { border-color: var(--line); } 7% { border-color: var(--c); } 14% { border-color: color-mix(in oklch, var(--c) 35%, var(--line)); } 21% { border-color: var(--c); } }
 @keyframes v-ag-ping { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 
 /* Agent status under the graph: each agent's worker and the LLM behind it. */

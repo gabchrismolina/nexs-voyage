@@ -365,6 +365,17 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-ag__job.is-failed .v-ag__jstate { color: var(--ag-bad); }
 .v-ag__time { text-align: right; }
 .v-ag.is-offline .v-ag__job.is-running .v-ag__jstate, .v-ag.is-offline .v-ag__job.is-queued .v-ag__jstate { color: var(--muted); }
+/* A request with its worker steps under it, which open and close. */
+.v-ag__group { list-style: none; }
+.v-ag__group > details > summary { cursor: pointer; list-style: none; }
+.v-ag__group > details > summary::-webkit-details-marker { display: none; }
+.v-ag__caret { display: inline-block; width: 7px; height: 7px; margin-right: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg) translateY(-1px); transition: transform .15s; }
+.v-ag__group > details[open] > summary .v-ag__caret { transform: rotate(45deg) translateY(-2px); }
+.v-ag__main:hover .v-ag__title { color: var(--accent-text); }
+.v-ag__main:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.v-ag__steps-n { color: var(--muted); }
+.v-ag__steps { list-style: none; margin: 0 0 0 18px; padding: 0 0 0 14px; border-left: 1px dashed var(--line); }
+@media (prefers-reduced-motion: reduce) { .v-ag__caret { transition: none; } }
 @media (max-width: 600px) {
   .v-ag__job { grid-template-columns: 3em minmax(0, 1fr) 5.6em; }
   .v-ag__agent, .v-ag__time { display: none; }

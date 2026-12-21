@@ -297,27 +297,80 @@
 
 	var STATE_LABEL = { queued: 'queued', running: 'running', done: 'done', failed: 'failed' };
 
+	// Open or closed, as the visitor left each request's steps; unset means the default.
+	var openGroups = {};
+
+	/** One job row (a list item, or the summary of a request's steps). */
+	function jobRow( tag, j, live, state, cls ) {
+		var row = el( tag, 'v-ag__job is-' + state + ( cls ? ' ' + cls : '' ) );
+		row.style.setProperty( '--c', 'var(' + ( AGENTS[ j.agent ] ? AGENTS[ j.agent ].c : '--muted' ) + ')' );
+		el( 'span', 'v-ag__id', row, '#' + j.id );
+		var t = el( 'span', 'v-ag__title', row );
+		t.title = j.title + ( j.parentId ? ' (step ' + j.step + ' of #' + j.parentId + ')' : '' );
+		el( 'span', 'v-ag__agent', row, AGENTS[ j.agent ] ? AGENTS[ j.agent ].name : j.agent );
+		var st = el( 'span', 'v-ag__jstate', row );
+		el( 'i', 'v-ag__sdot', st );
+		// A job the orchestrator saw running before it went offline isn't running now.
+		el( 'span', '', st, ! live && ( state === 'running' || state === 'queued' ) ? 'paused' : STATE_LABEL[ state ] );
+		var time = el( 'time', 'v-ag__time', row, ago( j.finishedAt || j.startedAt || j.createdAt ) );
+		time.dateTime = j.finishedAt || j.startedAt || j.createdAt || '';
+		time.setAttribute( 'data-ago', time.dateTime );
+		return { row: row, title: t };
+	}
+
+	/** A request's state, counting its steps: running until the last step is done, failed if one fails. */
+	function groupState( jobs ) {
+		var s = jobs.map( function ( j ) { return j.state; } );
+		if ( s.indexOf( 'failed' ) >= 0 ) return 'failed';
+		if ( s.every( function ( x ) { return x === 'done'; } ) ) return 'done';
+		if ( s.every( function ( x ) { return x === 'queued'; } ) ) return 'queued';
+		return 'running';
+	}
+
 	function renderJobs( list, live ) {
+		// Keep keyboard focus on the same request across a refresh.
+		var focused = document.activeElement && jobs.contains( document.activeElement ) ? document.activeElement.getAttribute( 'data-job' ) : null;
 		jobs.textContent = '';
 		if ( ! list.length ) {
 			el( 'li', 'v-ag__empty', jobs, live ? 'No jobs yet. The next one shows here as it runs.' : 'No jobs yet.' );
 			return;
 		}
-		list.slice( 0, JOBS_SHOWN ).forEach( function ( j ) {
-			var li = el( 'li', 'v-ag__job is-' + j.state );
-			li.style.setProperty( '--c', 'var(' + ( AGENTS[ j.agent ] ? AGENTS[ j.agent ].c : '--muted' ) + ')' );
-			el( 'span', 'v-ag__id', li, '#' + j.id );
-			var t = el( 'span', 'v-ag__title', li, ( j.parentId ? '↳ ' : '' ) + j.title );
-			t.title = j.title + ( j.parentId ? ' (step ' + j.step + ' of #' + j.parentId + ')' : '' );
-			el( 'span', 'v-ag__agent', li, AGENTS[ j.agent ] ? AGENTS[ j.agent ].name : j.agent );
-			var st = el( 'span', 'v-ag__jstate', li );
-			el( 'i', 'v-ag__sdot', st );
-			// A job the orchestrator saw running before it went offline isn't running now.
-			el( 'span', '', st, ! live && ( j.state === 'running' || j.state === 'queued' ) ? 'paused' : STATE_LABEL[ j.state ] );
-			var time = el( 'time', 'v-ag__time', li, ago( j.finishedAt || j.startedAt || j.createdAt ) );
-			time.dateTime = j.finishedAt || j.startedAt || j.createdAt || '';
-			time.setAttribute( 'data-ago', time.dateTime );
-			jobs.appendChild( li );
+		// Each request with its worker steps under it, in step order. A step whose
+		// request fell outside the snapshot shows on its own.
+		var ids = {}, steps = {};
+		list.forEach( function ( j ) { ids[ j.id ] = true; } );
+		list.forEach( function ( j ) {
+			if ( j.parentId && ids[ j.parentId ] ) ( steps[ j.parentId ] = steps[ j.parentId ] || [] ).push( j );
+		} );
+		list.filter( function ( j ) { return ! ( j.parentId && ids[ j.parentId ] ); } ).slice( 0, JOBS_SHOWN ).forEach( function ( j ) {
+			var kids = ( steps[ j.id ] || [] ).sort( function ( a, b ) { return ( a.step || 0 ) - ( b.step || 0 ) || a.id - b.id; } );
+			if ( ! kids.length ) {
+				var one = jobRow( 'li', j, live, j.state );
+				one.title.textContent = ( j.parentId ? '↳ ' : '' ) + j.title;
+				jobs.appendChild( one.row );
+				return;
+			}
+			var state = groupState( [ j ].concat( kids ) );
+			var li = el( 'li', 'v-ag__group', jobs );
+			var det = el( 'details', '', li );
+			// Open while the request is still going; finished ones start closed.
+			det.open = openGroups[ j.id ] !== undefined ? openGroups[ j.id ] : state === 'running' || state === 'queued';
+			det.addEventListener( 'toggle', function () { openGroups[ j.id ] = det.open; } );
+			var main = jobRow( 'summary', j, live, state, 'v-ag__main' );
+			main.row.setAttribute( 'data-job', String( j.id ) );
+			var caret = el( 'i', 'v-ag__caret', main.title );
+			caret.setAttribute( 'aria-hidden', 'true' );
+			main.title.appendChild( document.createTextNode( j.title ) );
+			el( 'span', 'v-ag__steps-n', main.title, ' · ' + kids.length + ( kids.length === 1 ? ' step' : ' steps' ) );
+			det.appendChild( main.row );
+			var ol = el( 'ol', 'v-ag__steps', det );
+			ol.setAttribute( 'aria-label', 'Worker steps for job #' + j.id );
+			kids.forEach( function ( k ) {
+				var step = jobRow( 'li', k, live, k.state );
+				step.title.textContent = k.title;
+				ol.appendChild( step.row );
+			} );
+			if ( focused === String( j.id ) ) main.row.focus();
 		} );
 	}
 

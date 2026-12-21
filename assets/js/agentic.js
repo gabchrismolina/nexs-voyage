@@ -1,5 +1,5 @@
 /**
- * Live agent graph in the hero (template-parts/section-hero.php, inc/agentic.php).
+ * Live agent graph in the Agents section (template-parts/section-agents.php, inc/agentic.php).
  *
  * Draws the nexs-agentic agents from the snapshot their orchestrator pushes to this
  * site, then keeps reading that snapshot: every 5 s while the agents are live, every

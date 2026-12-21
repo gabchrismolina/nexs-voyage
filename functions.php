@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VOYAGE_VERSION', '2.37.0' );
+define( 'VOYAGE_VERSION', '2.37.1' );
 define( 'VOYAGE_CV_TEMPLATE', 'page-templates/cv.php' );
 define( 'VOYAGE_NEXS_AI_TEMPLATE', 'page-templates/nexs-ai.php' );
 define( 'VOYAGE_EHUB_TEMPLATE', 'page-templates/ereseller-hub.php' );
@@ -455,6 +455,9 @@ function voyage_nav_fallback( $args = array() ) {
 	$class = ! empty( $args['menu_class'] ) ? $args['menu_class'] : 'v-nav__links';
 	echo '<ul class="' . esc_attr( $class ) . '">';
 	foreach ( voyage_content( 'nav' ) as $id => $label ) {
+		if ( 'agents' === $id && ! voyage_agents_enabled() ) {
+			continue;
+		}
 		printf( '<li><a href="%s">%s</a></li>', esc_url( voyage_anchor( $id ) ), esc_html( $label ) );
 	}
 	echo '</ul>';

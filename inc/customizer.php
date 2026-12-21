@@ -186,7 +186,7 @@ function voyage_customize_register( $wp_customize ) {
 	foreach ( array(
 		'motion'        => __( 'Motion (animated AI visual, ticker, scroll reveals)', 'nexs-voyage' ),
 		'show_portrait' => __( 'Show AI network behind the hero', 'nexs-voyage' ),
-		'show_agents'   => __( 'Show the live agent graph in the hero (nexs-agentic; needs NEXS_AGENTIC_SECRET in wp-config.php)', 'nexs-voyage' ),
+		'show_agents'   => __( 'Show the Agents section, the live agent graph (nexs-agentic; needs NEXS_AGENTIC_SECRET in wp-config.php)', 'nexs-voyage' ),
 	) as $key => $label ) {
 		$wp_customize->add_setting(
 			'voyage_' . $key,

@@ -1,11 +1,11 @@
 <?php
 /**
- * Agentic showcase: the live agent graph in the hero.
+ * Agentic showcase: the live agent graph in the Agents section.
  *
  * The nexs-agentic orchestrator (a Docker stack on the owner's machine) pushes a
  * snapshot of its agents and jobs here every few seconds while it runs. This file
- * checks the push, keeps only the fields the hero draws, and writes them to
- * uploads/nexs-agentic/live.json. The hero reads that file (assets/js/agentic.js),
+ * checks the push, keeps only the fields the graph draws, and writes them to
+ * uploads/nexs-agentic/live.json. The Agents section reads that file (assets/js/agentic.js),
  * so it still shows the last snapshot, marked offline, while the machine is off.
  *
  * Setup: put the orchestrator's NEXS_SHOWCASE_SECRET in wp-config.php:
@@ -66,7 +66,7 @@ function voyage_agents_snapshot() {
 }
 
 /**
- * Whether the hero shows the agent graph.
+ * Whether the Agents section, with the live agent graph, is shown.
  *
  * @return bool
  */
@@ -112,7 +112,7 @@ function voyage_agents_verify( $request ) {
 	if ( ! hash_equals( $want, $sig ) ) {
 		return new WP_Error( 'nexs_agentic_signature', 'Bad signature.', array( 'status' => 401 ) );
 	}
-	// Refuse a replay of an older push, so the hero never steps back in time.
+	// Refuse a replay of an older push, so the graph never steps back in time.
 	if ( (int) $ts < (int) get_option( 'voyage_agents_last_ts', 0 ) ) {
 		return new WP_Error( 'nexs_agentic_replay', 'Older than the last snapshot.', array( 'status' => 409 ) );
 	}
@@ -120,7 +120,7 @@ function voyage_agents_verify( $request ) {
 }
 
 /**
- * Keeps only what the hero draws, cleaned, and writes it to the snapshot file.
+ * Keeps only what the graph draws, cleaned, and writes it to the snapshot file.
  *
  * @param WP_REST_Request $request The push (already verified).
  * @return WP_REST_Response|WP_Error

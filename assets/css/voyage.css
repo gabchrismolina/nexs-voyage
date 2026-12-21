@@ -181,6 +181,7 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 /* ── sections ───────────────────────────────────────────────────────── */
 .v-section { padding: 120px var(--gutter) 0; }
 .v-section--about,
+.v-section--agents,
 .v-section--expertise { padding-top: 110px; }
 .v-head { display: flex; flex-wrap: wrap; gap: 16px 48px; justify-content: space-between; align-items: flex-end; margin-bottom: 44px; }
 .v-head__titles { display: flex; flex-direction: column; gap: 14px; }
@@ -210,20 +211,14 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-hero .v-actions .v-btn { font-family: var(--font-body); font-weight: 400; }
 .v-hero__lede { margin: 0; max-width: 560px; font-size: 18px; color: var(--muted); text-wrap: pretty; }
 
-/* ── live agent graph in the hero (inc/agentic.php, assets/js/agentic.js) ── */
+/* ── live agent graph in the Agents section (inc/agentic.php, assets/js/agentic.js) ── */
 /* Agent colours, as in the nexs-agentic dashboard; darker in Mecha so they read on light panels. */
 :root { --ag-lead: #b69cff; --ag-res: #7db0ff; --ag-dev: #ff8479; --ag-test: #55d6a0; --ag-bad: #ff6b5e; }
 :root[data-theme="mecha"] { --ag-lead: #6a4fd0; --ag-res: #2d68cc; --ag-dev: #c4473b; --ag-test: #1d8a5c; --ag-bad: #c62f22; }
 
-.v-hero__text { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
-.v-hero__main.has-agents { gap: 36px; }
-/* The AI network stays behind the text and fades out before the agent graph. */
-.v-hero__main.has-agents .v-hero__canvas { -webkit-mask-image: linear-gradient(180deg, #000 0 30%, transparent 48%); mask-image: linear-gradient(180deg, #000 0 30%, transparent 48%); }
-@media (min-width: 1360px) {
-  .v-hero__main.has-agents { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 880px); align-items: center; column-gap: 44px; }
-  .v-hero__main.has-agents .v-hero__canvas { -webkit-mask-image: linear-gradient(90deg, #000 0 30%, transparent 44%); mask-image: linear-gradient(90deg, #000 0 30%, transparent 44%); }
-  .v-hero__main.has-agents .v-hero__title { font-size: clamp(38px, 3.3vw, 60px); }
-}
+/* The Agents section: one card, the graph centred in it at up to its drawn width. */
+.v-agents { min-width: 0; padding: clamp(22px, 3vw, 40px); border: 1px solid var(--line); border-radius: 24px; background: var(--panel); display: flex; flex-direction: column; gap: 22px; position: relative; overflow: hidden; }
+.v-agents .v-ag { width: 100%; max-width: 880px; margin: 0 auto; }
 
 .v-ag { min-width: 0; display: flex; flex-direction: column; gap: 12px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .v-ag__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 16px; }

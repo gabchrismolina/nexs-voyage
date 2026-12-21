@@ -46,6 +46,7 @@ function voyage_default_content() {
 		// Section id => menu label. Used when no Primary menu is assigned. (The about section's id is "origin".)
 		'nav'            => array(
 			'origin'         => __( 'Origin', 'nexs-voyage' ),
+			'agents'         => __( 'Agents', 'nexs-voyage' ),
 			'expertise'      => __( 'Expertise', 'nexs-voyage' ),
 			'experience'     => __( 'Experience', 'nexs-voyage' ),
 			'projects'       => __( 'Projects', 'nexs-voyage' ),
@@ -79,23 +80,28 @@ function voyage_default_content() {
 				'title'   => "Hi, I'm Gabriel",
 				'intro'   => 'AI Senior Software Engineer based in Davao, Philippines.',
 			),
+			'agents'         => array(
+				'eyebrow' => '02 - agents',
+				'title'   => 'Agents at work',
+				'intro'   => 'Live view of my nexs-agentic stack: a lead agent plans each request, then a researcher, a developer and a tester take the steps.',
+			),
 			'expertise'      => array(
-				'eyebrow' => '02 - expertise',
+				'eyebrow' => '03 - expertise',
 				'title'   => 'What I build',
 				'intro'   => 'Production-grade AI workflow automation, Laravel applications and WordPress plugins, wired into the services a business already depends on.',
 			),
 			'experience'     => array(
-				'eyebrow' => '03 - experience',
+				'eyebrow' => '04 - experience',
 				'title'   => "Where I've shipped",
 				'intro'   => 'A decade across WordPress, Magento and Laravel — from agency e‑commerce to AI automation.',
 			),
 			'projects'       => array(
-				'eyebrow' => '04 - projects',
+				'eyebrow' => '05 - projects',
 				'title'   => "Projects I've worked on",
 				'intro'   => 'The problem, the build, and what changed.',
 			),
 			'reviews'        => array(
-				'eyebrow' => '05 - reviews',
+				'eyebrow' => '06 - reviews',
 				'title'   => 'What clients & teams say',
 				'intro'   => 'Feedback from the clients and teams I’ve shipped with.',
 			),
@@ -564,6 +570,17 @@ function voyage_default_content() {
 					array( 'title' => 'Safe removal sync', 'text' => 'expenses missing from Drive are deleted, with bulk-deletion safeguards and verification.' ),
 				),
 				'shots'      => array(
+					array(
+						'image'  => 'assets/images/n8n/call-flow.png',
+						'group'  => 'n8n workflow',
+						'title'  => 'The path of an invoice',
+						'desc'   => 'Invoices in Google Drive are read from their filenames and synced into the Google Sheets ledger, with every write read back and logged.',
+						'points' => array(
+							'Manual trigger scans the Receipt folder’s year and month folders',
+							'New expenses are inserted; duplicates and malformed files are routed away',
+							'Audit log and exception queue record every outcome',
+						),
+					),
 					array(
 						'image'  => 'assets/images/n8n/workflow.png',
 						'group'  => 'n8n workflow',

@@ -295,8 +295,8 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-ag.is-active:not(.is-offline):not(.is-still) .v-ag__rev { animation-direction: reverse; animation-duration: 9s; }
 .v-ag:not(.is-still) .v-ag__hud.is-go, .v-ag:not(.is-still) .v-ag__redis.is-go { animation: v-ag-pulse 2s ease-in-out infinite; }
 .v-ag.is-busy:not(.is-still) .v-ag__hud.is-bad { animation: v-ag-flicker 1.2s steps(2) infinite; }
-/* Only a running agent's border beats (is-beat): a double beat that fades in, then a glow that fades out. */
-.v-ag:not(.is-offline):not(.is-still) .v-ag__hud.is-beat { animation: v-ag-heart 3s ease-in-out infinite, v-ag-heart-glow 3s ease-in-out infinite; }
+/* Only a running agent's border fades in and out (is-fade): 1 s each way, steadily. */
+.v-ag:not(.is-offline):not(.is-still) .v-ag__hud.is-fade { animation: v-ag-fade 1s ease-in-out infinite alternate; }
 .v-ag:not(.is-still) .v-ag__pk.is-go { opacity: 1; animation: v-ag-travel 2s linear infinite; }
 .v-ag:not(.is-still) .v-ag__pk.is-wait { opacity: 1; offset-distance: 14%; animation: v-ag-blink 1.6s ease-in-out infinite; }
 .v-ag.is-still .v-ag__pk.is-go, .v-ag.is-still .v-ag__pk.is-wait { opacity: 1; offset-distance: 50%; }
@@ -308,8 +308,7 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 @keyframes v-ag-blink { 50% { opacity: .25; } }
 @keyframes v-ag-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in oklch, var(--ink) 7%, transparent); } }
 @keyframes v-ag-flicker { 50% { opacity: .7; } }
-@keyframes v-ag-heart { 0%, 70%, 100% { border-color: var(--line); } 10% { border-color: var(--c); } 18% { border-color: color-mix(in oklch, var(--c) 45%, var(--line)); } 27% { border-color: var(--c); } }
-@keyframes v-ag-heart-glow { 0%, 75%, 100% { box-shadow: 0 0 0 0 transparent; } 10% { box-shadow: 0 0 12px -2px color-mix(in oklch, var(--c) 40%, transparent); } 18% { box-shadow: 0 0 6px -2px color-mix(in oklch, var(--c) 20%, transparent); } 27% { box-shadow: 0 0 16px -2px color-mix(in oklch, var(--c) 45%, transparent); } }
+@keyframes v-ag-fade { from { border-color: var(--line); box-shadow: 0 0 0 0 transparent; } to { border-color: var(--c); box-shadow: 0 0 14px -2px color-mix(in oklch, var(--c) 40%, transparent); } }
 @keyframes v-ag-ping { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 
 /* Agent status under the graph: each agent's worker and the LLM behind it. */

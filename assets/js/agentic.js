@@ -5,7 +5,7 @@
  * site, then keeps reading that snapshot: every 5 s while the agents are live, every
  * 30 s while they are offline, and not at all while the tab is hidden. The drawing
  * moves only while jobs are running or queued, the rings around Redis turn only
- * while a job is running, and only a running agent's border beats. The status
+ * while a job is running, and only a running agent's border fades in and out. The status
  * dot (it blinks) and the scan line say the connection is online, and both are
  * still while it is not. While offline
  * the cards and the last jobs are dimmed, with when they were last seen.
@@ -417,8 +417,8 @@
 		var words = [];
 		ORDER.forEach( function ( id ) {
 			var a = AGENTS[ id ], s = st[ id ], word = stateWord( byId[ id ], live );
-			// A running agent's border beats (is-beat).
-			a.box.className = 'v-ag__br v-ag__hud' + ( s === 'working' ? ' is-go is-beat' : s === 'queued' ? ' is-wait' : s === 'failed' ? ' is-bad' : '' );
+			// A running agent's border fades in and out (is-fade).
+			a.box.className = 'v-ag__br v-ag__hud' + ( s === 'working' ? ' is-go is-fade' : s === 'queued' ? ' is-wait' : s === 'failed' ? ' is-bad' : '' );
 			a.stateLine.className = 'v-ag__state is-' + ( live ? s : 'idle' );
 			a.stateText.textContent = word;
 			words.push( a.name + ' ' + word );

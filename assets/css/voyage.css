@@ -225,7 +225,7 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-ag__status { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
 .v-ag__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
 .v-ag__status[data-state="live"] .v-ag__dot { background: var(--ag-test); box-shadow: 0 0 0 0 color-mix(in oklch, var(--ag-test) 60%, transparent); }
-/* The dot blinks, the scan line runs and the Redis rings turn only while the connection is online; the rest of the drawing moves only while jobs run or wait (.is-busy). */
+/* The dot blinks and the scan line runs only while the connection is online; the rest of the drawing moves only while jobs run or wait (.is-busy). */
 .v-ag:not(.is-still) .v-ag__status[data-state="live"] .v-ag__dot { animation: v-ag-ping 2s ease-out infinite, v-ag-blink 1.2s ease-in-out infinite; }
 
 .v-ag__stage { position: relative; min-width: 0; height: 456px; }
@@ -290,16 +290,13 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 /* Motion: only with the theme's motion setting on and no reduced-motion preference (agentic.js sets is-still otherwise). */
 /* The scan line runs while the connection is live, jobs or not. */
 .v-ag:not(.is-offline):not(.is-still) .v-ag__scan { animation: v-ag-scan 7s linear infinite; }
-/* So do the rings around Redis: a quarter turn, a pause, the next quarter turn. */
-.v-ag:not(.is-offline):not(.is-still) .v-ag__spin { animation: v-ag-turn 12s ease-in-out infinite; }
-.v-ag:not(.is-offline):not(.is-still) .v-ag__rev { animation-direction: reverse; animation-duration: 9s; }
+/* The rings around Redis turn only while a job is running: a quarter turn, a pause, the next quarter turn. */
+.v-ag.is-active:not(.is-offline):not(.is-still) .v-ag__spin { animation: v-ag-turn 12s ease-in-out infinite; }
+.v-ag.is-active:not(.is-offline):not(.is-still) .v-ag__rev { animation-direction: reverse; animation-duration: 9s; }
 .v-ag:not(.is-still) .v-ag__hud.is-go, .v-ag:not(.is-still) .v-ag__redis.is-go { animation: v-ag-pulse 2s ease-in-out infinite; }
 .v-ag.is-busy:not(.is-still) .v-ag__hud.is-bad { animation: v-ag-flicker 1.2s steps(2) infinite; }
-/* An agent's border beats while its worker reports in (is-alive), faster while it works:
-   a double beat that fades in, then a glow that fades out. A working box keeps its own glow (pulse). */
-.v-ag:not(.is-offline):not(.is-still) .v-ag__hud.is-alive { animation: v-ag-heart 3s ease-in-out infinite, v-ag-heart-glow 3s ease-in-out infinite; }
-.v-ag:not(.is-offline):not(.is-still) .v-ag__hud.is-alive.is-go { animation: v-ag-pulse 2s ease-in-out infinite, v-ag-heart 2s ease-in-out infinite; }
-.v-ag.is-busy:not(.is-offline):not(.is-still) .v-ag__hud.is-alive.is-bad { animation: v-ag-flicker 1.2s steps(2) infinite, v-ag-heart 3s ease-in-out infinite; }
+/* Only a running agent's border beats (is-beat): a double beat that fades in, then a glow that fades out. */
+.v-ag:not(.is-offline):not(.is-still) .v-ag__hud.is-beat { animation: v-ag-heart 3s ease-in-out infinite, v-ag-heart-glow 3s ease-in-out infinite; }
 .v-ag:not(.is-still) .v-ag__pk.is-go { opacity: 1; animation: v-ag-travel 2s linear infinite; }
 .v-ag:not(.is-still) .v-ag__pk.is-wait { opacity: 1; offset-distance: 14%; animation: v-ag-blink 1.6s ease-in-out infinite; }
 .v-ag.is-still .v-ag__pk.is-go, .v-ag.is-still .v-ag__pk.is-wait { opacity: 1; offset-distance: 50%; }

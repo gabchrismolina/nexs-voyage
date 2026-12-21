@@ -4,10 +4,10 @@
  * Draws the nexs-agentic agents from the snapshot their orchestrator pushes to this
  * site, then keeps reading that snapshot: every 5 s while the agents are live, every
  * 30 s while they are offline, and not at all while the tab is hidden. The drawing
- * moves only while jobs are running or queued; the status dot (it blinks), the
- * scan line and the turning rings around Redis say the connection is online, and
- * all three are still while it is not. An agent's border beats while its worker
- * reports in, faster while it works. While offline
+ * moves only while jobs are running or queued, the rings around Redis turn only
+ * while a job is running, and only a running agent's border beats. The status
+ * dot (it blinks) and the scan line say the connection is online, and both are
+ * still while it is not. While offline
  * the cards and the last jobs are dimmed, with when they were last seen.
  *
  * The drawing follows the dashboard's agent graph in nexs-agentic
@@ -402,6 +402,8 @@
 
 		box.classList.toggle( 'is-offline', ! live );
 		box.classList.toggle( 'is-busy', busy );
+		// A job running right now (not only queued): the Redis rings turn only then.
+		box.classList.toggle( 'is-active', ORDER.some( function ( id ) { return st[ id ] === 'working'; } ) );
 		rings.forEach( function ( r ) { r.classList.toggle( 'is-go', busy ); } );
 		redis.classList.toggle( 'is-go', busy );
 		orch.parentNode.classList.toggle( 'is-go', busy );
@@ -415,9 +417,8 @@
 		var words = [];
 		ORDER.forEach( function ( id ) {
 			var a = AGENTS[ id ], s = st[ id ], word = stateWord( byId[ id ], live );
-			a.box.className = 'v-ag__br v-ag__hud' + ( s === 'working' ? ' is-go' : s === 'queued' ? ' is-wait' : s === 'failed' ? ' is-bad' : '' )
-				// Its border beats while the agent's worker is reporting in.
-				+ ( live && byId[ id ] && byId[ id ].worker !== 'offline' ? ' is-alive' : '' );
+			// A running agent's border beats (is-beat).
+			a.box.className = 'v-ag__br v-ag__hud' + ( s === 'working' ? ' is-go is-beat' : s === 'queued' ? ' is-wait' : s === 'failed' ? ' is-bad' : '' );
 			a.stateLine.className = 'v-ag__state is-' + ( live ? s : 'idle' );
 			a.stateText.textContent = word;
 			words.push( a.name + ' ' + word );

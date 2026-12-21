@@ -7,7 +7,10 @@
  * it still draws the graph and the last jobs, dimmed, with when they were last seen.
  *
  * The drawing follows the dashboard's agent graph in nexs-agentic
- * (apps/dashboard/src/AgentGraph.tsx): packets show the direction of work.
+ * (apps/dashboard/src/AgentGraph.tsx): packets show the direction of work. Under it,
+ * a card for each agent gives its worker's status and the LLM behind it: whether its
+ * CLI is signed in, and a usage-limit pause or usage when there is one, as in the
+ * dashboard's usage boxes.
  */
 ( function () {
 	'use strict';
@@ -25,11 +28,15 @@
 
 	var ORDER = [ 'lead', 'researcher', 'developer', 'tester' ];
 	var AGENTS = {
-		lead: { name: 'Lead', c: '--ag-lead', x: 650, y: 58 },
-		researcher: { name: 'Researcher', c: '--ag-res', x: 60, y: 300 },
-		developer: { name: 'Developer', c: '--ag-dev', x: 355, y: 300 },
-		tester: { name: 'Tester', c: '--ag-test', x: 650, y: 300 }
+		lead: { name: 'Lead', c: '--ag-lead', x: 650, y: 58, cli: 'Claude Code' },
+		researcher: { name: 'Researcher', c: '--ag-res', x: 60, y: 300, cli: 'Claude Code' },
+		developer: { name: 'Developer', c: '--ag-dev', x: 355, y: 300, cli: 'Claude Code' },
+		tester: { name: 'Tester', c: '--ag-test', x: 650, y: 300, cli: 'Codex' }
 	};
+	// The LLM each CLI runs on, through the owner's subscription.
+	var LLM = { 'Claude Code': 'Claude', Codex: 'ChatGPT' };
+	// How the dashboard words a sign-in.
+	var AUTH_WORD = { 'signed in': 'connected', 'signed out': 'disconnected', unknown: 'unknown' };
 
 	function consOn( s ) { return s === 'working' || s === 'queued'; }
 	function consPk( s ) { return s === 'working' ? 'go' : s === 'queued' ? 'wait' : ''; }
@@ -102,6 +109,17 @@
 		var d = Math.round( h / 24 );
 		return d < 60 ? d + ' days ago' : new Date( t ).toLocaleDateString();
 	}
+
+	// "2h 10m" until an ISO time; '' once it has passed.
+	function until( iso ) {
+		var t = Date.parse( iso || '' );
+		if ( ! t || t <= Date.now() ) { return ''; }
+		var m = Math.max( 1, Math.round( ( t - Date.now() ) / 60000 ) );
+		var h = Math.floor( m / 60 );
+		return h ? h + 'h ' + ( '0' + ( m % 60 ) ).slice( -2 ) + 'm' : m + 'm';
+	}
+
+	function slug( s ) { return String( s ).replace( /\s+/g, '-' ); }
 
 	/* ── build ────────────────────────────────────────────────────────── */
 
@@ -181,6 +199,35 @@
 	place( el( 'div', 'v-ag__ticks', graph ), 24, 408, 832, 6 );
 	label( 'PACKETS SHOW THE DIRECTION OF WORK', 24, 424, 832, 'is-caps is-left' );
 
+	// One status card per agent: its worker, then the LLM behind it.
+	var lanes = el( 'ul', 'v-ag__lanes', box );
+	lanes.setAttribute( 'aria-label', 'Agent status' );
+	ORDER.forEach( function ( id ) {
+		var a = AGENTS[ id ];
+		var li = el( 'li', 'v-ag__lane', lanes );
+		li.style.setProperty( '--c', 'var(' + a.c + ')' );
+		var top = el( 'div', 'v-ag__lane-head', li );
+		el( 'b', 'v-ag__lane-name', top, a.name );
+		a.workerLine = el( 'span', 'v-ag__state', top );
+		el( 'i', 'v-ag__sdot', a.workerLine );
+		a.workerText = el( 'span', '', a.workerLine );
+		a.cliText = el( 'span', 'v-ag__lane-sub', li );
+		var counts = el( 'dl', 'v-ag__counts', li );
+		a.counts = {};
+		[ 'queued', 'active', 'done' ].forEach( function ( k ) {
+			var c = el( 'div', '', counts );
+			el( 'dt', '', c, k );
+			a.counts[ k ] = el( 'dd', '', c, '0' );
+		} );
+		var llm = el( 'div', 'v-ag__llm', li );
+		a.authLine = el( 'span', 'v-ag__auth', llm );
+		el( 'i', 'v-ag__sdot', a.authLine );
+		a.authText = el( 'span', '', a.authLine );
+		a.usageText = el( 'span', 'v-ag__usage', llm );
+		a.meter = el( 'span', 'v-ag__meter', llm );
+		a.meterFill = el( 'i', '', a.meter );
+	} );
+
 	var jobs = el( 'ol', 'v-ag__jobs', box );
 	jobs.setAttribute( 'aria-label', 'Latest agent jobs' );
 
@@ -215,6 +262,34 @@
 		if ( a.state === 'queued' ) { return 'queued · ' + a.queued; }
 		if ( a.state === 'idle' && a.worker === 'paused' ) { return 'paused'; }
 		return a.state;
+	}
+
+	// The agent cards. Offline, nothing is checking the workers or the LLMs.
+	function renderLanes( byId, live ) {
+		ORDER.forEach( function ( id ) {
+			var a = AGENTS[ id ], s = byId[ id ] || {}, llm = s.llm || {};
+			var worker = live && s.worker ? s.worker : 'offline';
+			var cli = s.cli || a.cli;
+			a.workerLine.className = 'v-ag__state is-' + ( live ? slug( worker ) : 'idle' );
+			a.workerText.textContent = worker;
+			a.cliText.textContent = llm.cliVersion || cli;
+			a.counts.queued.textContent = s.queued || 0;
+			a.counts.active.textContent = live ? s.active || 0 : 0;
+			a.counts.done.textContent = s.done || 0;
+
+			var auth = live && llm.auth ? llm.auth : 'unknown';
+			a.authLine.className = 'v-ag__auth is-' + slug( auth );
+			a.authText.textContent = ( LLM[ cli ] || 'LLM' ) + ' · ' + AUTH_WORD[ auth ];
+
+			var u = live && llm.usage, paused = live && until( llm.pausedUntil );
+			a.usageText.textContent = ! live ? 'not checked while offline'
+				: u ? 'usage ' + u.pct + '%' + ( until( u.resetsAt ) ? ' · resets in ' + until( u.resetsAt ) : '' )
+					: paused ? 'usage limit · resumes in ' + paused
+						: 'usage not reported';
+			a.meter.hidden = ! u;
+			a.meterFill.style.width = ( u ? u.pct : 0 ) + '%';
+			a.meter.classList.toggle( 'is-high', !! u && u.pct >= 90 );
+		} );
 	}
 
 	var STATE_LABEL = { queued: 'queued', running: 'running', done: 'done', failed: 'failed' };
@@ -291,6 +366,7 @@
 
 		var t = snap && snap.totals;
 		totalsText.textContent = t && t.jobs ? t.jobs + ( t.jobs === 1 ? ' job' : ' jobs' ) + ' · ' + t.done + ' done' + ( t.failed ? ' · ' + t.failed + ' failed' : '' ) : '';
+		renderLanes( byId, live );
 		renderJobs( snap && snap.jobs || [], live );
 	}
 
@@ -336,7 +412,14 @@
 	var wasLive = isLive( snap );
 	setInterval( function () {
 		if ( document.hidden ) { return; }
-		if ( isLive( snap ) !== wasLive ) { render(); } else { renderStatus(); }
+		if ( isLive( snap ) !== wasLive ) {
+			render();
+		} else if ( renderStatus() ) {
+			// Counts down "resumes in" and "resets in".
+			var byId = {};
+			( snap.agents || [] ).forEach( function ( a ) { byId[ a.id ] = a; } );
+			renderLanes( byId, true );
+		}
 		wasLive = isLive( snap );
 	}, 1000 );
 	poll();

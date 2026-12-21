@@ -120,6 +120,35 @@ function voyage_agents_verify( $request ) {
 }
 
 /**
+ * The LLM behind an agent's CLI, from a snapshot: its sign-in, the CLI version, when a
+ * usage-limit pause ends, and subscription usage when the CLI reports it.
+ *
+ * @param mixed    $in   The agent's llm object from the snapshot.
+ * @param callable $pick Whitelist helper from voyage_agents_receive().
+ * @param callable $time ISO time helper from voyage_agents_receive().
+ * @return array
+ */
+function voyage_agents_llm( $in, $pick, $time ) {
+	$in  = is_array( $in ) ? $in : array();
+	$out = array( 'auth' => $pick( $in['auth'] ?? '', array( 'signed in', 'signed out', 'unknown' ), 'unknown' ) );
+	if ( ! empty( $in['cliVersion'] ) && is_string( $in['cliVersion'] ) ) {
+		$out['cliVersion'] = mb_substr( sanitize_text_field( $in['cliVersion'] ), 0, 40 );
+	}
+	$paused = $time( $in['pausedUntil'] ?? null );
+	if ( $paused ) {
+		$out['pausedUntil'] = $paused;
+	}
+	if ( is_array( $in['usage'] ?? null ) && is_numeric( $in['usage']['pct'] ?? null ) ) {
+		$out['usage'] = array( 'pct' => max( 0, min( 100, (int) round( (float) $in['usage']['pct'] ) ) ) );
+		$resets       = $time( $in['usage']['resetsAt'] ?? null );
+		if ( $resets ) {
+			$out['usage']['resetsAt'] = $resets;
+		}
+	}
+	return $out;
+}
+
+/**
  * Keeps only what the graph draws, cleaned, and writes it to the snapshot file.
  *
  * @param WP_REST_Request $request The push (already verified).
@@ -155,6 +184,7 @@ function voyage_agents_receive( $request ) {
 			'queued' => $count( $a['queued'] ?? 0 ),
 			'active' => $count( $a['active'] ?? 0 ),
 			'done'   => $count( $a['done'] ?? 0 ),
+			'llm'    => voyage_agents_llm( $a['llm'] ?? null, $pick, $time ),
 		);
 	}
 

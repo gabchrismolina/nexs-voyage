@@ -307,6 +307,35 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 @keyframes v-ag-flicker { 50% { opacity: .7; } }
 @keyframes v-ag-ping { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 
+/* Agent status under the graph: each agent's worker and the LLM behind it. */
+.v-ag__lanes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; transition: opacity .4s; }
+.v-ag__lane {
+  --c: var(--accent); min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; line-height: 17px;
+  background: color-mix(in oklch, var(--panel) 86%, transparent); border: 1px solid var(--line); border-top: 2px solid var(--c); border-radius: 8px;
+}
+.v-ag__lane-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 8px; }
+.v-ag__lane-name { font-family: var(--font-body); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.v-ag__lane-sub { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.v-ag__state.is-paused { color: var(--accent-text); }
+.v-ag__state.is-signed-out, .v-ag__state.is-offline { color: var(--ag-bad); }
+.v-ag__counts { margin: 2px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.v-ag__counts dt { color: var(--muted); font-size: 11px; }
+.v-ag__counts dd { margin: 0; color: var(--ink); }
+.v-ag__llm { margin-top: 4px; padding-top: 7px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.v-ag__auth { display: inline-flex; align-items: center; color: var(--ink); }
+.v-ag__auth .v-ag__sdot { background: var(--muted); }
+.v-ag__auth.is-signed-in .v-ag__sdot { background: var(--ag-test); }
+.v-ag__auth.is-signed-out { color: var(--ag-bad); }
+.v-ag__auth.is-signed-out .v-ag__sdot { background: var(--ag-bad); }
+.v-ag__usage { color: var(--muted); }
+.v-ag__meter { display: block; height: 4px; border-radius: 2px; overflow: hidden; background: color-mix(in oklch, var(--ink) 12%, transparent); }
+.v-ag__meter[hidden] { display: none; }
+.v-ag__meter > i { display: block; height: 100%; background: var(--c); transition: width .4s; }
+.v-ag__meter.is-high > i { background: var(--ag-bad); }
+.v-ag.is-offline .v-ag__lanes { opacity: .7; }
+@media (max-width: 700px) { .v-ag__lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .v-ag__lanes { grid-template-columns: minmax(0, 1fr); } }
+
 /* Latest jobs under the graph. */
 .v-ag__jobs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .v-ag__job, .v-ag__empty { display: grid; grid-template-columns: 3.6em minmax(0, 1fr) 6.4em 5.6em 6.6em; gap: 12px; align-items: center; padding: 8px 2px; border-bottom: 1px solid var(--line); }

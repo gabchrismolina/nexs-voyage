@@ -204,7 +204,7 @@
 	lanes.setAttribute( 'aria-label', 'Agent status' );
 	ORDER.forEach( function ( id ) {
 		var a = AGENTS[ id ];
-		var li = el( 'li', 'v-ag__lane', lanes );
+		var li = el( 'li', 'v-ag__lane is-' + id, lanes );
 		li.style.setProperty( '--c', 'var(' + a.c + ')' );
 		var top = el( 'div', 'v-ag__lane-head', li );
 		el( 'b', 'v-ag__lane-name', top, a.name );

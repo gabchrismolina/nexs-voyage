@@ -335,6 +335,22 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-ag.is-offline .v-ag__lanes { opacity: .7; }
 @media (max-width: 700px) { .v-ag__lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .v-ag__lanes { grid-template-columns: minmax(0, 1fr); } }
+/* With room, the cards sit beside the graph, as in the dashboard: researcher and developer
+   on the left, lead and tester on the right, the side their boxes are drawn on. Their tops
+   line up with the top of the graph. */
+.v-agents { container-type: inline-size; }
+@container (min-width: 1180px) {
+  .v-agents .v-ag { max-width: 1340px; display: grid; grid-template-columns: 212px minmax(0, 1fr) 212px; column-gap: 24px; row-gap: 12px; align-items: start; }
+  .v-ag__head { grid-column: 1 / -1; grid-row: 1; }
+  .v-ag__stage { grid-column: 2; grid-row: 2; }
+  .v-ag__lanes { grid-column: 1 / -1; grid-row: 2; grid-template-columns: subgrid; grid-template-rows: auto auto; gap: 12px 24px; align-content: start; pointer-events: none; }
+  .v-ag__lane { pointer-events: auto; }
+  .v-ag__lane.is-researcher { grid-column: 1; grid-row: 1; }
+  .v-ag__lane.is-developer { grid-column: 1; grid-row: 2; }
+  .v-ag__lane.is-lead { grid-column: 3; grid-row: 1; }
+  .v-ag__lane.is-tester { grid-column: 3; grid-row: 2; }
+  .v-ag__jobs { grid-column: 1 / -1; grid-row: 3; }
+}
 
 /* Latest jobs under the graph. */
 .v-ag__jobs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }

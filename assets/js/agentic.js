@@ -308,7 +308,8 @@
 	function jobRow( tag, j, live, state, cls ) {
 		var row = el( tag, 'v-ag__job is-' + state + ( cls ? ' ' + cls : '' ) );
 		row.style.setProperty( '--c', 'var(' + ( AGENTS[ j.agent ] ? AGENTS[ j.agent ].c : '--muted' ) + ')' );
-		el( 'span', 'v-ag__id', row, '#' + j.id );
+		// Only a request is numbered; a worker step under it is not.
+		el( 'span', 'v-ag__id', row, j.parentId ? '' : '#' + j.id );
 		var t = el( 'span', 'v-ag__title', row );
 		t.title = j.title + ( j.parentId ? ' (step ' + j.step + ' of #' + j.parentId + ')' : '' );
 		el( 'span', 'v-ag__agent', row, AGENTS[ j.agent ] ? AGENTS[ j.agent ].name : j.agent );

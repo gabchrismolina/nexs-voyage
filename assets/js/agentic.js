@@ -127,8 +127,9 @@
 
 	/* ── build ────────────────────────────────────────────────────────── */
 
+	// The "Initializing" line is only for before the graph exists; the graph labels itself.
 	var fallback = box.querySelector( '.v-ag__fallback' );
-	if ( fallback ) { fallback.className = 'screen-reader-text'; }
+	if ( fallback ) { fallback.remove(); }
 	if ( ! motion ) { box.classList.add( 'is-still' ); }
 
 	var head = el( 'div', 'v-ag__head', box );

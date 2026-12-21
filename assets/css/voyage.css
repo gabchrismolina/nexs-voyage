@@ -220,6 +220,10 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-agents { min-width: 0; padding: clamp(22px, 3vw, 40px); border: 1px solid var(--line); border-radius: 24px; background: var(--panel); display: flex; flex-direction: column; gap: 22px; position: relative; overflow: hidden; }
 .v-agents .v-ag { width: 100%; max-width: 880px; margin: 0 auto; }
 
+/* Before agentic.js draws the graph: "Initializing" with scripting on, the <noscript> line without it. */
+.v-ag > noscript { grid-column: 1 / -1; }
+.v-ag__fallback { grid-column: 1 / -1; margin: 0; padding: 24px 0; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: min(12px, calc(100cqi / 34)); color: var(--muted); }
+@media (scripting: none) { .v-ag__fallback.is-init { display: none; } }
 .v-ag { min-width: 0; display: flex; flex-direction: column; gap: 12px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .v-ag__head { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 24px; text-align: center; }
 .v-ag__status { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }

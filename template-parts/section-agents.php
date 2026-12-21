@@ -29,7 +29,9 @@ $voyage_agents_file = voyage_agents_file();
 	<div class="v-agents" data-reveal>
 		<div class="v-ag" data-agents data-agents-src="<?php echo esc_url( $voyage_agents_file['url'] ); ?>" data-agents-live="<?php echo esc_attr( VOYAGE_AGENTS_LIVE_SECONDS ); ?>">
 			<script type="application/json" data-agents-initial><?php echo wp_json_encode( voyage_agents_snapshot(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?></script>
-			<p class="v-ag__fallback"><?php esc_html_e( 'The live agent graph needs JavaScript.', 'nexs-voyage' ); ?></p>
+			<?php // Shown until agentic.js draws the graph, which then removes it. ?>
+			<p class="v-ag__fallback is-init" role="status"><?php esc_html_e( 'Initializing nexs/agentic · loading pipeline state…', 'nexs-voyage' ); ?></p>
+			<noscript><p class="v-ag__fallback"><?php esc_html_e( 'nexs/agentic · the live agent graph runs on JavaScript.', 'nexs-voyage' ); ?></p></noscript>
 		</div>
 	</div>
 </section>

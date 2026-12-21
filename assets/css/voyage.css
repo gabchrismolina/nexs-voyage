@@ -225,12 +225,12 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-ag__status { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
 .v-ag__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
 .v-ag__status[data-state="live"] .v-ag__dot { background: var(--ag-test); box-shadow: 0 0 0 0 color-mix(in oklch, var(--ag-test) 60%, transparent); }
-.v-ag:not(.is-still) .v-ag__status[data-state="live"] .v-ag__dot { animation: v-ag-ping 2s ease-out infinite; }
+/* The dot blinks only while the connection is online; the drawing runs either way. */
+.v-ag:not(.is-still) .v-ag__status[data-state="live"] .v-ag__dot { animation: v-ag-ping 2s ease-out infinite, v-ag-blink 1.2s ease-in-out infinite; }
 
 .v-ag__stage { position: relative; min-width: 0; height: 456px; }
 .v-ag__graph { position: absolute; left: 0; top: 0; width: 880px; height: 456px; overflow: hidden; transform-origin: top left; color: var(--ink); transition: opacity .4s, filter .4s; }
 .v-ag__graph > * { position: absolute; box-sizing: border-box; }
-.v-ag.is-offline .v-ag__graph { opacity: .62; filter: grayscale(.55); }
 
 .v-ag__lines { inset: 0; overflow: visible; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .v-ag__ln { opacity: .25; transition: opacity .3s; }

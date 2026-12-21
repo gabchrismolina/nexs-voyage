@@ -3,8 +3,10 @@
  *
  * Draws the nexs-agentic agents from the snapshot their orchestrator pushes to this
  * site, then keeps reading that snapshot: every 5 s while the agents are live, every
- * 30 s while they are offline, and not at all while the tab is hidden. While offline
- * it still draws the graph and the last jobs, dimmed, with when they were last seen.
+ * 30 s while they are offline, and not at all while the tab is hidden. The drawing
+ * always runs, live or not; the status dot is what says the connection is online (it
+ * blinks), and the words, cards and jobs say what each agent is really doing. While
+ * offline the cards and the last jobs are dimmed, with when they were last seen.
  *
  * The drawing follows the dashboard's agent graph in nexs-agentic
  * (apps/dashboard/src/AgentGraph.tsx): packets show the direction of work. Under it,
@@ -393,23 +395,27 @@
 		var st = {};
 		ORDER.forEach( function ( id ) { st[ id ] = live && byId[ id ] ? byId[ id ].state : 'idle'; } );
 		var busy = ORDER.some( function ( id ) { return consOn( st[ id ] ); } );
+		// The drawing always runs, whatever the agents are doing and whether the
+		// connection is up: work flows to every agent but a failed one.
+		var flow = {};
+		ORDER.forEach( function ( id ) { flow[ id ] = st[ id ] === 'failed' ? 'failed' : 'working'; } );
 
 		box.classList.toggle( 'is-offline', ! live );
 		box.classList.toggle( 'is-busy', busy );
-		rings.forEach( function ( r ) { r.classList.toggle( 'is-go', busy ); } );
-		redis.classList.toggle( 'is-go', busy );
-		orch.parentNode.classList.toggle( 'is-go', busy );
+		rings.forEach( function ( r ) { r.classList.add( 'is-go' ); } );
+		redis.classList.add( 'is-go' );
+		orch.parentNode.classList.add( 'is-go' );
 
 		LINES.forEach( function ( l ) {
-			l.path.classList.toggle( 'is-on', l.on( st, busy ) );
-			var pk = l.pk( st, busy );
+			l.path.classList.toggle( 'is-on', l.on( flow, true ) );
+			var pk = l.pk( flow, true );
 			l.packets.forEach( function ( p ) { p.className = 'v-ag__pk' + ( pk ? ' is-' + pk : '' ); } );
 		} );
 
 		var words = [];
 		ORDER.forEach( function ( id ) {
 			var a = AGENTS[ id ], s = st[ id ], word = stateWord( byId[ id ], live );
-			a.box.className = 'v-ag__br v-ag__hud' + ( s === 'working' ? ' is-go' : s === 'queued' ? ' is-wait' : s === 'failed' ? ' is-bad' : '' );
+			a.box.className = 'v-ag__br v-ag__hud' + ( s === 'failed' ? ' is-bad' : ' is-go' );
 			a.stateLine.className = 'v-ag__state is-' + ( live ? s : 'idle' );
 			a.stateText.textContent = word;
 			words.push( a.name + ' ' + word );

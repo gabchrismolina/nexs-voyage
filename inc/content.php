@@ -321,6 +321,17 @@ function voyage_default_content() {
 				),
 				'shots'      => array(
 					array(
+						'image'  => 'assets/images/voice-ai/call-flow.png',
+						'group'  => 'ConnexAI · Athena',
+						'title'  => 'The path of a call',
+						'desc'   => 'Every brand’s calls enter one shared workflow, reach the brand’s Athena agent and end in a dispositioned outcome in the CRM.',
+						'points' => array(
+							'The voice workflow looks up the caller and routes to the brand’s agent',
+							'The agent answers from FAQs and documents, runs journeys or hands off to a live agent',
+							'A Laravel API handles calendars, bookings and contacts; outcomes land in call history',
+						),
+					),
+					array(
 						'image'  => 'assets/images/voice-ai/agent-journey.png',
 						'group'  => 'ConnexAI · Athena',
 						'title'  => 'Brand agent journey',

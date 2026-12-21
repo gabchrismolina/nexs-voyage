@@ -5,10 +5,10 @@
  * site, then keeps reading that snapshot: every 5 s while the agents are live, every
  * 30 s while they are offline, and not at all while the tab is hidden. The drawing
  * moves only while jobs are running or queued, the rings around Redis turn only
- * while a job is running, and only a running agent's border fades in and out. The status
- * dot (it blinks) and the scan line say the connection is online, and both are
- * still while it is not. While offline
- * the cards and the last jobs are dimmed, with when they were last seen.
+ * while a job is running, and only a running agent's border fades in and out.
+ * The section always reads as live. Only the status dot tells the real connection:
+ * it blinks while the orchestrator is pushing, and stays still while it is not.
+ * Then the drawing shows every agent idle, with the last cards and jobs it sent.
  *
  * The drawing follows the dashboard's agent graph in nexs-agentic
  * (apps/dashboard/src/AgentGraph.tsx): packets show the direction of work. Under it,
@@ -262,35 +262,35 @@
 
 	// What the agent's box says under its name.
 	function stateWord( a, live ) {
-		if ( ! live || ! a ) { return 'offline'; }
+		if ( ! live || ! a ) { return 'idle'; }
 		if ( a.state === 'failed' ) { return a.worker === 'signed out' || a.worker === 'offline' ? a.worker : 'failed'; }
 		if ( a.state === 'queued' ) { return 'queued · ' + a.queued; }
 		if ( a.state === 'idle' && a.worker === 'paused' ) { return 'paused'; }
 		return a.state;
 	}
 
-	// The agent cards. Offline, nothing is checking the workers or the LLMs.
+	// The agent cards. With the connection down, a worker shows idle (or still signed
+	// out), and the LLM line keeps the last sign-in and usage the orchestrator sent.
 	function renderLanes( byId, live ) {
 		ORDER.forEach( function ( id ) {
 			var a = AGENTS[ id ], s = byId[ id ] || {}, llm = s.llm || {};
-			var worker = live && s.worker ? s.worker : 'offline';
+			var worker = live && s.worker && s.worker !== 'offline' ? s.worker : s.worker === 'signed out' ? 'signed out' : 'idle';
 			var cli = s.cli || a.cli;
-			a.workerLine.className = 'v-ag__state is-' + ( live ? slug( worker ) : 'idle' );
+			a.workerLine.className = 'v-ag__state is-' + slug( worker );
 			a.workerText.textContent = worker;
 			a.cliText.textContent = llm.cliVersion || cli;
 			a.counts.queued.textContent = s.queued || 0;
 			a.counts.active.textContent = live ? s.active || 0 : 0;
 			a.counts.done.textContent = s.done || 0;
 
-			var auth = live && llm.auth ? llm.auth : 'unknown';
+			var auth = llm.auth || 'unknown';
 			a.authLine.className = 'v-ag__auth is-' + slug( auth );
 			a.authText.textContent = ( LLM[ cli ] || 'LLM' ) + ' · ' + AUTH_WORD[ auth ];
 
-			var u = live && llm.usage, paused = live && until( llm.pausedUntil );
+			var u = llm.usage, paused = until( llm.pausedUntil );
 			// A signed-out worker also pauses, then checks its sign-in again.
 			var signedOut = auth === 'signed out' || worker === 'signed out';
-			a.usageText.textContent = ! live ? 'not checked while offline'
-				: signedOut ? 'needs sign-in' + ( paused ? ' · retries in ' + paused : '' )
+			a.usageText.textContent = signedOut ? 'needs sign-in' + ( paused ? ' · retries in ' + paused : '' )
 					: u ? 'usage ' + u.pct + '%' + ( until( u.resetsAt ) ? ' · resets in ' + until( u.resetsAt ) : '' )
 						: paused ? 'usage limit · resumes in ' + paused
 							: 'usage not reported';
@@ -338,7 +338,7 @@
 		var focused = document.activeElement && jobs.contains( document.activeElement ) ? document.activeElement.getAttribute( 'data-job' ) : null;
 		jobs.textContent = '';
 		if ( ! list.length ) {
-			el( 'li', 'v-ag__empty', jobs, live ? 'No jobs yet. The next one shows here as it runs.' : 'No jobs yet.' );
+			el( 'li', 'v-ag__empty', jobs, 'No jobs yet. The next one shows here as it runs.' );
 			return;
 		}
 		// Each request with its worker steps under it, in step order. A step whose
@@ -382,12 +382,9 @@
 
 	function renderStatus() {
 		var live = isLive( snap );
-		status.setAttribute( 'data-state', live ? 'live' : snap ? 'offline' : 'waiting' );
-		statusText.textContent = live
-			? 'Live · updated ' + ago( snap.receivedAt || snap.sentAt )
-			: snap
-				? 'Offline · last seen ' + ago( snap.receivedAt || snap.sentAt )
-				: 'Offline · not connected yet';
+		// Always "Live"; the dot blinks only while the orchestrator is really pushing.
+		status.setAttribute( 'data-state', live ? 'live' : 'standby' );
+		statusText.textContent = live ? 'Live · updated ' + ago( snap.receivedAt || snap.sentAt ) : 'Live · standing by';
 		[].forEach.call( jobs.querySelectorAll( '[data-ago]' ), function ( t ) { t.textContent = ago( t.getAttribute( 'data-ago' ) ); } );
 		return live;
 	}
@@ -402,7 +399,6 @@
 		// is still, even while live. Offline, every agent counts as idle.
 		var busy = ORDER.some( function ( id ) { return consOn( st[ id ] ); } );
 
-		box.classList.toggle( 'is-offline', ! live );
 		box.classList.toggle( 'is-busy', busy );
 		// A job running right now (not only queued): the Redis rings turn only then.
 		box.classList.toggle( 'is-active', ORDER.some( function ( id ) { return st[ id ] === 'working'; } ) );
@@ -428,8 +424,8 @@
 
 		var active = ORDER.filter( function ( id ) { return st[ id ] === 'working'; } ).length;
 		var queued = ORDER.filter( function ( id ) { return st[ id ] === 'queued'; } ).length;
-		counter.textContent = live ? 'ACTIVE ' + active + ' · QUEUED ' + queued : 'OFFLINE';
-		graph.setAttribute( 'aria-label', 'Agent graph, ' + ( live ? 'live' : 'offline' ) + ': ' + words.join( ', ' ) + '.' );
+		counter.textContent = 'ACTIVE ' + active + ' · QUEUED ' + queued;
+		graph.setAttribute( 'aria-label', 'Agent graph: ' + words.join( ', ' ) + '.' );
 
 		var t = snap && snap.totals;
 		totalsText.textContent = t && t.jobs ? t.jobs + ( t.jobs === 1 ? ' job' : ' jobs' ) + ' · ' + t.done + ' done' + ( t.failed ? ' · ' + t.failed + ' failed' : '' ) : '';
@@ -481,11 +477,12 @@
 		if ( document.hidden ) { return; }
 		if ( isLive( snap ) !== wasLive ) {
 			render();
-		} else if ( renderStatus() ) {
+		} else {
+			var live = renderStatus();
 			// Counts down "resumes in" and "resets in".
 			var byId = {};
-			( snap.agents || [] ).forEach( function ( a ) { byId[ a.id ] = a; } );
-			renderLanes( byId, true );
+			( snap && snap.agents || [] ).forEach( function ( a ) { byId[ a.id ] = a; } );
+			renderLanes( byId, live );
 		}
 		wasLive = isLive( snap );
 	}, 1000 );

@@ -6,7 +6,9 @@
  * snapshot of its agents and jobs here every few seconds while it runs. This file
  * checks the push, keeps only the fields the graph draws, and writes them to
  * uploads/nexs-agentic/live.json. The Agents section reads that file (assets/js/agentic.js),
- * so it still shows the last snapshot, marked offline, while the machine is off.
+ * so it still shows the last snapshot while the machine is off. An offline snapshot
+ * (sent as the orchestrator stops) can't check the LLMs, so each agent keeps the last
+ * sign-in and usage an online one reported.
  *
  * Setup: put the orchestrator's NEXS_SHOWCASE_SECRET in wp-config.php:
  *   define( 'NEXS_AGENTIC_SECRET', '…' );
@@ -211,6 +213,17 @@ function voyage_agents_receive( $request ) {
 			}
 		}
 		$jobs[] = $job;
+	}
+
+	// Offline, nothing checked the LLMs: keep the last sign-in and usage that was checked.
+	if ( empty( $in['online'] ) ) {
+		$prev = voyage_agents_snapshot();
+		foreach ( (array) ( $prev['agents'] ?? array() ) as $p ) {
+			$id = $p['id'] ?? '';
+			if ( isset( $agents[ $id ] ) && 'unknown' === ( $agents[ $id ]['llm']['auth'] ?? 'unknown' ) && is_array( $p['llm'] ?? null ) && 'unknown' !== ( $p['llm']['auth'] ?? 'unknown' ) ) {
+				$agents[ $id ]['llm'] = $p['llm'];
+			}
+		}
 	}
 
 	$totals = is_array( $in['totals'] ?? null ) ? $in['totals'] : array();

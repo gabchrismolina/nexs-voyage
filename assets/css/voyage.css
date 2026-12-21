@@ -228,8 +228,8 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-ag__head { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 24px; text-align: center; }
 .v-ag__status { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
 .v-ag__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
-.v-ag__status[data-state="live"] .v-ag__dot { background: var(--ag-test); box-shadow: 0 0 0 0 color-mix(in oklch, var(--ag-test) 60%, transparent); }
-/* The dot blinks and the scan line runs only while the connection is online; the rest of the drawing moves only while jobs run or wait (.is-busy). */
+.v-ag__status[data-state] .v-ag__dot { background: var(--ag-test); box-shadow: 0 0 0 0 color-mix(in oklch, var(--ag-test) 60%, transparent); }
+/* The section always reads as live: the dot is green, and blinks only while the orchestrator is really pushing (data-state="live"). The drawing moves only while jobs run or wait (.is-busy). */
 .v-ag:not(.is-still) .v-ag__status[data-state="live"] .v-ag__dot { animation: v-ag-ping 2s ease-out infinite, v-ag-blink 1.2s ease-in-out infinite; }
 
 .v-ag__stage { position: relative; min-width: 0; height: 456px; }
@@ -292,15 +292,15 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 }
 
 /* Motion: only with the theme's motion setting on and no reduced-motion preference (agentic.js sets is-still otherwise). */
-/* The scan line runs while the connection is live, jobs or not. */
-.v-ag:not(.is-offline):not(.is-still) .v-ag__scan { animation: v-ag-scan 7s linear infinite; }
+/* The scan line always runs, as the section always reads as live. */
+.v-ag:not(.is-still) .v-ag__scan { animation: v-ag-scan 7s linear infinite; }
 /* The rings around Redis turn only while a job is running: a quarter turn, a pause, the next quarter turn. */
-.v-ag.is-active:not(.is-offline):not(.is-still) .v-ag__spin { animation: v-ag-turn 12s ease-in-out infinite; }
-.v-ag.is-active:not(.is-offline):not(.is-still) .v-ag__rev { animation-direction: reverse; animation-duration: 9s; }
+.v-ag.is-active:not(.is-still) .v-ag__spin { animation: v-ag-turn 12s ease-in-out infinite; }
+.v-ag.is-active:not(.is-still) .v-ag__rev { animation-direction: reverse; animation-duration: 9s; }
 .v-ag:not(.is-still) .v-ag__hud.is-go, .v-ag:not(.is-still) .v-ag__redis.is-go { animation: v-ag-pulse 2s ease-in-out infinite; }
 .v-ag.is-busy:not(.is-still) .v-ag__hud.is-bad { animation: v-ag-flicker 1.2s steps(2) infinite; }
 /* Only a running agent's border fades in and out (is-fade): 1 s each way, steadily. */
-.v-ag:not(.is-offline):not(.is-still) .v-ag__hud.is-fade { animation: v-ag-fade 1s ease-in-out infinite alternate; }
+.v-ag:not(.is-still) .v-ag__hud.is-fade { animation: v-ag-fade 1s ease-in-out infinite alternate; }
 .v-ag:not(.is-still) .v-ag__pk.is-go { opacity: 1; animation: v-ag-travel 2s linear infinite; }
 .v-ag:not(.is-still) .v-ag__pk.is-wait { opacity: 1; offset-distance: 14%; animation: v-ag-blink 1.6s ease-in-out infinite; }
 .v-ag.is-still .v-ag__pk.is-go, .v-ag.is-still .v-ag__pk.is-wait { opacity: 1; offset-distance: 50%; }
@@ -340,7 +340,6 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-ag__meter[hidden] { display: none; }
 .v-ag__meter > i { display: block; height: 100%; background: var(--c); transition: width .4s; }
 .v-ag__meter.is-high > i { background: var(--ag-bad); }
-.v-ag.is-offline .v-ag__lanes { opacity: .7; }
 @media (max-width: 700px) { .v-ag__lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .v-ag__lanes { grid-template-columns: minmax(0, 1fr); } }
 /* With room, the cards sit beside the graph, as in the dashboard: researcher and developer
@@ -372,7 +371,6 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-ag__job.is-done .v-ag__jstate { color: var(--ag-test); }
 .v-ag__job.is-failed .v-ag__jstate { color: var(--ag-bad); }
 .v-ag__time { text-align: right; }
-.v-ag.is-offline .v-ag__job.is-running .v-ag__jstate, .v-ag.is-offline .v-ag__job.is-queued .v-ag__jstate { color: var(--muted); }
 /* A request with its worker steps under it, which open and close. */
 .v-ag__group { list-style: none; }
 .v-ag__group > details > summary { cursor: pointer; list-style: none; }

@@ -282,10 +282,13 @@
 			a.authText.textContent = ( LLM[ cli ] || 'LLM' ) + ' · ' + AUTH_WORD[ auth ];
 
 			var u = live && llm.usage, paused = live && until( llm.pausedUntil );
+			// A signed-out worker also pauses, then checks its sign-in again.
+			var signedOut = auth === 'signed out' || worker === 'signed out';
 			a.usageText.textContent = ! live ? 'not checked while offline'
-				: u ? 'usage ' + u.pct + '%' + ( until( u.resetsAt ) ? ' · resets in ' + until( u.resetsAt ) : '' )
-					: paused ? 'usage limit · resumes in ' + paused
-						: 'usage not reported';
+				: signedOut ? 'needs sign-in' + ( paused ? ' · retries in ' + paused : '' )
+					: u ? 'usage ' + u.pct + '%' + ( until( u.resetsAt ) ? ' · resets in ' + until( u.resetsAt ) : '' )
+						: paused ? 'usage limit · resumes in ' + paused
+							: 'usage not reported';
 			a.meter.hidden = ! u;
 			a.meterFill.style.width = ( u ? u.pct : 0 ) + '%';
 			a.meter.classList.toggle( 'is-high', !! u && u.pct >= 90 );

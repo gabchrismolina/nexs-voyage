@@ -210,6 +210,126 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-hero .v-actions .v-btn { font-family: var(--font-body); font-weight: 400; }
 .v-hero__lede { margin: 0; max-width: 560px; font-size: 18px; color: var(--muted); text-wrap: pretty; }
 
+/* ── live agent graph in the hero (inc/agentic.php, assets/js/agentic.js) ── */
+/* Agent colours, as in the nexs-agentic dashboard; darker in Mecha so they read on light panels. */
+:root { --ag-lead: #b69cff; --ag-res: #7db0ff; --ag-dev: #ff8479; --ag-test: #55d6a0; --ag-bad: #ff6b5e; }
+:root[data-theme="mecha"] { --ag-lead: #6a4fd0; --ag-res: #2d68cc; --ag-dev: #c4473b; --ag-test: #1d8a5c; --ag-bad: #c62f22; }
+
+.v-hero__text { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.v-hero__main.has-agents { gap: 36px; }
+/* The AI network stays behind the text and fades out before the agent graph. */
+.v-hero__main.has-agents .v-hero__canvas { -webkit-mask-image: linear-gradient(180deg, #000 0 30%, transparent 48%); mask-image: linear-gradient(180deg, #000 0 30%, transparent 48%); }
+@media (min-width: 1360px) {
+  .v-hero__main.has-agents { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 880px); align-items: center; column-gap: 44px; }
+  .v-hero__main.has-agents .v-hero__canvas { -webkit-mask-image: linear-gradient(90deg, #000 0 30%, transparent 44%); mask-image: linear-gradient(90deg, #000 0 30%, transparent 44%); }
+  .v-hero__main.has-agents .v-hero__title { font-size: clamp(38px, 3.3vw, 60px); }
+}
+
+.v-ag { min-width: 0; display: flex; flex-direction: column; gap: 12px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.v-ag__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 16px; }
+.v-ag__status { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.v-ag__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.v-ag__status[data-state="live"] .v-ag__dot { background: var(--ag-test); box-shadow: 0 0 0 0 color-mix(in oklch, var(--ag-test) 60%, transparent); }
+.v-ag:not(.is-still) .v-ag__status[data-state="live"] .v-ag__dot { animation: v-ag-ping 2s ease-out infinite; }
+
+.v-ag__stage { position: relative; min-width: 0; height: 456px; }
+.v-ag__graph { position: absolute; left: 0; top: 0; width: 880px; height: 456px; overflow: hidden; transform-origin: top left; color: var(--ink); transition: opacity .4s, filter .4s; }
+.v-ag__graph > * { position: absolute; box-sizing: border-box; }
+.v-ag.is-offline .v-ag__graph { opacity: .62; filter: grayscale(.55); }
+
+.v-ag__lines { inset: 0; overflow: visible; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.v-ag__ln { opacity: .25; transition: opacity .3s; }
+.v-ag__ln.is-on { opacity: 1; }
+
+/* Bracket corners, drawn as eight gradient strokes. */
+.v-ag__br {
+  --c: var(--accent); --s: 14px;
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / var(--s) 2px, linear-gradient(var(--c), var(--c)) 0 0 / 2px var(--s),
+    linear-gradient(var(--c), var(--c)) 100% 0 / var(--s) 2px, linear-gradient(var(--c), var(--c)) 100% 0 / 2px var(--s),
+    linear-gradient(var(--c), var(--c)) 0 100% / var(--s) 2px, linear-gradient(var(--c), var(--c)) 0 100% / 2px var(--s),
+    linear-gradient(var(--c), var(--c)) 100% 100% / var(--s) 2px, linear-gradient(var(--c), var(--c)) 100% 100% / 2px var(--s);
+  background-repeat: no-repeat;
+}
+.v-ag__frame { --c: color-mix(in oklch, var(--accent) 50%, transparent); --s: 26px; }
+.v-ag__hud {
+  padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 20px;
+  background-color: color-mix(in oklch, var(--panel) 86%, transparent); border: 1px solid var(--line);
+}
+.v-ag__hud > span { display: flex; flex-direction: column; align-items: center; }
+.v-ag__hud.is-wait { border-style: dashed; border-color: color-mix(in oklch, var(--accent) 55%, transparent); }
+.v-ag__hud.is-bad { --c: var(--ag-bad); border-color: var(--ag-bad); }
+.v-ag__name { font-family: var(--font-body); font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.v-ag__sub { color: var(--muted); }
+.v-ag__state { display: inline-flex; align-items: center; color: var(--muted); }
+.v-ag__state.is-queued, .v-ag__state.is-working { color: var(--accent-text); }
+.v-ag__state.is-failed { color: var(--ag-bad); }
+.v-ag__sdot { width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: currentColor; }
+
+.v-ag__redis {
+  left: 402px; top: 62px; width: 76px; height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 13px; line-height: 18px; color: var(--ink); background: var(--panel); border: 1px solid var(--accent); border-radius: 50%;
+}
+.v-ag__redis.is-go { box-shadow: 0 0 22px var(--glow); }
+.v-ag__ring0 { left: 290px; top: -50px; width: 300px; height: 300px; border: 1px dashed var(--line); border-radius: 50%; }
+.v-ag__ring1 { left: 356px; top: 16px; width: 168px; height: 168px; border: 1px dashed color-mix(in oklch, var(--accent) 60%, transparent); border-radius: 50%; }
+.v-ag__ring2 {
+  left: 372px; top: 32px; width: 136px; height: 136px; border-radius: 50%;
+  background: repeating-conic-gradient(color-mix(in oklch, var(--accent) 85%, transparent) 0 1.2deg, transparent 1.2deg 7.5deg);
+  -webkit-mask: radial-gradient(circle, transparent 60px, #000 61px, #000 67px, transparent 68px);
+  mask: radial-gradient(circle, transparent 60px, #000 61px, #000 67px, transparent 68px);
+}
+.v-ag__ring3 { left: 388px; top: 48px; width: 104px; height: 104px; border: 2px solid color-mix(in oklch, var(--accent) 85%, transparent); border-top-color: transparent; border-bottom-color: transparent; border-radius: 50%; }
+.v-ag__scan { left: 0; top: 0; width: 100%; height: 2px; background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--accent) 40%, transparent), transparent); }
+.v-ag__ticks { background: repeating-linear-gradient(90deg, color-mix(in oklch, var(--ink) 30%, transparent) 0 1px, transparent 1px 12px); }
+.v-ag__gl { text-align: center; font-size: 12px; line-height: 16px; color: var(--muted); }
+.v-ag__gl.is-caps { letter-spacing: .12em; }
+.v-ag__gl.is-left { text-align: left; }
+.v-ag__gl.is-right { text-align: right; }
+.v-ag__pk {
+  left: 0; top: 0; width: 30px; height: 4px; margin: -2px 0 0 -15px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, currentColor); box-shadow: 0 0 10px currentColor;
+  opacity: 0; offset-rotate: auto; pointer-events: none;
+}
+
+/* Motion: only with the theme's motion setting on and no reduced-motion preference (agentic.js sets is-still otherwise). */
+.v-ag:not(.is-still) .v-ag__scan { animation: v-ag-scan 7s linear infinite; }
+.v-ag:not(.is-still) .v-ag__spin { animation: v-ag-spin 26s linear infinite paused; }
+.v-ag:not(.is-still) .v-ag__spin.is-go { animation-play-state: running; }
+.v-ag:not(.is-still) .v-ag__rev { animation-direction: reverse; animation-duration: 16s; }
+.v-ag:not(.is-still) .v-ag__hud.is-go, .v-ag:not(.is-still) .v-ag__redis.is-go { animation: v-ag-pulse 2s ease-in-out infinite; }
+.v-ag:not(.is-still) .v-ag__hud.is-bad { animation: v-ag-flicker 1.2s steps(2) infinite; }
+.v-ag:not(.is-still) .v-ag__pk.is-go { opacity: 1; animation: v-ag-travel 2s linear infinite; }
+.v-ag:not(.is-still) .v-ag__pk.is-wait { opacity: 1; offset-distance: 14%; animation: v-ag-blink 1.6s ease-in-out infinite; }
+.v-ag.is-still .v-ag__pk.is-go, .v-ag.is-still .v-ag__pk.is-wait { opacity: 1; offset-distance: 50%; }
+.v-ag.is-still .v-ag__pk + .v-ag__pk { display: none; }
+
+@keyframes v-ag-spin { to { transform: rotate(360deg); } }
+@keyframes v-ag-scan { to { transform: translateY(456px); } }
+@keyframes v-ag-travel { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes v-ag-blink { 50% { opacity: .25; } }
+@keyframes v-ag-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in oklch, var(--ink) 7%, transparent); } }
+@keyframes v-ag-flicker { 50% { opacity: .7; } }
+@keyframes v-ag-ping { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+/* Latest jobs under the graph. */
+.v-ag__jobs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.v-ag__job, .v-ag__empty { display: grid; grid-template-columns: 3.6em minmax(0, 1fr) 6.4em 5.6em 6.6em; gap: 12px; align-items: center; padding: 8px 2px; border-bottom: 1px solid var(--line); }
+.v-ag__empty { display: block; }
+.v-ag__id { color: var(--muted); }
+.v-ag__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+.v-ag__agent { color: var(--c); }
+.v-ag__jstate { display: inline-flex; align-items: center; }
+.v-ag__job.is-running .v-ag__jstate { color: var(--accent-text); }
+.v-ag__job.is-done .v-ag__jstate { color: var(--ag-test); }
+.v-ag__job.is-failed .v-ag__jstate { color: var(--ag-bad); }
+.v-ag__time { text-align: right; }
+.v-ag.is-offline .v-ag__job.is-running .v-ag__jstate, .v-ag.is-offline .v-ag__job.is-queued .v-ag__jstate { color: var(--muted); }
+@media (max-width: 600px) {
+  .v-ag__job { grid-template-columns: 3em minmax(0, 1fr) 5.6em; }
+  .v-ag__agent, .v-ag__time { display: none; }
+}
+
 /* ── stack ticker ───────────────────────────────────────────────────── */
 .v-marquee {
   margin-top: 64px; padding: 20px 0; overflow: hidden;

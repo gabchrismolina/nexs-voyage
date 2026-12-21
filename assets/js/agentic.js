@@ -1,0 +1,343 @@
+/**
+ * Live agent graph in the hero (template-parts/section-hero.php, inc/agentic.php).
+ *
+ * Draws the nexs-agentic agents from the snapshot their orchestrator pushes to this
+ * site, then keeps reading that snapshot: every 5 s while the agents are live, every
+ * 30 s while they are offline, and not at all while the tab is hidden. While offline
+ * it still draws the graph and the last jobs, dimmed, with when they were last seen.
+ *
+ * The drawing follows the dashboard's agent graph in nexs-agentic
+ * (apps/dashboard/src/AgentGraph.tsx): packets show the direction of work.
+ */
+( function () {
+	'use strict';
+
+	var box = document.querySelector( '[data-agents]' );
+	if ( ! box || ! window.fetch || ! window.JSON ) {
+		return;
+	}
+
+	var SRC = box.getAttribute( 'data-agents-src' );
+	var LIVE_MS = ( parseInt( box.getAttribute( 'data-agents-live' ), 10 ) || 90 ) * 1000;
+	var reduced = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	var motion = document.body.classList.contains( 'voyage-motion' ) && ! reduced;
+	var W = 880, H = 456, NS = 'http://www.w3.org/2000/svg', JOBS_SHOWN = 5;
+
+	var ORDER = [ 'lead', 'researcher', 'developer', 'tester' ];
+	var AGENTS = {
+		lead: { name: 'Lead', c: '--ag-lead', x: 650, y: 58 },
+		researcher: { name: 'Researcher', c: '--ag-res', x: 60, y: 300 },
+		developer: { name: 'Developer', c: '--ag-dev', x: 355, y: 300 },
+		tester: { name: 'Tester', c: '--ag-test', x: 650, y: 300 }
+	};
+
+	function consOn( s ) { return s === 'working' || s === 'queued'; }
+	function consPk( s ) { return s === 'working' ? 'go' : s === 'queued' ? 'wait' : ''; }
+	function outPk( s ) { return s === 'working' ? 'go' : ''; }
+
+	// `d` is the packet route and `draw` the visible line, which stops short for the arrowhead.
+	// on() and pk() take the agent states (st) and whether anything is busy (b).
+	var LINES = [
+		{ label: 'Orchestrator to Redis: jobs enqueued', c: '--accent', d: 'M230 100 H355', draw: 'M230 100 H351', delays: [ '0s', '-1s' ],
+			on: function ( st, b ) { return b; }, pk: function ( st, b ) { return b ? 'go' : ''; } },
+		{ label: 'Redis down to the agent queues', c: '--accent', d: '', draw: 'M440 184 V240', flat: true,
+			on: function ( st, b ) { return b; }, pk: function () { return ''; } },
+		{ label: 'Redis to Lead: the lead queue', c: '--ag-lead', d: 'M482 88 H650', draw: 'M482 88 H646', delays: [ '0s', '-1s' ],
+			on: function ( st ) { return consOn( st.lead ); }, pk: function ( st ) { return consPk( st.lead ); } },
+		{ label: 'Lead back to Redis: steps queued for the agents', c: '--ag-lead', d: 'M650 112 H482', draw: 'M650 112 H486', delays: [ '-0.5s', '-1.5s' ],
+			on: function ( st ) { return st.lead === 'working'; }, pk: function ( st ) { return outPk( st.lead ); } },
+		{ label: 'Redis to Researcher: the researcher queue', c: '--ag-res', d: 'M440 184 V240 H145 V299', draw: 'M440 240 H145 V295', delays: [ '0s', '-1s' ],
+			on: function ( st ) { return consOn( st.researcher ); }, pk: function ( st ) { return consPk( st.researcher ); } },
+		{ label: 'Redis to Developer: the developer queue', c: '--ag-dev', d: 'M440 184 V299', draw: 'M440 240 V295', delays: [ '-0.4s', '-1.4s' ],
+			on: function ( st ) { return consOn( st.developer ); }, pk: function ( st ) { return consPk( st.developer ); } },
+		{ label: 'Redis to Tester: the tester queue', c: '--ag-test', d: 'M440 184 V240 H735 V299', draw: 'M440 240 H735 V295', delays: [ '-0.2s', '-1.2s' ],
+			on: function ( st ) { return consOn( st.tester ); }, pk: function ( st ) { return consPk( st.tester ); } },
+		{ label: 'Researcher to Developer through research/', c: '--ag-res', d: 'M230 342 H354', draw: 'M230 342 H350', delays: [ '0s', '-1s' ],
+			on: function ( st ) { return st.researcher === 'working'; }, pk: function ( st ) { return outPk( st.researcher ); } },
+		{ label: 'Developer to Tester through projects/', c: '--ag-dev', d: 'M525 328 H649', draw: 'M525 328 H645', delays: [ '-0.5s', '-1.5s' ],
+			on: function ( st ) { return st.developer === 'working'; }, pk: function ( st ) { return outPk( st.developer ); } },
+		{ label: 'Tester back to Developer through qa/', c: '--ag-test', d: 'M650 356 H527', draw: 'M650 356 H530', delays: [ '-0.3s', '-1.3s' ],
+			on: function ( st ) { return st.tester === 'working'; }, pk: function ( st ) { return outPk( st.tester ); } }
+	];
+
+	/* ── helpers ──────────────────────────────────────────────────────── */
+
+	function el( tag, cls, parent, text ) {
+		var e = document.createElement( tag );
+		if ( cls ) { e.className = cls; }
+		if ( text !== undefined ) { e.textContent = text; }
+		if ( parent ) { parent.appendChild( e ); }
+		return e;
+	}
+
+	function svg( tag, attrs, parent ) {
+		var e = document.createElementNS( NS, tag );
+		Object.keys( attrs ).forEach( function ( k ) { e.setAttribute( k, attrs[ k ] ); } );
+		if ( parent ) { parent.appendChild( e ); }
+		return e;
+	}
+
+	function place( e, x, y, w, h ) {
+		e.style.left = x + 'px';
+		e.style.top = y + 'px';
+		if ( w ) { e.style.width = w + 'px'; }
+		if ( h ) { e.style.height = h + 'px'; }
+		return e;
+	}
+
+	function label( text, x, y, w, cls ) {
+		return place( el( 'div', 'v-ag__gl' + ( cls ? ' ' + cls : '' ), graph, text ), x, y, w );
+	}
+
+	function ago( iso ) {
+		var t = Date.parse( iso || '' );
+		if ( ! t ) { return ''; }
+		var s = Math.max( 0, Math.round( ( Date.now() - t ) / 1000 ) );
+		if ( s < 10 ) { return 'just now'; }
+		if ( s < 60 ) { return s + ' s ago'; }
+		var m = Math.round( s / 60 );
+		if ( m < 60 ) { return m + ' min ago'; }
+		var h = Math.round( m / 60 );
+		if ( h < 48 ) { return h + ' h ago'; }
+		var d = Math.round( h / 24 );
+		return d < 60 ? d + ' days ago' : new Date( t ).toLocaleDateString();
+	}
+
+	/* ── build ────────────────────────────────────────────────────────── */
+
+	var fallback = box.querySelector( '.v-ag__fallback' );
+	if ( fallback ) { fallback.className = 'screen-reader-text'; }
+	if ( ! motion ) { box.classList.add( 'is-still' ); }
+
+	var head = el( 'div', 'v-ag__head', box );
+	var status = el( 'span', 'v-ag__status', head );
+	el( 'i', 'v-ag__dot', status );
+	var statusText = el( 'span', '', status, 'Connecting…' );
+	var totalsText = el( 'span', 'v-ag__totals', head );
+
+	var stage = el( 'div', 'v-ag__stage', box );
+	var graph = el( 'div', 'v-ag__graph', stage );
+	graph.setAttribute( 'role', 'img' );
+
+	place( el( 'div', 'v-ag__br v-ag__frame', graph ), 0, 0, W, H );
+	el( 'div', 'v-ag__scan', graph );
+	var rings = [ 'v-ag__ring0', 'v-ag__ring1 v-ag__spin', 'v-ag__ring2 v-ag__spin v-ag__rev', 'v-ag__ring3 v-ag__spin' ].map( function ( c ) {
+		return el( 'div', c, graph );
+	} );
+
+	var lines = svg( 'svg', { 'class': 'v-ag__lines', width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' }, graph );
+	var defs = svg( 'defs', {}, lines );
+	var colors = [];
+	LINES.forEach( function ( l ) {
+		if ( colors.indexOf( l.c ) < 0 ) {
+			colors.push( l.c );
+			var m = svg( 'marker', { id: 'v-ag-ah' + l.c, viewBox: '0 0 4 4', refX: 2, refY: 2, markerWidth: 5, markerHeight: 5, orient: 'auto' }, defs );
+			svg( 'path', { d: 'M0 0L4 2L0 4z', style: 'fill: var(' + l.c + ')' }, m );
+		}
+		l.path = svg( 'path', { d: l.draw, 'class': 'v-ag__ln', style: 'stroke: var(' + l.c + ')' }, lines );
+		if ( ! l.flat ) { l.path.setAttribute( 'marker-end', 'url(#v-ag-ah' + l.c + ')' ); }
+		l.packets = ( l.d ? l.delays : [] ).map( function ( delay ) {
+			var p = el( 'div', 'v-ag__pk', graph );
+			p.style.color = 'var(' + l.c + ')';
+			p.style.offsetPath = 'path(\'' + l.d + '\')';
+			p.style.animationDelay = delay;
+			return p;
+		} );
+	} );
+
+	var redis = el( 'div', 'v-ag__redis', graph );
+	el( 'b', '', redis, 'Redis' );
+	el( 'span', 'v-ag__sub', redis, 'BullMQ' );
+
+	function hud( x, y, h, c ) {
+		var e = place( el( 'div', 'v-ag__br v-ag__hud', graph ), x, y, 170, h );
+		e.style.setProperty( '--c', 'var(' + c + ')' );
+		return el( 'span', '', e );
+	}
+
+	var orch = hud( 60, 70, 60, '--accent' );
+	el( 'b', 'v-ag__name', orch, 'Orchestrator' );
+	el( 'span', 'v-ag__sub', orch, 'enqueues jobs' );
+
+	ORDER.forEach( function ( id ) {
+		var a = AGENTS[ id ];
+		var body = hud( a.x, a.y, 84, a.c );
+		a.box = body.parentNode;
+		el( 'b', 'v-ag__name', body, a.name );
+		a.stateLine = el( 'span', 'v-ag__state', body );
+		el( 'i', 'v-ag__sdot', a.stateLine );
+		a.stateText = el( 'span', '', a.stateLine, 'idle' );
+		el( 'span', 'v-ag__sub', body, 'agent.' + id );
+	} );
+
+	label( 'research/', 254, 314, 76 );
+	label( 'projects/', 549, 300, 76 );
+	label( 'qa/', 571, 368, 32 );
+	label( 'enqueue', 260, 72, 64 );
+	label( 'agent.lead', 508, 62, 110 );
+	label( 'assigns jobs', 500, 120, 130 );
+	label( 'SYS // NEXS-AGENTIC', 24, 24, 360, 'is-caps is-left' );
+	var counter = label( '', 536, 24, 320, 'is-caps is-right' );
+	place( el( 'div', 'v-ag__ticks', graph ), 24, 408, 832, 6 );
+	label( 'PACKETS SHOW THE DIRECTION OF WORK', 24, 424, 832, 'is-caps is-left' );
+
+	var jobs = el( 'ol', 'v-ag__jobs', box );
+	jobs.setAttribute( 'aria-label', 'Latest agent jobs' );
+
+	/* ── fit the fixed 880 × 456 drawing into the column ─────────────── */
+
+	function fit() {
+		var s = Math.min( 1, stage.clientWidth / W ) || 1;
+		stage.style.height = Math.round( H * s ) + 'px';
+		// Centred when the column is wider than the drawing.
+		graph.style.left = Math.max( 0, Math.round( ( stage.clientWidth - W * s ) / 2 ) ) + 'px';
+		graph.style.transform = 'scale(' + s + ')';
+	}
+	if ( window.ResizeObserver ) {
+		new ResizeObserver( fit ).observe( stage );
+	} else {
+		window.addEventListener( 'resize', fit );
+	}
+	fit();
+
+	/* ── render a snapshot ────────────────────────────────────────────── */
+
+	var snap = null;
+
+	function isLive( s ) {
+		return !! ( s && s.online && Date.now() - Date.parse( s.receivedAt || s.sentAt ) < LIVE_MS );
+	}
+
+	// What the agent's box says under its name.
+	function stateWord( a, live ) {
+		if ( ! live || ! a ) { return 'offline'; }
+		if ( a.state === 'failed' ) { return a.worker === 'signed out' || a.worker === 'offline' ? a.worker : 'failed'; }
+		if ( a.state === 'queued' ) { return 'queued · ' + a.queued; }
+		if ( a.state === 'idle' && a.worker === 'paused' ) { return 'paused'; }
+		return a.state;
+	}
+
+	var STATE_LABEL = { queued: 'queued', running: 'running', done: 'done', failed: 'failed' };
+
+	function renderJobs( list, live ) {
+		jobs.textContent = '';
+		if ( ! list.length ) {
+			el( 'li', 'v-ag__empty', jobs, live ? 'No jobs yet. The next one shows here as it runs.' : 'No jobs yet.' );
+			return;
+		}
+		list.slice( 0, JOBS_SHOWN ).forEach( function ( j ) {
+			var li = el( 'li', 'v-ag__job is-' + j.state );
+			li.style.setProperty( '--c', 'var(' + ( AGENTS[ j.agent ] ? AGENTS[ j.agent ].c : '--muted' ) + ')' );
+			el( 'span', 'v-ag__id', li, '#' + j.id );
+			var t = el( 'span', 'v-ag__title', li, ( j.parentId ? '↳ ' : '' ) + j.title );
+			t.title = j.title + ( j.parentId ? ' (step ' + j.step + ' of #' + j.parentId + ')' : '' );
+			el( 'span', 'v-ag__agent', li, AGENTS[ j.agent ] ? AGENTS[ j.agent ].name : j.agent );
+			var st = el( 'span', 'v-ag__jstate', li );
+			el( 'i', 'v-ag__sdot', st );
+			// A job the orchestrator saw running before it went offline isn't running now.
+			el( 'span', '', st, ! live && ( j.state === 'running' || j.state === 'queued' ) ? 'paused' : STATE_LABEL[ j.state ] );
+			var time = el( 'time', 'v-ag__time', li, ago( j.finishedAt || j.startedAt || j.createdAt ) );
+			time.dateTime = j.finishedAt || j.startedAt || j.createdAt || '';
+			time.setAttribute( 'data-ago', time.dateTime );
+			jobs.appendChild( li );
+		} );
+	}
+
+	function renderStatus() {
+		var live = isLive( snap );
+		status.setAttribute( 'data-state', live ? 'live' : snap ? 'offline' : 'waiting' );
+		statusText.textContent = live
+			? 'Live · updated ' + ago( snap.receivedAt || snap.sentAt )
+			: snap
+				? 'Offline · last seen ' + ago( snap.receivedAt || snap.sentAt )
+				: 'Offline · not connected yet';
+		[].forEach.call( jobs.querySelectorAll( '[data-ago]' ), function ( t ) { t.textContent = ago( t.getAttribute( 'data-ago' ) ); } );
+		return live;
+	}
+
+	function render() {
+		var live = renderStatus();
+		var byId = {};
+		( snap && snap.agents || [] ).forEach( function ( a ) { byId[ a.id ] = a; } );
+		var st = {};
+		ORDER.forEach( function ( id ) { st[ id ] = live && byId[ id ] ? byId[ id ].state : 'idle'; } );
+		var busy = ORDER.some( function ( id ) { return consOn( st[ id ] ); } );
+
+		box.classList.toggle( 'is-offline', ! live );
+		box.classList.toggle( 'is-busy', busy );
+		rings.forEach( function ( r ) { r.classList.toggle( 'is-go', busy ); } );
+		redis.classList.toggle( 'is-go', busy );
+		orch.parentNode.classList.toggle( 'is-go', busy );
+
+		LINES.forEach( function ( l ) {
+			l.path.classList.toggle( 'is-on', l.on( st, busy ) );
+			var pk = l.pk( st, busy );
+			l.packets.forEach( function ( p ) { p.className = 'v-ag__pk' + ( pk ? ' is-' + pk : '' ); } );
+		} );
+
+		var words = [];
+		ORDER.forEach( function ( id ) {
+			var a = AGENTS[ id ], s = st[ id ], word = stateWord( byId[ id ], live );
+			a.box.className = 'v-ag__br v-ag__hud' + ( s === 'working' ? ' is-go' : s === 'queued' ? ' is-wait' : s === 'failed' ? ' is-bad' : '' );
+			a.stateLine.className = 'v-ag__state is-' + ( live ? s : 'idle' );
+			a.stateText.textContent = word;
+			words.push( a.name + ' ' + word );
+		} );
+
+		var active = ORDER.filter( function ( id ) { return st[ id ] === 'working'; } ).length;
+		var queued = ORDER.filter( function ( id ) { return st[ id ] === 'queued'; } ).length;
+		counter.textContent = live ? 'ACTIVE ' + active + ' · QUEUED ' + queued : 'OFFLINE';
+		graph.setAttribute( 'aria-label', 'Agent graph, ' + ( live ? 'live' : 'offline' ) + ': ' + words.join( ', ' ) + '.' );
+
+		var t = snap && snap.totals;
+		totalsText.textContent = t && t.jobs ? t.jobs + ( t.jobs === 1 ? ' job' : ' jobs' ) + ' · ' + t.done + ' done' + ( t.failed ? ' · ' + t.failed + ' failed' : '' ) : '';
+		renderJobs( snap && snap.jobs || [], live );
+	}
+
+	/* ── read the snapshot ────────────────────────────────────────────── */
+
+	try {
+		var initial = box.querySelector( '[data-agents-initial]' );
+		snap = initial ? JSON.parse( initial.textContent ) : null;
+	} catch ( e ) {
+		snap = null;
+	}
+	render();
+
+	var timer = 0;
+	function schedule() {
+		clearTimeout( timer );
+		if ( ! document.hidden ) {
+			timer = setTimeout( poll, isLive( snap ) ? 5000 : 30000 );
+		}
+	}
+
+	function poll() {
+		window.fetch( SRC + ( SRC.indexOf( '?' ) < 0 ? '?' : '&' ) + 't=' + Date.now(), { cache: 'no-store', credentials: 'omit' } )
+			.then( function ( r ) { return r.ok ? r.json() : null; } )
+			.then( function ( d ) {
+				if ( d && d.v === 1 ) {
+					snap = d;
+					render();
+				}
+			} )
+			.catch( function () {} )
+			.then( schedule );
+	}
+
+	document.addEventListener( 'visibilitychange', function () {
+		if ( document.hidden ) {
+			clearTimeout( timer );
+		} else {
+			poll();
+		}
+	} );
+	// Ticks the "updated … ago" text, and redraws when the snapshot ages out of live.
+	var wasLive = isLive( snap );
+	setInterval( function () {
+		if ( document.hidden ) { return; }
+		if ( isLive( snap ) !== wasLive ) { render(); } else { renderStatus(); }
+		wasLive = isLive( snap );
+	}, 1000 );
+	poll();
+}() );

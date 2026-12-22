@@ -56,7 +56,7 @@ add_action(
 					'name'               => __( 'Requests', 'nexs-voyage' ),
 					'singular_name'      => __( 'Request', 'nexs-voyage' ),
 					'all_items'          => __( 'Requests', 'nexs-voyage' ),
-					'edit_item'          => __( 'Request', 'nexs-voyage' ),
+					'edit_item'          => __( 'Edit request', 'nexs-voyage' ),
 					'search_items'       => __( 'Search requests', 'nexs-voyage' ),
 					'not_found'          => __( 'No requests yet.', 'nexs-voyage' ),
 					'not_found_in_trash' => __( 'No requests in the trash.', 'nexs-voyage' ),
@@ -224,6 +224,17 @@ function voyage_access_request( $request ) {
 
 /* ── Voyage menu: Requests and Settings ────────────────────────────── */
 
+/**
+ * The Voyage mark (a V with a dotted trail) as a menu icon. Filled shapes, so WordPress can recolor it.
+ *
+ * @return string A data URI.
+ */
+function voyage_menu_icon() {
+	$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="20" height="20" fill="black"><path d="M2.03 3.76L8.93 17.33A1.2 1.2 0 0 0 11.07 16.24L4.17 2.67A1.2 1.2 0 0 0 2.03 3.76Z"/><circle cx="11.73" cy="13.39" r="1"/><circle cx="13.45" cy="10.00" r="1"/><circle cx="15.18" cy="6.61" r="1"/><path fill-rule="evenodd" d="M14.80 3.21a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0zM16.05 3.21a0.85 0.85 0 1 1 1.7 0a0.85 0.85 0 1 1 -1.7 0z"/></svg>';
+	return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- a menu icon.
+}
+
+
 add_action(
 	'admin_menu',
 	function () {
@@ -234,7 +245,7 @@ add_action(
 			'manage_options',
 			VOYAGE_REQUESTS_MENU,
 			'',
-			'dashicons-admin-appearance',
+			voyage_menu_icon(),
 			61
 		);
 	},
@@ -483,9 +494,50 @@ add_action(
 		remove_meta_box( 'submitdiv', 'voyage_request', 'side' );
 		remove_meta_box( 'slugdiv', 'voyage_request', 'normal' );
 		add_meta_box( 'voyage_request_details', __( 'Request', 'nexs-voyage' ), 'voyage_request_details_box', 'voyage_request', 'normal', 'high' );
+		add_meta_box( 'voyage_request_activity', __( 'Activity', 'nexs-voyage' ), 'voyage_request_activity_box', 'voyage_request', 'normal', 'default' );
 		add_meta_box( 'voyage_request_review', __( 'Review', 'nexs-voyage' ), 'voyage_request_review_box', 'voyage_request', 'side', 'high' );
 	}
 );
+
+/**
+ * A request's date in the edit screen's format, such as "Dec 22, 2026 11:37 am".
+ *
+ * @param int|WP_Post $post   The request.
+ * @param bool        $year   Whether to show the year.
+ * @return string
+ */
+function voyage_request_when( $post, $year = true ) {
+	return (string) get_the_date( $year ? 'M j, Y g:i a' : 'M j, g:i a', $post );
+}
+
+/**
+ * The access email the reviewer sends on approval: what was last typed, else a draft.
+ *
+ * @param WP_Post $post The request.
+ * @return array Subject and body.
+ */
+function voyage_request_access_draft( $post ) {
+	$job     = (string) get_post_meta( $post->ID, '_voyage_job', true );
+	$subject = (string) get_post_meta( $post->ID, '_voyage_access_subject', true );
+	$body    = (string) get_post_meta( $post->ID, '_voyage_access_body', true );
+	if ( '' === $subject ) {
+		/* translators: %s: job number such as "#12". */
+		$subject = sprintf( __( 'Your access to job %s', 'nexs-voyage' ), $job );
+	}
+	if ( '' === $body ) {
+		$first = strtok( $post->post_title, ' ' );
+		$me    = wp_get_current_user();
+		$sign  = '' !== (string) $me->first_name ? $me->first_name : $me->display_name;
+		$body  = sprintf(
+			/* translators: 1: visitor's first name, 2: job number such as "#12", 3: reviewer's name. */
+			__( "Hi %1\$s,\n\nYour request is approved. Here is the result for job %2\$s:\n[link]\n\n%3\$s", 'nexs-voyage' ),
+			false !== $first ? $first : $post->post_title,
+			$job,
+			$sign
+		);
+	}
+	return array( $subject, $body );
+}
 
 /**
  * What the visitor sent, read-only.
@@ -495,16 +547,14 @@ add_action(
 function voyage_request_details_box( $post ) {
 	$email = (string) get_post_meta( $post->ID, '_voyage_email', true );
 	$rows  = array(
-		__( 'Name', 'nexs-voyage' )     => esc_html( $post->post_title ),
-		__( 'Email', 'nexs-voyage' )    => sprintf( '<a href="%s">%s</a>', esc_url( 'mailto:' . $email ), esc_html( $email ) ),
-		__( 'Job', 'nexs-voyage' )      => '<strong>' . esc_html( (string) get_post_meta( $post->ID, '_voyage_job', true ) ) . '</strong> ' . esc_html( (string) get_post_meta( $post->ID, '_voyage_job_title', true ) ),
-		__( 'Message', 'nexs-voyage' )  => '' !== $post->post_content ? nl2br( esc_html( $post->post_content ) ) : '<em>' . esc_html__( 'No message', 'nexs-voyage' ) . '</em>',
-		__( 'Received', 'nexs-voyage' ) => esc_html( get_the_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $post ) ),
-		__( 'Emailed', 'nexs-voyage' )  => get_post_meta( $post->ID, '_voyage_mailed', true )
-			? esc_html__( 'yes', 'nexs-voyage' )
-			: esc_html__( 'failed: the email could not be sent', 'nexs-voyage' ),
+		__( 'Name', 'nexs-voyage' )    => esc_html( $post->post_title ),
+		__( 'Email', 'nexs-voyage' )   => sprintf( '<a href="%s">%s</a>', esc_url( 'mailto:' . $email ), esc_html( $email ) ),
+		__( 'Job', 'nexs-voyage' )     => sprintf( '<a href="%s">%s</a> ', esc_url( home_url( '/#agents' ) ), esc_html( (string) get_post_meta( $post->ID, '_voyage_job', true ) ) ) . esc_html( (string) get_post_meta( $post->ID, '_voyage_job_title', true ) ),
+		__( 'Message', 'nexs-voyage' ) => '' !== $post->post_content
+			? '<div class="v-rq-msg">' . nl2br( esc_html( $post->post_content ) ) . '</div>'
+			: '<em>' . esc_html__( 'No message', 'nexs-voyage' ) . '</em>',
 	);
-	echo '<table class="form-table" role="presentation"><tbody>';
+	echo '<table class="v-rq-ft" role="presentation"><tbody>';
 	foreach ( $rows as $label => $html ) {
 		echo '<tr><th scope="row">' . esc_html( $label ) . '</th><td>' . $html . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- each value escaped above.
 	}
@@ -512,47 +562,190 @@ function voyage_request_details_box( $post ) {
 }
 
 /**
- * Pending, Approved or Declined, a reply link, Save and Trash.
+ * Received, the email to you, and the access email to the visitor.
+ *
+ * @param WP_Post $post The request.
+ */
+function voyage_request_activity_box( $post ) {
+	$mailed = (bool) get_post_meta( $post->ID, '_voyage_mailed', true );
+	$sent   = (int) get_post_meta( $post->ID, '_voyage_access_sent', true );
+	$failed = (int) get_post_meta( $post->ID, '_voyage_access_failed', true );
+	$format = 'M j, Y g:i a';
+	if ( $sent ) {
+		$access = array( 'is-ok', wp_date( $format, $sent ) );
+	} elseif ( $failed ) {
+		$access = array( 'is-bad', __( 'Failed', 'nexs-voyage' ) );
+	} else {
+		$access = array( 'is-none', __( 'Not sent', 'nexs-voyage' ) );
+	}
+	echo '<ul class="v-rq-act">';
+	printf(
+		'<li><span class="v-rq-dot is-ok"></span>%s<span class="v-rq-when">%s</span></li>',
+		esc_html__( 'Received', 'nexs-voyage' ),
+		esc_html( voyage_request_when( $post ) )
+	);
+	printf(
+		'<li><span class="v-rq-dot %1$s"></span>%2$s<span class="v-rq-when %1$s">%3$s</span></li>',
+		$mailed ? 'is-ok' : 'is-bad',
+		esc_html__( 'Notification to you', 'nexs-voyage' ),
+		$mailed ? esc_html__( 'Sent', 'nexs-voyage' ) : esc_html__( 'Failed', 'nexs-voyage' )
+	);
+	printf(
+		'<li class="%1$s"><span class="v-rq-dot %2$s" data-rq-dot></span>%3$s<span class="v-rq-when %2$s" data-rq-access data-idle="%4$s" data-soon="%5$s">%4$s</span></li>',
+		'is-none' === $access[0] ? 'is-muted' : '',
+		esc_attr( $access[0] ),
+		esc_html__( 'Access email to visitor', 'nexs-voyage' ),
+		esc_attr( $access[1] ),
+		esc_attr__( 'Sends on save', 'nexs-voyage' )
+	);
+	echo '</ul>';
+}
+
+/**
+ * Status, the access email when approving, a reply link, Trash and Save.
  *
  * @param WP_Post $post The request.
  */
 function voyage_request_review_box( $post ) {
-	$state = (string) get_post_meta( $post->ID, '_voyage_state', true );
-	$state = isset( voyage_request_states()[ $state ] ) ? $state : 'pending';
-	$email = (string) get_post_meta( $post->ID, '_voyage_email', true );
+	$states = voyage_request_states();
+	$state  = (string) get_post_meta( $post->ID, '_voyage_state', true );
+	$state  = isset( $states[ $state ] ) ? $state : 'pending';
+	$email  = (string) get_post_meta( $post->ID, '_voyage_email', true );
+	$sent   = (int) get_post_meta( $post->ID, '_voyage_access_sent', true );
+	$labels = array(
+		'pending'  => __( 'Save', 'nexs-voyage' ),
+		'approved' => __( 'Approve and send', 'nexs-voyage' ),
+		'approve'  => __( 'Approve', 'nexs-voyage' ),
+		'declined' => __( 'Decline', 'nexs-voyage' ),
+	);
+	list( $subject, $body ) = voyage_request_access_draft( $post );
+
 	wp_nonce_field( 'voyage_request_review', 'voyage_request_nonce' );
-	echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Status', 'nexs-voyage' ) . '</legend>';
-	foreach ( voyage_request_states() as $key => $label ) {
-		printf(
-			'<p><label><input type="radio" name="voyage_state" value="%s"%s> %s</label></p>',
-			esc_attr( $key ),
-			checked( $state, $key, false ),
-			esc_html( $label )
-		);
+
+	echo '<div class="v-rq-row"><label for="voyage-state">' . esc_html__( 'Status:', 'nexs-voyage' ) . '</label><select id="voyage-state" name="voyage_state" data-rq-state>';
+	foreach ( $states as $key => $label ) {
+		printf( '<option value="%s"%s>%s</option>', esc_attr( $key ), selected( $state, $key, false ), esc_html( $label ) );
 	}
-	echo '</fieldset>';
-	echo '<p class="description">' . esc_html__( 'Approving doesn’t email anyone: send the access yourself.', 'nexs-voyage' ) . '</p>';
+	echo '</select></div>';
+
+	echo '<div class="v-rq-row">' . esc_html__( 'Received:', 'nexs-voyage' ) . ' <strong>' . esc_html( voyage_request_when( $post, false ) ) . '</strong></div>';
+
+	printf( '<div class="v-rq-send" data-rq-send%s>', 'approved' === $state ? '' : ' hidden' );
 	printf(
-		'<p><a class="button" href="%s">%s</a></p>',
+		'<label class="v-rq-check"><input type="checkbox" name="voyage_send" value="1" data-rq-check%s> %s</label>',
+		checked( ! $sent, true, false ),
+		esc_html__( 'Email access to the visitor', 'nexs-voyage' )
+	);
+	printf( '<input type="text" class="widefat" name="voyage_subject" value="%s" aria-label="%s" maxlength="200">', esc_attr( $subject ), esc_attr__( 'Email subject', 'nexs-voyage' ) );
+	printf( '<textarea class="widefat" name="voyage_body" rows="7" aria-label="%s" maxlength="5000">%s</textarea>', esc_attr__( 'Email message', 'nexs-voyage' ), esc_textarea( $body ) );
+	if ( $sent ) {
+		/* translators: %s: date and time the access email went out. */
+		echo '<p class="description">' . esc_html( sprintf( __( 'Sent %s. Tick the box to send it again.', 'nexs-voyage' ), wp_date( 'M j, g:i a', $sent ) ) ) . '</p>';
+	} else {
+		echo '<p class="description">' . esc_html__( 'Replace [link] with the result before sending.', 'nexs-voyage' ) . '</p>';
+	}
+	echo '</div>';
+
+	printf(
+		'<div class="v-rq-row"><a href="%s">%s</a></div>',
 		esc_url( 'mailto:' . $email . '?subject=' . rawurlencode( 'Re: ' . get_post_meta( $post->ID, '_voyage_job', true ) . ' ' . get_post_meta( $post->ID, '_voyage_job_title', true ) ) ),
 		esc_html__( 'Reply by email', 'nexs-voyage' )
 	);
-	echo '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px">';
-	printf( '<a class="submitdelete deletion" style="color:#b32d2e" href="%s">%s</a>', esc_url( get_delete_post_link( $post->ID ) ), esc_html__( 'Move to Trash', 'nexs-voyage' ) );
-	submit_button( __( 'Save', 'nexs-voyage' ), 'primary', 'save', false );
+
+	$now = 'approved' === $state ? ( $sent ? 'approve' : 'approved' ) : $state;
+	echo '<div class="v-rq-foot">';
+	printf( '<a class="submitdelete deletion" href="%s">%s</a>', esc_url( get_delete_post_link( $post->ID ) ), esc_html__( 'Move to Trash', 'nexs-voyage' ) );
+	printf(
+		'<button type="submit" name="save" class="button button-primary" data-rq-save data-labels="%s">%s</button>',
+		esc_attr( wp_json_encode( $labels ) ),
+		esc_html( $labels[ $now ] )
+	);
 	echo '</div>';
 }
 
 add_action(
 	'save_post_voyage_request',
 	function ( $id ) {
-		if ( ! isset( $_POST['voyage_request_nonce'], $_POST['voyage_state'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['voyage_request_nonce'] ) ), 'voyage_request_review' ) || ! current_user_can( 'manage_options' ) ) {
+		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! isset( $_POST['voyage_request_nonce'], $_POST['voyage_state'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['voyage_request_nonce'] ) ), 'voyage_request_review' ) || ! current_user_can( 'manage_options' ) ) {
 			return;
 		}
 		$state = sanitize_key( wp_unslash( $_POST['voyage_state'] ) );
-		if ( isset( voyage_request_states()[ $state ] ) ) {
-			update_post_meta( $id, '_voyage_state', $state );
+		if ( ! isset( voyage_request_states()[ $state ] ) ) {
+			return;
 		}
+		update_post_meta( $id, '_voyage_state', $state );
+
+		// The access email is kept as typed, so a draft that wasn't sent is still there next time.
+		if ( isset( $_POST['voyage_subject'], $_POST['voyage_body'] ) ) {
+			update_post_meta( $id, '_voyage_access_subject', mb_substr( sanitize_text_field( wp_unslash( $_POST['voyage_subject'] ) ), 0, 200 ) );
+			update_post_meta( $id, '_voyage_access_body', mb_substr( sanitize_textarea_field( wp_unslash( $_POST['voyage_body'] ) ), 0, 5000 ) );
+		}
+		if ( 'approved' !== $state || empty( $_POST['voyage_send'] ) ) {
+			return;
+		}
+
+		$to      = (string) get_post_meta( $id, '_voyage_email', true );
+		$subject = (string) get_post_meta( $id, '_voyage_access_subject', true );
+		$body    = (string) get_post_meta( $id, '_voyage_access_body', true );
+		if ( ! is_email( $to ) || '' === trim( $subject ) || '' === trim( $body ) ) {
+			$result = 'empty';
+		} elseif ( false !== strpos( $body, '[link]' ) ) {
+			$result = 'link';
+		} else {
+			$ok = wp_mail( $to, $subject, $body, array( 'Reply-To: ' . voyage_requests_email() ) );
+			if ( $ok ) {
+				update_post_meta( $id, '_voyage_access_sent', time() );
+				delete_post_meta( $id, '_voyage_access_failed' );
+			} else {
+				update_post_meta( $id, '_voyage_access_failed', time() );
+			}
+			$result = $ok ? 'sent' : 'failed';
+		}
+		set_transient( 'voyage_rq_notice_' . get_current_user_id(), $result, MINUTE_IN_SECONDS );
+	}
+);
+
+// On a request: a warning when the email to you failed, and how the access email went.
+add_action(
+	'admin_notices',
+	function () {
+		$screen = get_current_screen();
+		if ( ! $screen || 'voyage_request' !== $screen->id || empty( $GLOBALS['post'] ) ) {
+			return;
+		}
+		$slot   = 'voyage_rq_notice_' . get_current_user_id();
+		$result = get_transient( $slot );
+		if ( false !== $result ) {
+			delete_transient( $slot );
+			$notes = array(
+				'sent'   => array( 'success', __( 'Approved, and the access email was sent.', 'nexs-voyage' ) ),
+				'failed' => array( 'error', __( 'Approved, but the access email couldn’t be sent. Set up SMTP, or reply by email yourself.', 'nexs-voyage' ) ),
+				'link'   => array( 'warning', __( 'Approved, but the access email wasn’t sent: replace [link] with the result first.', 'nexs-voyage' ) ),
+				'empty'  => array( 'warning', __( 'Approved, but the access email wasn’t sent: it needs a subject and a message.', 'nexs-voyage' ) ),
+			);
+			if ( isset( $notes[ $result ] ) ) {
+				printf( '<div class="notice notice-%s is-dismissible"><p>%s</p></div>', esc_attr( $notes[ $result ][0] ), esc_html( $notes[ $result ][1] ) );
+			}
+		}
+		if ( ! get_post_meta( $GLOBALS['post']->ID, '_voyage_mailed', true ) ) {
+			printf(
+				'<div class="notice notice-warning"><p><strong>%s</strong> %s</p></div>',
+				esc_html__( 'The notification email failed.', 'nexs-voyage' ),
+				esc_html__( 'This site couldn’t send mail, so new requests only show up here, and approved visitors won’t get an access email. Set up SMTP to fix both.', 'nexs-voyage' )
+			);
+		}
+	}
+);
+
+add_action(
+	'admin_enqueue_scripts',
+	function () {
+		$screen = get_current_screen();
+		if ( ! $screen || 'voyage_request' !== $screen->id ) {
+			return;
+		}
+		wp_enqueue_style( 'voyage-requests', get_template_directory_uri() . '/assets/css/admin-requests.css', array(), VOYAGE_VERSION );
+		wp_enqueue_script( 'voyage-requests', get_template_directory_uri() . '/assets/js/admin-requests.js', array(), VOYAGE_VERSION, true );
 	}
 );
 

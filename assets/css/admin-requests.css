@@ -1,5 +1,8 @@
 /* Voyage → Requests: one request (inc/requests.php). */
 
+/* The empty title area keeps a 20px margin, which pushed Request below Review. */
+#post-body-content { margin-bottom: 0; }
+
 /* Request */
 #voyage_request_details .inside,
 #voyage_request_activity .inside,
@@ -7,7 +10,6 @@
 .v-rq-ft { width: 100%; border-collapse: collapse; }
 .v-rq-ft th { text-align: left; font-weight: 600; color: #1d2327; padding: 12px 10px 12px 12px; width: 110px; vertical-align: top; }
 .v-rq-ft td { padding: 10px 12px 10px 0; }
-.v-rq-msg { background: #f6f7f7; border: 1px solid #dcdcde; border-left: 4px solid #2271b1; padding: 8px 12px; color: #1d2327; font-size: 14px; line-height: 1.5; }
 
 /* Activity */
 .v-rq-act { margin: 0; padding: 12px; list-style: none; display: flex; flex-direction: column; gap: 10px; }

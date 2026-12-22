@@ -551,7 +551,7 @@ function voyage_request_details_box( $post ) {
 		__( 'Email', 'nexs-voyage' )   => sprintf( '<a href="%s">%s</a>', esc_url( 'mailto:' . $email ), esc_html( $email ) ),
 		__( 'Job', 'nexs-voyage' )     => sprintf( '<a href="%s">%s</a> ', esc_url( home_url( '/#agents' ) ), esc_html( (string) get_post_meta( $post->ID, '_voyage_job', true ) ) ) . esc_html( (string) get_post_meta( $post->ID, '_voyage_job_title', true ) ),
 		__( 'Message', 'nexs-voyage' ) => '' !== $post->post_content
-			? '<div class="v-rq-msg">' . nl2br( esc_html( $post->post_content ) ) . '</div>'
+			? nl2br( esc_html( $post->post_content ) )
 			: '<em>' . esc_html__( 'No message', 'nexs-voyage' ) . '</em>',
 	);
 	echo '<table class="v-rq-ft" role="presentation"><tbody>';

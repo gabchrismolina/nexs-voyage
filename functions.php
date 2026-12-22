@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VOYAGE_VERSION', '2.42.2' );
+define( 'VOYAGE_VERSION', '2.43.0' );
 define( 'VOYAGE_CV_TEMPLATE', 'page-templates/cv.php' );
 define( 'VOYAGE_NEXS_AI_TEMPLATE', 'page-templates/nexs-ai.php' );
 define( 'VOYAGE_EHUB_TEMPLATE', 'page-templates/ereseller-hub.php' );
@@ -17,6 +17,7 @@ require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/favicon.php';
 require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/agentic.php';
+require get_template_directory() . '/inc/requests.php';
 
 /**
  * Theme supports and menus.

@@ -362,7 +362,7 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 
 /* Latest jobs under the graph. */
 .v-ag__jobs { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line); }
-.v-ag__job, .v-ag__empty { display: grid; grid-template-columns: 3.6em minmax(0, 1fr) 6.4em 5.6em 6.6em; gap: 12px; align-items: center; padding: 8px 2px; border-bottom: 1px solid var(--line); }
+.v-ag__job, .v-ag__empty { display: grid; grid-template-columns: 3.6em minmax(0, 1fr) 6.4em 5.6em 6.6em 9.4em; gap: 12px; align-items: center; padding: 8px 2px; border-bottom: 1px solid var(--line); }
 .v-ag__empty { display: block; }
 .v-ag__id { color: var(--muted); }
 .v-ag__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
@@ -384,9 +384,50 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-ag__steps { list-style: none; margin: 0 0 0 18px; padding: 0 0 0 14px; border-left: 1px dashed var(--line); }
 @media (prefers-reduced-motion: reduce) { .v-ag__caret { transition: none; } }
 @media (max-width: 600px) {
-  .v-ag__job { grid-template-columns: 3em minmax(0, 1fr) 5.6em; }
+  .v-ag__job { grid-template-columns: 3em minmax(0, 1fr) 5.6em auto; }
   .v-ag__agent, .v-ag__time { display: none; }
 }
+
+/* "Request access" on a finished job, and its dialog (template-parts/section-agents.php; shares the review dialog's .v-rv frame). */
+.v-ag__act { display: flex; justify-content: flex-end; min-width: 0; }
+.v-ag__req {
+  font: inherit; font-size: 11px; line-height: 1.2; padding: 3px 9px; border: 1px solid color-mix(in oklch, var(--accent) 45%, transparent);
+  border-radius: 6px; background: transparent; color: var(--accent-text); cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s;
+}
+.v-ag__req:hover { background: color-mix(in oklch, var(--accent) 14%, transparent); border-color: var(--accent); }
+.v-ag__req:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.v-ra .v-rv__card { width: min(100%, 520px); }
+.v-ra__job {
+  display: inline-flex; align-items: center; max-width: calc(100% - 56px); font-family: var(--font-mono); font-size: 11px; line-height: 1.4;
+  padding: 4px 10px; border-radius: 999px; border: 1px solid color-mix(in oklch, var(--accent) 40%, transparent); color: var(--accent-text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.v-ra__form, .v-ra__head { display: flex; flex-direction: column; gap: 20px; }
+.v-ra__head { gap: 8px; }
+.v-ra__sub { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+.v-ra__fields { display: flex; flex-direction: column; gap: 16px; margin: 0; }
+.v-ra__field { display: flex; flex-direction: column; gap: 7px; }
+.v-ra__label { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.v-ra__opt { opacity: .7; }
+.v-ra__in { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: 15px; line-height: 1.4; }
+textarea.v-ra__in { resize: vertical; }
+.v-ra__in::placeholder { color: var(--muted); opacity: .7; }
+.v-ra__in:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.v-ra__note {
+  margin: 0; padding: 12px 14px; border-radius: 10px; background: color-mix(in oklch, var(--accent) 9%, transparent);
+  border: 1px solid color-mix(in oklch, var(--accent) 28%, transparent); font-size: 13px; line-height: 1.55; color: var(--ink); text-wrap: pretty;
+}
+.v-ra__error { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ag-bad); }
+/* Left empty by people, filled by bots. */
+.v-ra__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.v-ra__actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; padding-top: 4px; }
+.v-ra__btn { padding: 11px 18px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.v-ra__btn:hover { background: var(--panel2); }
+.v-ra__btn--primary { padding: 11px 20px; border-color: var(--accent); background: var(--accent); color: var(--bg); font-weight: 600; }
+.v-ra__btn--primary:hover { background: var(--accent); filter: brightness(1.08); }
+.v-ra__btn[disabled] { opacity: .6; cursor: progress; }
+.v-ra__sent { display: flex; flex-direction: column; gap: 14px; padding: 6px 0 4px; }
+.v-ra [hidden] { display: none; }
 
 /* ── stack ticker ───────────────────────────────────────────────────── */
 .v-marquee {

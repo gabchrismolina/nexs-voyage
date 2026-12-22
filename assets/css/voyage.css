@@ -213,8 +213,8 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 
 /* ── live agent graph in the Agents section (inc/agentic.php, assets/js/agentic.js) ── */
 /* Agent colours, as in the nexs-agentic dashboard; darker in Mecha so they read on light panels. */
-:root { --ag-lead: #b69cff; --ag-res: #7db0ff; --ag-dev: #ff8479; --ag-test: #55d6a0; --ag-bad: #ff6b5e; }
-:root[data-theme="mecha"] { --ag-lead: #6a4fd0; --ag-res: #2d68cc; --ag-dev: #c4473b; --ag-test: #1d8a5c; --ag-bad: #c62f22; }
+:root { --ag-lead: #b69cff; --ag-res: #7db0ff; --ag-des: #f08fd0; --ag-dev: #ff8479; --ag-test: #55d6a0; --ag-bad: #ff6b5e; }
+:root[data-theme="mecha"] { --ag-lead: #6a4fd0; --ag-res: #2d68cc; --ag-des: #b0307e; --ag-dev: #c4473b; --ag-test: #1d8a5c; --ag-bad: #c62f22; }
 
 /* The Agents section: one card, the graph centred in it at up to its drawn width. */
 .v-agents { min-width: 0; padding: clamp(22px, 3vw, 40px); border: 1px solid var(--line); border-radius: 24px; background: var(--panel); display: flex; flex-direction: column; gap: 22px; position: relative; overflow: hidden; }
@@ -316,7 +316,7 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 @keyframes v-ag-ping { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 
 /* Agent status under the graph: each agent's worker and the LLM behind it. */
-.v-ag__lanes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; transition: opacity .4s; }
+.v-ag__lanes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; transition: opacity .4s; }
 .v-ag__lane {
   --c: var(--accent); min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; line-height: 17px;
   background: color-mix(in oklch, var(--panel) 86%, transparent); border: 1px solid var(--line); border-top: 2px solid var(--c); border-radius: 8px;
@@ -342,19 +342,20 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-ag__meter.is-high > i { background: var(--ag-bad); }
 @media (max-width: 700px) { .v-ag__lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .v-ag__lanes { grid-template-columns: minmax(0, 1fr); } }
-/* With room, the cards sit beside the graph, as in the dashboard: researcher and developer
-   on the left, lead and tester on the right, the side their boxes are drawn on. Their tops
-   line up with the top of the graph. */
+/* With room, the cards sit beside the graph, as in the dashboard: lead, designer and
+   developer on the left, researcher and tester on the right. Their tops line up with the
+   top of the graph. */
 .v-agents { container-type: inline-size; }
 @container (min-width: 1180px) {
   .v-agents .v-ag { max-width: 1340px; display: grid; grid-template-columns: 212px minmax(0, 1fr) 212px; column-gap: 24px; row-gap: 12px; align-items: start; }
   .v-ag__head { grid-column: 1 / -1; grid-row: 1; }
   .v-ag__stage { grid-column: 2; grid-row: 2; }
-  .v-ag__lanes { grid-column: 1 / -1; grid-row: 2; grid-template-columns: subgrid; grid-template-rows: auto auto; gap: 12px 24px; align-content: start; pointer-events: none; }
+  .v-ag__lanes { grid-column: 1 / -1; grid-row: 2; grid-template-columns: subgrid; grid-template-rows: auto auto auto; gap: 12px 24px; align-content: start; pointer-events: none; }
   .v-ag__lane { pointer-events: auto; }
-  .v-ag__lane.is-researcher { grid-column: 1; grid-row: 1; }
-  .v-ag__lane.is-developer { grid-column: 1; grid-row: 2; }
-  .v-ag__lane.is-lead { grid-column: 3; grid-row: 1; }
+  .v-ag__lane.is-lead { grid-column: 1; grid-row: 1; }
+  .v-ag__lane.is-designer { grid-column: 1; grid-row: 2; }
+  .v-ag__lane.is-developer { grid-column: 1; grid-row: 3; }
+  .v-ag__lane.is-researcher { grid-column: 3; grid-row: 1; }
   .v-ag__lane.is-tester { grid-column: 3; grid-row: 2; }
   .v-ag__jobs { grid-column: 1 / -1; grid-row: 3; }
 }

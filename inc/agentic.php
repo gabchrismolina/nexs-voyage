@@ -35,6 +35,7 @@ function voyage_agents() {
 	return array(
 		'lead'       => 'Lead',
 		'researcher' => 'Researcher',
+		'designer'   => 'Designer',
 		'developer'  => 'Developer',
 		'tester'     => 'Tester',
 	);

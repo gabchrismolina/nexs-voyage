@@ -30,12 +30,14 @@
 	var motion = document.body.classList.contains( 'voyage-motion' ) && ! reduced;
 	var W = 880, H = 456, NS = 'http://www.w3.org/2000/svg', JOBS_SHOWN = 5;
 
-	var ORDER = [ 'lead', 'researcher', 'developer', 'tester' ];
+	var ORDER = [ 'lead', 'researcher', 'designer', 'developer', 'tester' ];
+	// The lead sits top right; the four workers along the bottom, 150 wide.
 	var AGENTS = {
-		lead: { name: 'Lead', c: '--ag-lead', x: 650, y: 58, cli: 'Claude Code' },
-		researcher: { name: 'Researcher', c: '--ag-res', x: 60, y: 300, cli: 'Claude Code' },
-		developer: { name: 'Developer', c: '--ag-dev', x: 355, y: 300, cli: 'Claude Code' },
-		tester: { name: 'Tester', c: '--ag-test', x: 650, y: 300, cli: 'Codex' }
+		lead: { name: 'Lead', c: '--ag-lead', x: 650, y: 58, w: 170, cli: 'Claude Code' },
+		researcher: { name: 'Researcher', c: '--ag-res', x: 26, y: 300, w: 150, cli: 'Claude Code' },
+		designer: { name: 'Designer', c: '--ag-des', x: 252, y: 300, w: 150, cli: 'Claude Code' },
+		developer: { name: 'Developer', c: '--ag-dev', x: 478, y: 300, w: 150, cli: 'Claude Code' },
+		tester: { name: 'Tester', c: '--ag-test', x: 704, y: 300, w: 150, cli: 'Codex' }
 	};
 	// The LLM each CLI runs on, through the owner's subscription.
 	var LLM = { 'Claude Code': 'Claude', Codex: 'ChatGPT' };
@@ -57,17 +59,21 @@
 			on: function ( st ) { return consOn( st.lead ); }, pk: function ( st ) { return consPk( st.lead ); } },
 		{ label: 'Lead back to Redis: steps queued for the agents', c: '--ag-lead', d: 'M650 112 H482', draw: 'M650 112 H486', delays: [ '-0.5s', '-1.5s' ],
 			on: function ( st ) { return st.lead === 'working'; }, pk: function ( st ) { return outPk( st.lead ); } },
-		{ label: 'Redis to Researcher: the researcher queue', c: '--ag-res', d: 'M440 184 V240 H145 V299', draw: 'M440 240 H145 V295', delays: [ '0s', '-1s' ],
+		{ label: 'Redis to Researcher: the researcher queue', c: '--ag-res', d: 'M440 184 V240 H101 V299', draw: 'M440 240 H101 V295', delays: [ '0s', '-1s' ],
 			on: function ( st ) { return consOn( st.researcher ); }, pk: function ( st ) { return consPk( st.researcher ); } },
-		{ label: 'Redis to Developer: the developer queue', c: '--ag-dev', d: 'M440 184 V299', draw: 'M440 240 V295', delays: [ '-0.4s', '-1.4s' ],
+		{ label: 'Redis to Designer: the designer queue', c: '--ag-des', d: 'M440 184 V240 H327 V299', draw: 'M440 240 H327 V295', delays: [ '-0.6s', '-1.6s' ],
+			on: function ( st ) { return consOn( st.designer ); }, pk: function ( st ) { return consPk( st.designer ); } },
+		{ label: 'Redis to Developer: the developer queue', c: '--ag-dev', d: 'M440 184 V240 H553 V299', draw: 'M440 240 H553 V295', delays: [ '-0.4s', '-1.4s' ],
 			on: function ( st ) { return consOn( st.developer ); }, pk: function ( st ) { return consPk( st.developer ); } },
-		{ label: 'Redis to Tester: the tester queue', c: '--ag-test', d: 'M440 184 V240 H735 V299', draw: 'M440 240 H735 V295', delays: [ '-0.2s', '-1.2s' ],
+		{ label: 'Redis to Tester: the tester queue', c: '--ag-test', d: 'M440 184 V240 H779 V299', draw: 'M440 240 H779 V295', delays: [ '-0.2s', '-1.2s' ],
 			on: function ( st ) { return consOn( st.tester ); }, pk: function ( st ) { return consPk( st.tester ); } },
-		{ label: 'Researcher to Developer through research/', c: '--ag-res', d: 'M230 342 H354', draw: 'M230 342 H350', delays: [ '0s', '-1s' ],
+		{ label: 'Researcher to Designer through research/', c: '--ag-res', d: 'M176 342 H252', draw: 'M176 342 H248', delays: [ '0s', '-1s' ],
 			on: function ( st ) { return st.researcher === 'working'; }, pk: function ( st ) { return outPk( st.researcher ); } },
-		{ label: 'Developer to Tester through projects/', c: '--ag-dev', d: 'M525 328 H649', draw: 'M525 328 H645', delays: [ '-0.5s', '-1.5s' ],
+		{ label: 'Designer to Developer through design/', c: '--ag-des', d: 'M402 342 H478', draw: 'M402 342 H474', delays: [ '-0.3s', '-1.3s' ],
+			on: function ( st ) { return st.designer === 'working'; }, pk: function ( st ) { return outPk( st.designer ); } },
+		{ label: 'Developer to Tester through projects/', c: '--ag-dev', d: 'M628 338 H704', draw: 'M628 338 H700', delays: [ '-0.5s', '-1.5s' ],
 			on: function ( st ) { return st.developer === 'working'; }, pk: function ( st ) { return outPk( st.developer ); } },
-		{ label: 'Tester back to Developer through qa/', c: '--ag-test', d: 'M650 356 H527', draw: 'M650 356 H530', delays: [ '-0.3s', '-1.3s' ],
+		{ label: 'Tester back to Developer through qa/', c: '--ag-test', d: 'M704 360 H628', draw: 'M704 360 H632', delays: [ '-0.3s', '-1.3s' ],
 			on: function ( st ) { return st.tester === 'working'; }, pk: function ( st ) { return outPk( st.tester ); } }
 	];
 
@@ -172,8 +178,8 @@
 	el( 'b', '', redis, 'Redis' );
 	el( 'span', 'v-ag__sub', redis, 'BullMQ' );
 
-	function hud( x, y, h, c ) {
-		var e = place( el( 'div', 'v-ag__br v-ag__hud', graph ), x, y, 170, h );
+	function hud( x, y, h, c, w ) {
+		var e = place( el( 'div', 'v-ag__br v-ag__hud', graph ), x, y, w || 170, h );
 		e.style.setProperty( '--c', 'var(' + c + ')' );
 		return el( 'span', '', e );
 	}
@@ -184,7 +190,7 @@
 
 	ORDER.forEach( function ( id ) {
 		var a = AGENTS[ id ];
-		var body = hud( a.x, a.y, 84, a.c );
+		var body = hud( a.x, a.y, 84, a.c, a.w );
 		a.box = body.parentNode;
 		el( 'b', 'v-ag__name', body, a.name );
 		a.stateLine = el( 'span', 'v-ag__state', body );
@@ -193,9 +199,10 @@
 		el( 'span', 'v-ag__sub', body, 'agent.' + id );
 	} );
 
-	label( 'research/', 254, 314, 76 );
-	label( 'projects/', 549, 300, 76 );
-	label( 'qa/', 571, 368, 32 );
+	label( 'research/', 176, 314, 76 );
+	label( 'design/', 402, 314, 76 );
+	label( 'projects/', 628, 314, 76 );
+	label( 'qa/', 650, 366, 32 );
 	label( 'enqueue', 260, 72, 64 );
 	label( 'agent.lead', 508, 62, 110 );
 	label( 'assigns jobs', 500, 120, 130 );

@@ -172,6 +172,14 @@ function voyage_default_content() {
 		// The first role gets the glowing "current" dot. points: bullet list; skills: optional chips under a divider.
 		'experience'     => array(
 			array(
+				'dates'  => 'Jul 2026 — Present',
+				'role'   => 'Founder',
+				'org'    => 'Nexs IT Solutions · Davao, Philippines',
+				'points' => array(
+					'Nexs IT Solutions is a Philippine-based IT service provider specializing in web development and customized digital solutions. We help businesses streamline operations, enhance their digital presence, and achieve sustainable growth through reliable, scalable, and innovative technology solutions.',
+				),
+			),
+			array(
 				'dates'  => 'Aug 2024 — Dec 2026',
 				'role'   => 'Software Engineer',
 				'org'    => 'Pronexis · United States',
@@ -1745,7 +1753,7 @@ function voyage_default_content() {
 		// from the Customizer; the website below is the CV's own.
 		'cv'             => array(
 			'name'     => 'Gabriel Christopher Molina',
-			'headline' => 'AI Senior Software Engineer · PHP, Laravel, AI Workflow Automation, Magento and WordPress',
+			'headline' => 'AI Senior Software Engineer | AI Workflow Automation, Telephony | Laravel, NodeJS, TypeScript, ReactJS | WordPress and Magento',
 			'photo'    => 'assets/images/cv/gabriel-molina-v2.png',
 			'website'  => 'https://nexsorigin.com',
 			// Downloadable PDF of this CV, built from the CV page by bin/build-cv-pdf.sh; rebuild it after changing the CV.

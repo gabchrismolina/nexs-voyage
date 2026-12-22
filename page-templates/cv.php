@@ -129,10 +129,10 @@ if ( $voyage_location ) {
 				</aside>
 
 				<?php if ( $voyage_first ) : ?>
-					<svg class="v-cvx__banner v-cvx__banner--top" aria-hidden="true" width="553" height="186" viewBox="0 0 553 186">
-						<polygon points="0,0 76,126 0,186" class="v-cvx__light"></polygon>
-						<polygon points="553,0 480,126 553,186" class="v-cvx__light"></polygon>
-						<polygon points="0,0 553,0 480,126 76,126" class="v-cvx__dark"></polygon>
+					<svg class="v-cvx__banner v-cvx__banner--top" aria-hidden="true" width="553" height="204" viewBox="0 0 553 204">
+						<polygon points="0,0 76,144 0,204" class="v-cvx__light"></polygon>
+						<polygon points="553,0 480,144 553,204" class="v-cvx__light"></polygon>
+						<polygon points="0,0 553,0 480,144 76,144" class="v-cvx__dark"></polygon>
 					</svg>
 					<header class="v-cvx__header">
 						<h1><?php echo esc_html( $voyage_name ); ?></h1>

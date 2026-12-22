@@ -1,6 +1,6 @@
 <?php
 /**
- * Access requests: "Request access" on a finished job in the Agents section.
+ * Access requests: "Download" on a finished job in the Agents section.
  *
  * The visitor's form (template-parts/section-agents.php, assets/js/agentic.js) posts to
  * /nexs-agentic/v1/access-request. Each request is kept as a private "voyage_request" post,
@@ -331,7 +331,7 @@ function voyage_settings_page() {
 					<th scope="row"><label for="voyage_requests_email"><?php esc_html_e( 'Send requests to', 'nexs-voyage' ); ?></label></th>
 					<td>
 						<input type="email" class="regular-text" id="voyage_requests_email" name="voyage_requests_email" value="<?php echo esc_attr( get_option( 'voyage_requests_email', '' ) ); ?>" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>">
-						<p class="description"><?php esc_html_e( 'Each "Request access" from the Agents section is emailed here. Leave it empty to use the site admin email.', 'nexs-voyage' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Each download request from the Agents section is emailed here. Leave it empty to use the site admin email.', 'nexs-voyage' ); ?></p>
 					</td>
 				</tr>
 			</table>

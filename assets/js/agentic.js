@@ -243,7 +243,7 @@
 	var jobs = el( 'ol', 'v-ag__jobs', box );
 	jobs.setAttribute( 'aria-label', 'Latest agent jobs' );
 
-	/* ── "Request access" on a finished job (dialog in template-parts/section-agents.php) ── */
+	/* ── "Download" on a finished job (dialog in template-parts/section-agents.php) ── */
 
 	var ra = document.querySelector( '[data-access-dialog]' );
 	if ( ra && ra.showModal ) {
@@ -412,12 +412,12 @@
 		// A finished request (not one of its worker steps) can be asked for: the dialog below sends it.
 		var act = el( 'span', 'v-ag__act', row );
 		if ( state === 'done' && j.id && ! j.parentId ) {
-			var req = el( 'button', 'v-ag__req', act, 'Request access' );
+			var req = el( 'button', 'v-ag__req', act, 'Download' );
 			req.type = 'button';
 			req.setAttribute( 'data-req-job', String( j.id ) );
 			req.setAttribute( 'data-req-label', '#' + j.id );
 			req.setAttribute( 'data-req-title', j.title );
-			req.setAttribute( 'aria-label', 'Request access: ' + j.title );
+			req.setAttribute( 'aria-label', 'Download: ' + j.title );
 		}
 		return { row: row, title: t };
 	}

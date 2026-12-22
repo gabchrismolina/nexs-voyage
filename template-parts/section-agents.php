@@ -35,11 +35,11 @@ $voyage_agents_file = voyage_agents_file();
 		</div>
 	</div>
 
-	<?php // "Request access" on a finished job: filled and opened by agentic.js, sent to voyage_access_request(). ?>
+	<?php // "Download" on a finished job: filled and opened by agentic.js, sent to voyage_access_request(). ?>
 	<dialog class="v-rv v-ra" data-access-dialog aria-labelledby="voyage-ra-title"
 		data-access-url="<?php echo esc_url( rest_url( 'nexs-agentic/v1/access-request' ) ); ?>"
 		<?php /* translators: 1: the visitor's first name, 2: the job's title. */ ?>
-		data-thanks="<?php echo esc_attr__( 'Thanks, %1$s. Your request for access to “%2$s” is in. Once it’s approved, access will be sent to the email you submitted.', 'nexs-voyage' ); ?>"
+		data-thanks="<?php echo esc_attr__( 'Thanks, %1$s. Your request to download “%2$s” is in. Once it’s approved, a download link will be sent to the email you submitted.', 'nexs-voyage' ); ?>"
 		data-error="<?php esc_attr_e( 'The request couldn’t be sent. Please try again in a moment.', 'nexs-voyage' ); ?>">
 		<article class="v-rv__card">
 			<div class="v-rv__top">
@@ -48,7 +48,7 @@ $voyage_agents_file = voyage_agents_file();
 			</div>
 			<div class="v-ra__form" data-ra="form">
 				<div class="v-ra__head">
-					<h3 class="v-rv__title" id="voyage-ra-title"><?php esc_html_e( 'Request access', 'nexs-voyage' ); ?></h3>
+					<h3 class="v-rv__title" id="voyage-ra-title"><?php esc_html_e( 'Download', 'nexs-voyage' ); ?></h3>
 					<p class="v-ra__sub" data-ra="title"></p>
 				</div>
 				<form class="v-ra__fields" data-access-form>
@@ -56,11 +56,11 @@ $voyage_agents_file = voyage_agents_file();
 					<label class="v-ra__field"><span class="v-ra__label"><?php esc_html_e( 'Email', 'nexs-voyage' ); ?></span><input class="v-ra__in" type="email" name="email" required maxlength="190" autocomplete="email" placeholder="you@company.com"></label>
 					<label class="v-ra__field"><span class="v-ra__label"><?php esc_html_e( 'Message', 'nexs-voyage' ); ?> <span class="v-ra__opt"><?php esc_html_e( '(optional)', 'nexs-voyage' ); ?></span></span><textarea class="v-ra__in" name="message" rows="4" maxlength="2000" placeholder="<?php esc_attr_e( 'What would you like to see, and why?', 'nexs-voyage' ); ?>"></textarea></label>
 					<p class="v-ra__hp" aria-hidden="true"><label><?php esc_html_e( 'Website', 'nexs-voyage' ); ?> <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
-					<p class="v-ra__note"><?php esc_html_e( 'Requests are reviewed manually. Once approved, access will be sent to the email address you submit here.', 'nexs-voyage' ); ?></p>
+					<p class="v-ra__note"><?php esc_html_e( 'Downloading this project requires approval. Once approved, a download link will be sent to the email address you submit here.', 'nexs-voyage' ); ?></p>
 					<p class="v-ra__error" data-ra="error" role="alert" hidden></p>
 					<div class="v-ra__actions">
 						<button type="button" class="v-ra__btn" data-access-close><?php esc_html_e( 'Cancel', 'nexs-voyage' ); ?></button>
-						<button type="submit" class="v-ra__btn v-ra__btn--primary"><?php esc_html_e( 'Send request', 'nexs-voyage' ); ?></button>
+						<button type="submit" class="v-ra__btn v-ra__btn--primary"><?php esc_html_e( 'Request download', 'nexs-voyage' ); ?></button>
 					</div>
 				</form>
 			</div>

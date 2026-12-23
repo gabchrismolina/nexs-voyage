@@ -135,6 +135,14 @@ function voyage_default_content() {
 					'landing' => 'login_authenticator',
 					'url'     => 'https://nexsorigin.com/nexs-login-authenticator-wordpress-plugin/',
 				),
+				array(
+					'id'      => 52,
+					'agent'   => 'lead',
+					'kind'    => 'WordPress plugin',
+					'title'   => 'Nexs - Donations',
+					'landing' => 'donations',
+					'url'     => 'https://nexsorigin.com/nexs-donations-wordpress-plugin/',
+				),
 			),
 		),
 
@@ -1887,7 +1895,6 @@ function voyage_default_content() {
 		),
 
 		// Landing page for the Nexs – Donations plugin (page template "Donations landing"), same shape as login_authenticator.
-		// hero.download_url is '' (renders '#') until the plugin zip is published.
 		'donations'      => array(
 			'title'        => 'Nexs – Donations',
 			'mail_subject' => 'Nexs – Donations',
@@ -1903,10 +1910,10 @@ function voyage_default_content() {
 				'lede'         => 'Take donations on your WordPress site. Paste your PayPal.Me link, upload your GCash and Maya QR codes, and set it all up from one menu in the admin.',
 				'get'          => 'Get the plugin',
 				'download'     => 'Download it here',
-				'download_url' => '',
+				'download_url' => 'https://nexsorigin.com/wp-content/uploads/nexs-agentic/projects/nexs-donations.zip',
 				'secondary'    => 'See the screens',
-				'image'        => 'assets/images/donations/settings-paypal.png',
-				'image_alt'    => 'The Nexs - Donations settings page',
+				'image'        => 'assets/images/donations/dialog-gcash.png',
+				'image_alt'    => 'The donation dialog with a GCash QR code',
 				'image_wide'   => true,
 			),
 			'features'     => array(
@@ -1932,16 +1939,16 @@ function voyage_default_content() {
 			),
 			'inside'       => array(
 				'eyebrow'    => '03 - inside',
-				'title'      => 'From settings to donation form',
-				'intro'      => 'The settings page for you, and the form your donors see.',
+				'title'      => 'From donation dialog to settings',
+				'intro'      => 'What your donors see, and the settings page behind it.',
 				'tabs_label' => 'Plugin screens',
 				'tabs'       => array(
+					array( 'title' => 'In a dialog: GCash', 'text' => 'The GCash QR code, the account name and the reference number field.', 'url' => 'yoursite.com · Donate dialog', 'image' => 'assets/images/donations/dialog-gcash.png' ),
+					array( 'title' => 'In a dialog: methods', 'text' => 'The same form in a dialog, with a list of payment methods.', 'url' => 'yoursite.com · Donate dialog', 'image' => 'assets/images/donations/dialog-methods.png' ),
 					array( 'title' => 'Settings: PayPal.Me', 'text' => 'Paste your PayPal.Me link, set the button label and choose how donations are checked.', 'url' => 'yoursite.com/wp-admin · Nexs Donations · Settings', 'image' => 'assets/images/donations/settings-paypal.png' ),
 					array( 'title' => 'Settings: GCash and Maya', 'text' => 'Upload the QR code, add the account name and number, and set the amounts.', 'url' => 'yoursite.com/wp-admin · Nexs Donations · Settings', 'image' => 'assets/images/donations/settings-gcash.png' ),
 					array( 'title' => 'Donation form: GCash', 'text' => 'Donors pick a method and an amount, scan the QR code and enter the reference number.', 'url' => 'yoursite.com · Donate', 'image' => 'assets/images/donations/form-gcash.png', 'narrow' => true ),
 					array( 'title' => 'Donation form: PayPal.Me', 'text' => 'PayPal.Me opens in a new tab with the amount filled in, then the donor pastes the transaction ID.', 'url' => 'yoursite.com · Donate', 'image' => 'assets/images/donations/form-paypal.png', 'narrow' => true ),
-					array( 'title' => 'In a dialog: methods', 'text' => 'The same form in a dialog, with a list of payment methods.', 'url' => 'yoursite.com · Donate dialog', 'image' => 'assets/images/donations/dialog-methods.png' ),
-					array( 'title' => 'In a dialog: GCash', 'text' => 'The GCash QR code, the account name and the reference number field.', 'url' => 'yoursite.com · Donate dialog', 'image' => 'assets/images/donations/dialog-gcash.png' ),
 				),
 			),
 			// The download button reuses hero.download / hero.download_url.

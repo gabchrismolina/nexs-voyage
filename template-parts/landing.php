@@ -192,7 +192,7 @@ if ( ! empty( $voyage_hero['download'] ) ) {
 					</div>
 				<?php elseif ( ! empty( $voyage_hero['image'] ) ) : ?>
 					<div class="lp-hero__demo">
-						<div class="lp-card lp-hero__shot">
+						<div class="lp-card lp-hero__shot<?php echo empty( $voyage_hero['image_wide'] ) ? '' : ' lp-hero__shot--wide'; ?>">
 							<img class="lp-shot" src="<?php echo esc_url( voyage_image_url( $voyage_hero['image'] ) ); ?>" alt="<?php echo esc_attr( $voyage_hero['image_alt'] ?? '' ); ?>" decoding="async">
 						</div>
 					</div>

@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Get one block of front-page content.
  *
- * @param string $key nav|hero|stack|sections|project_filters|expertise|experience|projects|reviews|cv|nexs_ai|ereseller_hub|login_authenticator.
+ * @param string $key nav|hero|stack|sections|project_filters|expertise|experience|projects|reviews|completed_jobs|cv|nexs_ai|ereseller_hub|login_authenticator.
  * @return array
  */
 function voyage_content( $key ) {
@@ -104,6 +104,38 @@ function voyage_default_content() {
 				'eyebrow' => '06 - reviews',
 				'title'   => 'What clients & teams say',
 				'intro'   => 'Feedback from the clients and teams I’ve shipped with.',
+			),
+		),
+
+		// Completed jobs, under the Agents card (not a numbered section, no nav entry). Filtered with project_filters
+		// by 'kind'. landing (+ landing_slug): the card links to the published page using that template.
+		'completed_jobs' => array(
+			'label' => 'completed jobs',
+			'title' => 'Finished and shipped',
+			'intro' => 'Jobs the agents have completed, each with its landing page.',
+			'link'  => 'View landing page →',
+			'items' => array(
+				array(
+					'kind'         => 'WordPress plugin',
+					'title'        => 'AI-Powered Appointment Booking Chatbot',
+					'desc'         => 'An AI booking assistant for any WordPress site. Visitors chat, get answers from a knowledge base and book appointments.',
+					'landing'      => 'page-templates/nexs-ai.php',
+					'landing_slug' => 'nexs-ai-appointment-booking-chatbot',
+				),
+				array(
+					'kind'         => 'WordPress plugin',
+					'title'        => 'EReseller Hub',
+					'desc'         => 'A complete store for WordPress, with checkout, orders, payments and shipping, that also publishes products to eBay.',
+					'landing'      => 'page-templates/ereseller-hub.php',
+					'landing_slug' => 'ereseller-hub',
+				),
+				array(
+					'kind'         => 'WordPress plugin',
+					'title'        => 'Nexs - Login Authenticator',
+					'desc'         => 'Two-step login for every WordPress login form. Users enter a code from their authenticator app after their password.',
+					'landing'      => 'page-templates/login-authenticator.php',
+					'landing_slug' => 'login-authenticator',
+				),
 			),
 		),
 
@@ -1749,7 +1781,7 @@ function voyage_default_content() {
 		),
 
 		// Landing page for the Nexs – Login Authenticator plugin (page template "Login Authenticator landing").
-		// Same shape as nexs_ai, with a screenshot in the hero ('image') and no stack or price section. Its main button
+		// Same shape as nexs_ai, with a screenshot in the hero ('image'; image_wide: a 560px card for a landscape one) and no stack or price section. Its main button
 		// is "Download it here" (hero.download), linking to hero.download_url; '#' until that is set.
 		'login_authenticator' => array(
 			'title'        => 'Nexs – Login Authenticator',
@@ -1767,8 +1799,9 @@ function voyage_default_content() {
 				'download'     => 'Download it here',
 				'download_url' => '',
 				'secondary'    => 'See the screens',
-				'image'        => 'assets/images/authenticator/login-code.png',
-				'image_alt'    => 'The login code step: a 6-digit code field and a Verify and continue button',
+				'image'        => 'assets/images/authenticator/setup.png',
+				'image_alt'    => 'The setup screen: a QR code, a setup key with a copy button and a 6-digit code field',
+				'image_wide'   => true,
 			),
 			'features'     => array(
 				'eyebrow' => '01 - features',
@@ -1810,7 +1843,6 @@ function voyage_default_content() {
 			'contact'      => array(
 				'eyebrow'    => '04 - contact',
 				'title'      => 'Want it on {your site?}',
-				'text'       => 'Tell me about your site and who logs in. I will show you how the plugin would fit.',
 				'card_label' => 'what you get',
 				'points'     => array(
 					array( 'icon' => 'lock', 'title' => 'A code on every login', 'text' => 'Everyone enters a code after the password.' ),

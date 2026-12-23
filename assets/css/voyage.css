@@ -383,6 +383,20 @@ img, video, canvas, svg, iframe { max-width: 100%; }
 .v-ag__steps-n { color: var(--muted); }
 .v-ag__steps { list-style: none; margin: 0 0 0 18px; padding: 0 0 0 14px; border-left: 1px dashed var(--line); }
 @media (prefers-reduced-motion: reduce) { .v-ag__caret { transition: none; } }
+/* Completed jobs under the Agents card (template-parts/section-agents.php): not a numbered section; filters and grid as in Projects. */
+.v-cj { margin-top: 56px; }
+.v-cj__head { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; align-items: flex-end; margin-bottom: 24px; }
+.v-cj__titles { display: flex; flex-direction: column; gap: 10px; }
+.v-cj__title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 2.8vw, 32px); line-height: 1.1; letter-spacing: -0.02em; }
+.v-filters.v-cj__filters { margin: 0 0 24px; }
+.v-cj__card { min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
+.v-cj__card[hidden] { display: none; }
+.v-cj__kind { align-self: flex-start; font-family: var(--font-mono); font-size: 11px; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 500; }
+.v-cj__name { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 21px; line-height: 1.15; letter-spacing: -0.02em; }
+.v-cj__desc { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.v-cj__link { margin-top: auto; padding-top: 6px; align-self: flex-start; font-family: var(--font-mono); font-size: 12px; color: var(--accent-text); text-decoration: none; }
+.v-cj__link:hover { text-decoration: underline; }
+
 @media (max-width: 600px) {
   .v-ag__job { grid-template-columns: 3em minmax(0, 1fr) 5.6em; }
   .v-ag__agent, .v-ag__time { display: none; }

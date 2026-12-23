@@ -125,6 +125,8 @@ body.v-lp-body { margin: 0; background: var(--bg); color: var(--ink); font-famil
 .lp-chat { width: 100%; max-width: 440px; padding: 18px; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .6); }
 /* A screenshot in the hero, in place of the chat (login_authenticator). */
 .lp-hero__shot { width: 100%; max-width: 400px; padding: 14px; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .6); }
+.lp-hero__shot--wide { max-width: 560px; }
+.lp-hero__shot .lp-shot { background: #f0f0f1; }
 .lp-shot { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel2); }
 .lp-chat__bar { display: flex; align-items: center; gap: 10px; padding: 2px 4px 14px; border-bottom: 1px solid var(--line); }
 .lp-chat__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }

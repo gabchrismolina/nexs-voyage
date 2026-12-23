@@ -12,6 +12,28 @@ if ( ! voyage_agents_enabled() ) {
 
 $voyage_head        = voyage_content( 'sections' )['agents'];
 $voyage_agents_file = voyage_agents_file();
+
+// Completed jobs under the card, filtered like Projects: each filter that matches a job, with its count.
+$voyage_done       = (array) voyage_content( 'completed_jobs' );
+$voyage_done_items = array_values( array_filter( (array) ( $voyage_done['items'] ?? array() ), static fn( $j ) => ! empty( $j['title'] ) ) );
+$voyage_done_tags  = array_fill( 0, count( $voyage_done_items ), array() );
+$voyage_done_bar   = array();
+foreach ( (array) voyage_content( 'project_filters' ) as $voyage_filter ) {
+	if ( empty( $voyage_filter['key'] ) || empty( $voyage_filter['label'] ) ) {
+		continue;
+	}
+	$voyage_key   = sanitize_html_class( $voyage_filter['key'] );
+	$voyage_count = 0;
+	foreach ( $voyage_done_items as $voyage_n => $voyage_job ) {
+		if ( empty( $voyage_filter['kinds'] ) || in_array( $voyage_job['kind'] ?? '', (array) $voyage_filter['kinds'], true ) ) {
+			$voyage_done_tags[ $voyage_n ][] = $voyage_key;
+			++$voyage_count;
+		}
+	}
+	if ( $voyage_count ) {
+		$voyage_done_bar[] = array( 'key' => $voyage_key, 'label' => $voyage_filter['label'], 'count' => $voyage_count );
+	}
+}
 ?>
 <section id="agents" class="v-section v-section--agents" data-screen-label="Agents">
 	<div class="v-head">
@@ -34,4 +56,50 @@ $voyage_agents_file = voyage_agents_file();
 			<noscript><p class="v-ag__fallback"><?php esc_html_e( 'nexs/agentic · the live agent graph runs on JavaScript.', 'nexs-voyage' ); ?></p></noscript>
 		</div>
 	</div>
+
+	<?php if ( $voyage_done_items ) : ?>
+		<?php // Not a numbered section and not in the nav. The filter buttons reuse the Projects ones (assets/js/voyage.js). ?>
+		<div class="v-cj" id="completed-jobs">
+			<div class="v-cj__head">
+				<div class="v-cj__titles">
+					<?php if ( ! empty( $voyage_done['label'] ) ) : ?>
+						<div class="v-eyebrow"><?php echo esc_html( $voyage_done['label'] ); ?></div>
+					<?php endif; ?>
+					<?php if ( ! empty( $voyage_done['title'] ) ) : ?>
+						<h3 class="v-cj__title"><?php echo esc_html( $voyage_done['title'] ); ?></h3>
+					<?php endif; ?>
+				</div>
+				<?php if ( ! empty( $voyage_done['intro'] ) ) : ?>
+					<p class="v-head__intro"><?php echo esc_html( $voyage_done['intro'] ); ?></p>
+				<?php endif; ?>
+			</div>
+			<?php if ( count( $voyage_done_bar ) > 1 ) : ?>
+				<div class="v-filters v-cj__filters" role="group" aria-label="<?php esc_attr_e( 'Filter completed jobs', 'nexs-voyage' ); ?>" data-project-filters>
+					<?php foreach ( $voyage_done_bar as $voyage_i => $voyage_filter ) : ?>
+						<button type="button" class="v-filter" data-project-filter="<?php echo esc_attr( $voyage_filter['key'] ); ?>" aria-pressed="<?php echo $voyage_i ? 'false' : 'true'; ?>" aria-controls="voyage-completed-jobs">
+							<?php echo esc_html( $voyage_filter['label'] ); ?><span class="v-filter__count"><?php echo esc_html( $voyage_filter['count'] ); ?></span>
+						</button>
+					<?php endforeach; ?>
+				</div>
+			<?php endif; ?>
+			<div class="v-projects" id="voyage-completed-jobs">
+				<?php foreach ( $voyage_done_items as $voyage_n => $voyage_job ) : ?>
+					<?php $voyage_url = ! empty( $voyage_job['landing'] ) ? voyage_landing_url( $voyage_job['landing'], $voyage_job['landing_slug'] ?? '' ) : ''; ?>
+					<article class="v-cj__card" data-reveal data-filters="<?php echo esc_attr( implode( ' ', $voyage_done_tags[ $voyage_n ] ) ); ?>">
+						<?php if ( ! empty( $voyage_job['kind'] ) ) : ?>
+							<span class="v-cj__kind"><?php echo esc_html( $voyage_job['kind'] ); ?></span>
+						<?php endif; ?>
+						<h4 class="v-cj__name"><?php echo esc_html( $voyage_job['title'] ); ?></h4>
+						<?php if ( ! empty( $voyage_job['desc'] ) ) : ?>
+							<p class="v-cj__desc"><?php echo esc_html( $voyage_job['desc'] ); ?></p>
+						<?php endif; ?>
+						<?php if ( $voyage_url && ! empty( $voyage_done['link'] ) ) : ?>
+							<?php /* translators: %s: the job's title. */ ?>
+							<a class="v-cj__link" href="<?php echo esc_url( $voyage_url ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( sprintf( __( 'View the landing page for %s', 'nexs-voyage' ), $voyage_job['title'] ) ); ?>"><?php echo esc_html( $voyage_done['link'] ); ?></a>
+						<?php endif; ?>
+					</article>
+				<?php endforeach; ?>
+			</div>
+		</div>
+	<?php endif; ?>
 </section>

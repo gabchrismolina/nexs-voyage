@@ -1828,6 +1828,7 @@ function voyage_default_content() {
 				'eyebrow'      => 'WordPress plugin · 2026',
 				'title'        => 'Nexs {–} Login Authenticator',
 				'lede'         => 'Two-step login for WordPress. After the password, every user enters a 6-digit code from their authenticator app, on every login form. One switch turns it on, and an admin screen shows who is set up.',
+				'get'          => 'Get the plugin', // Hero button: scrolls to the contact section (#get), which has the download.
 				'download'     => 'Download it here',
 				'download_url' => 'https://nexsorigin.com/wp-content/uploads/nexs-agentic/projects/nexs-login-authenticator.zip',
 				'secondary'    => 'See the screens',
@@ -1871,15 +1872,45 @@ function voyage_default_content() {
 					array( 'title' => 'The code step', 'text' => 'A short step on every login form, with a way back and what to do if the phone is lost.', 'url' => 'yoursite.com · Login · Enter your code', 'image' => 'assets/images/authenticator/login-code.png', 'narrow' => true ),
 				),
 			),
-			// The button reuses hero.download / hero.download_url.
+			// The download button reuses hero.download / hero.download_url. Next to it, "Donate" opens the 'donate' dialog.
 			'contact'      => array(
-				'eyebrow'    => '04 - contact',
+				'eyebrow'    => '04 - get the plugin',
 				'title'      => 'Want it on {your site?}',
 				'card_label' => 'what you get',
 				'points'     => array(
 					array( 'icon' => 'lock', 'title' => 'A code on every login', 'text' => 'Everyone enters a code after the password.' ),
 					array( 'icon' => 'qr-code', 'title' => 'Setup in one screen', 'text' => 'Scan the QR code or type the key.' ),
 					array( 'icon' => 'rotate-ccw', 'title' => 'Reset when needed', 'text' => 'An admin resets a lost authenticator in one click.' ),
+				),
+			),
+			// "Donate" and its dialog: a Payment method dropdown, each method showing its own form or QR code.
+			// A method appears only once it has a 'url' (PayPal, card: opens in a new tab; {amount} in the url is replaced with
+			// the amount typed in, and without {amount} there is no amount field) or a 'qr' image (theme path or URL).
+			// The Donate button is hidden while no method is set.
+			'donate'       => array(
+				'button' => 'Donate',
+				'title'  => 'Support this project',
+				'text'   => 'Thank you for taking a moment to be here. Your support helps keep this project maintained and improving, and it gives me more time to build things like it. Choose whichever way is easiest for you.',
+				'label'  => 'Payment method',
+				'choose' => 'Choose a method',
+				'amount' => 'Amount',
+				'thanks' => 'However you choose to give, it truly means a lot. Thank you for your kindness and generosity.',
+				'groups' => array(
+					array(
+						'label'   => 'International',
+						'methods' => array(
+							array( 'key' => 'paypal', 'name' => 'PayPal', 'url' => '', 'button' => 'Continue to PayPal' ),
+							array( 'key' => 'card', 'name' => 'Card', 'url' => '', 'button' => 'Continue to card payment', 'note' => 'Card details are entered on a secure checkout page.' ),
+						),
+					),
+					array(
+						'label'   => 'Philippines',
+						'methods' => array(
+							array( 'key' => 'gcash', 'name' => 'GCash', 'qr' => '', 'note' => 'Open the GCash app, scan the code and enter any amount.' ),
+							array( 'key' => 'maya', 'name' => 'Maya', 'qr' => '', 'note' => 'Open the Maya app, scan the code and enter any amount.' ),
+							array( 'key' => 'gotyme', 'name' => 'GoTyme', 'qr' => '', 'note' => 'Open the GoTyme app, scan the code and enter any amount.' ),
+						),
+					),
 				),
 			),
 		),

@@ -64,6 +64,22 @@ if ( ! empty( $voyage_hero['download'] ) ) {
 		'href'  => $voyage_demo_href,
 	) : null;
 }
+// The hero's button: hero.get scrolls to the contact section (#get) instead, where the main button is.
+$voyage_hero_btn = ( ! empty( $voyage_hero['get'] ) && ! empty( $voyage_contact['title'] ) ) ? array(
+	'label' => $voyage_hero['get'],
+	'href'  => '#get',
+) : $voyage_primary;
+
+// Donate dialog (contact.donate): only the methods that have a link or a QR image; none means no Donate button.
+$voyage_donate  = (array) ( $voyage_lp['donate'] ?? array() );
+$voyage_dn_grps = array();
+foreach ( (array) ( $voyage_donate['groups'] ?? array() ) as $voyage_grp ) {
+	$voyage_methods = array_values( array_filter( (array) ( $voyage_grp['methods'] ?? array() ), static fn( $m ) => ! empty( $m['key'] ) && ( ! empty( $m['url'] ) || ! empty( $m['qr'] ) ) ) );
+	if ( $voyage_methods ) {
+		$voyage_dn_grps[] = array( 'label' => $voyage_grp['label'] ?? '', 'methods' => $voyage_methods );
+	}
+}
+$voyage_dn_on = $voyage_dn_grps && ! empty( $voyage_donate['button'] ) && ! empty( $voyage_contact['title'] );
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -137,8 +153,8 @@ if ( ! empty( $voyage_hero['download'] ) ) {
 						<p class="lp-hero__lede"><?php echo esc_html( $voyage_hero['lede'] ); ?></p>
 					<?php endif; ?>
 					<div class="lp-actions">
-						<?php if ( $voyage_primary ) : ?>
-							<a href="<?php echo esc_url( $voyage_primary['href'], array( 'http', 'https', 'mailto' ) ); ?>" class="lp-btn lp-btn-primary"><?php echo esc_html( $voyage_primary['label'] ); ?></a>
+						<?php if ( $voyage_hero_btn ) : ?>
+							<a href="<?php echo esc_url( $voyage_hero_btn['href'], array( 'http', 'https', 'mailto' ) ); ?>" class="lp-btn lp-btn-primary"><?php echo esc_html( $voyage_hero_btn['label'] ); ?></a>
 						<?php endif; ?>
 						<?php if ( ! empty( $voyage_hero['secondary'] ) ) : ?>
 							<a href="#inside" class="lp-btn lp-btn-ghost"><?php echo esc_html( $voyage_hero['secondary'] ); ?></a>
@@ -347,7 +363,7 @@ if ( ! empty( $voyage_hero['download'] ) ) {
 	<?php endif; ?>
 
 	<?php if ( ! empty( $voyage_contact['title'] ) ) : ?>
-		<section class="lp-wrap lp-cta-wrap" aria-labelledby="lp-contact-title">
+		<section id="get" class="lp-wrap lp-cta-wrap" aria-labelledby="lp-contact-title">
 			<div class="lp-cta">
 				<span class="lp-cta__glow" aria-hidden="true"></span>
 				<div class="lp-cta__grid">
@@ -362,6 +378,9 @@ if ( ! empty( $voyage_hero['download'] ) ) {
 						<div class="lp-actions">
 							<?php if ( $voyage_primary ) : ?>
 								<a href="<?php echo esc_url( $voyage_primary['href'], array( 'http', 'https', 'mailto' ) ); ?>" class="lp-btn lp-btn-primary"><?php echo esc_html( $voyage_primary['label'] ); ?></a>
+							<?php endif; ?>
+							<?php if ( $voyage_dn_on ) : ?>
+								<button type="button" class="lp-btn lp-btn-ghost" aria-haspopup="dialog" aria-controls="lp-dn" data-lp-donate><?php voyage_icon( 'coffee', 16 ); ?><?php echo esc_html( $voyage_donate['button'] ); ?></button>
 							<?php endif; ?>
 						</div>
 					</div>
@@ -388,6 +407,56 @@ if ( ! empty( $voyage_hero['download'] ) ) {
 		</section>
 	<?php endif; ?>
 </main>
+
+<?php if ( $voyage_dn_on ) : ?>
+	<?php // Opened by the Donate button (assets/js/nexs-ai.js). ?>
+	<div id="lp-dn" class="lp-dn" role="dialog" aria-modal="true" aria-labelledby="lp-dn-title" aria-hidden="true" data-lp-dn>
+		<div class="lp-dn-card">
+			<div class="lp-dn-top">
+				<div class="lp-dn-intro">
+					<h3 id="lp-dn-title" class="lp-dn-title"><?php echo esc_html( $voyage_donate['title'] ?? '' ); ?></h3>
+					<?php if ( ! empty( $voyage_donate['text'] ) ) : ?>
+						<p class="lp-dn-text"><?php echo esc_html( $voyage_donate['text'] ); ?></p>
+					<?php endif; ?>
+				</div>
+				<button type="button" class="lp-dn-x" aria-label="<?php esc_attr_e( 'Close', 'nexs-voyage' ); ?>" data-lp-dn-close><?php voyage_icon( 'close', 18 ); ?></button>
+			</div>
+			<label class="lp-dn-lbl" for="lp-dn-sel"><?php echo esc_html( $voyage_donate['label'] ?? '' ); ?></label>
+			<select id="lp-dn-sel" class="lp-dn-sel" data-lp-dn-sel>
+				<option value="" selected disabled><?php echo esc_html( $voyage_donate['choose'] ?? '' ); ?></option>
+				<?php foreach ( $voyage_dn_grps as $voyage_grp ) : ?>
+					<optgroup label="<?php echo esc_attr( $voyage_grp['label'] ); ?>">
+						<?php foreach ( $voyage_grp['methods'] as $voyage_m ) : ?>
+							<option value="<?php echo esc_attr( $voyage_m['key'] ); ?>"><?php echo esc_html( $voyage_m['name'] ?? $voyage_m['key'] ); ?></option>
+						<?php endforeach; ?>
+					</optgroup>
+				<?php endforeach; ?>
+			</select>
+			<?php foreach ( $voyage_dn_grps as $voyage_grp ) : ?>
+				<?php foreach ( $voyage_grp['methods'] as $voyage_m ) : ?>
+					<div class="lp-dn-pane" data-pane="<?php echo esc_attr( $voyage_m['key'] ); ?>">
+						<?php if ( ! empty( $voyage_m['url'] ) ) : ?>
+							<?php $voyage_has_amount = false !== strpos( $voyage_m['url'], '{amount}' ); ?>
+							<?php if ( $voyage_has_amount ) : ?>
+								<label class="lp-dn-fld"><?php echo esc_html( $voyage_donate['amount'] ?? '' ); ?><input class="lp-dn-in" type="number" inputmode="decimal" min="1" step="any" placeholder="0.00" data-lp-dn-amount></label>
+							<?php endif; ?>
+							<?php // {amount} is kept as typed in the template URL; nexs-ai.js fills it in on click. ?>
+							<a href="<?php echo esc_url( str_replace( '{amount}', '', $voyage_m['url'] ) ); ?>" data-url="<?php echo esc_attr( $voyage_m['url'] ); ?>" class="lp-btn lp-btn-primary lp-dn-go" target="_blank" rel="noopener"><?php echo esc_html( $voyage_m['button'] ?? $voyage_m['name'] ); ?></a>
+						<?php else : ?>
+							<img class="lp-dn-qr" src="<?php echo esc_url( voyage_image_url( $voyage_m['qr'] ) ); ?>" alt="<?php echo esc_attr( sprintf( /* translators: %s: payment method, such as GCash. */ __( '%s QR code', 'nexs-voyage' ), $voyage_m['name'] ?? '' ) ); ?>" loading="lazy" decoding="async">
+						<?php endif; ?>
+						<?php if ( ! empty( $voyage_m['note'] ) ) : ?>
+							<p class="lp-dn-note"><?php echo esc_html( $voyage_m['note'] ); ?></p>
+						<?php endif; ?>
+					</div>
+				<?php endforeach; ?>
+			<?php endforeach; ?>
+			<?php if ( ! empty( $voyage_donate['thanks'] ) ) : ?>
+				<p class="lp-dn-thanks"><?php echo esc_html( $voyage_donate['thanks'] ); ?></p>
+			<?php endif; ?>
+		</div>
+	</div>
+<?php endif; ?>
 
 <footer class="lp-footer">
 	<div class="lp-footer__inner">

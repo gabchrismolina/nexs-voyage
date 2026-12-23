@@ -58,8 +58,14 @@
 html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
 @supports (overflow: clip) { html { overflow-x: clip; } } /* clip: no sideways scroll, and sticky elements keep working */
 /* iOS Safari can still pan sideways past html's clip; clip the page wrappers too below 960px
-   (nothing inside them is sticky at these widths — .v-exp__intro only sticks from 960px). */
-@media (max-width: 959.98px) { .v-main, .v-footer { overflow-x: hidden; } }
+   (nothing inside them is sticky at these widths — .v-exp__intro only sticks from 960px).
+   Use clip, not overflow-x: hidden: hidden makes main its own vertical scroll box, and anything that pokes past its
+   bottom (the last panel waiting to reveal sits 24px low) let iOS latch swipes onto main and stop the page scrolling.
+   Without clip support, hide both axes: an overflow: hidden box can't be swiped. */
+@media (max-width: 959.98px) {
+  .v-main, .v-footer { overflow: hidden; }
+  @supports (overflow: clip) { .v-main, .v-footer { overflow: visible; overflow-x: clip; } }
+}
 /* Absolutely positioned descendants (e.g. .screen-reader-text) escape an overflow clip unless the clipping
    box is also their containing block — so make the page wrappers positioned. */
 .v-main, .v-footer { position: relative; }

@@ -46,8 +46,8 @@ function voyage_default_content() {
 		// Section id => menu label. Used when no Primary menu is assigned. (The about section's id is "origin".)
 		'nav'            => array(
 			'origin'         => __( 'Origin', 'nexs-voyage' ),
-			'agents'         => __( 'Agents', 'nexs-voyage' ),
 			'expertise'      => __( 'Expertise', 'nexs-voyage' ),
+			'agents'         => __( 'Agents', 'nexs-voyage' ),
 			'experience'     => __( 'Experience', 'nexs-voyage' ),
 			'projects'       => __( 'Projects', 'nexs-voyage' ),
 			'reviews'        => __( 'Reviews', 'nexs-voyage' ),
@@ -80,15 +80,15 @@ function voyage_default_content() {
 				'title'   => "Hi, I'm Gabriel",
 				'intro'   => 'AI Senior Software Engineer based in Davao, Philippines.',
 			),
-			'agents'         => array(
-				'eyebrow' => '02 - agents',
-				'title'   => 'Agents at work',
-				'intro'   => 'Live view of my nexs-agentic stack: a lead agent plans each request, then a researcher, a designer, a developer and a tester take the steps.',
-			),
 			'expertise'      => array(
-				'eyebrow' => '03 - expertise',
+				'eyebrow' => '02 - expertise',
 				'title'   => 'What I build',
 				'intro'   => 'Production-grade AI workflow automation, Laravel applications and WordPress plugins, wired into the services a business already depends on.',
+			),
+			'agents'         => array(
+				'eyebrow' => '03 - agents',
+				'title'   => 'Agents at work',
+				'intro'   => 'Live view of my nexs-agentic stack: a lead agent plans each request, then a researcher, a designer, a developer and a tester take the steps.',
 			),
 			'experience'     => array(
 				'eyebrow' => '04 - experience',

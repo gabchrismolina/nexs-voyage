@@ -12,6 +12,27 @@ if ( ! voyage_agents_enabled() ) {
 
 $voyage_head        = voyage_content( 'sections' )['agents'];
 $voyage_agents_file = voyage_agents_file();
+$voyage_agents_snap = voyage_agents_snapshot();
+
+// Whether the snapshot has a finished request (done, and every worker step under it done), so the
+// completed-jobs strip starts visible and reveals with the page. agentic.js keeps it up to date.
+$voyage_done_shown = false;
+$voyage_snap_jobs  = is_array( $voyage_agents_snap['jobs'] ?? null ) ? $voyage_agents_snap['jobs'] : array();
+foreach ( $voyage_snap_jobs as $voyage_job ) {
+	if ( 'done' !== ( $voyage_job['state'] ?? '' ) || ! empty( $voyage_job['parentId'] ) ) {
+		continue;
+	}
+	$voyage_done_shown = true;
+	foreach ( $voyage_snap_jobs as $voyage_step ) {
+		if ( ( $voyage_step['parentId'] ?? null ) === ( $voyage_job['id'] ?? false ) && 'done' !== ( $voyage_step['state'] ?? '' ) ) {
+			$voyage_done_shown = false;
+			break;
+		}
+	}
+	if ( $voyage_done_shown ) {
+		break;
+	}
+}
 ?>
 <section id="agents" class="v-section v-section--agents" data-screen-label="Agents">
 	<div class="v-head">
@@ -28,11 +49,20 @@ $voyage_agents_file = voyage_agents_file();
 
 	<div class="v-agents" data-reveal>
 		<div class="v-ag" data-agents data-agents-src="<?php echo esc_url( $voyage_agents_file['url'] ); ?>" data-agents-live="<?php echo esc_attr( VOYAGE_AGENTS_LIVE_SECONDS ); ?>">
-			<script type="application/json" data-agents-initial><?php echo wp_json_encode( voyage_agents_snapshot(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?></script>
+			<script type="application/json" data-agents-initial><?php echo wp_json_encode( $voyage_agents_snap, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?></script>
 			<?php // Shown until agentic.js draws the graph, which then removes it. ?>
 			<p class="v-ag__fallback is-init" role="status"><?php esc_html_e( 'Initializing nexs/agentic · loading pipeline state…', 'nexs-voyage' ); ?></p>
 			<noscript><p class="v-ag__fallback"><?php esc_html_e( 'nexs/agentic · the live agent graph runs on JavaScript.', 'nexs-voyage' ); ?></p></noscript>
 		</div>
+	</div>
+
+	<?php // Completed jobs under the card: no number, heading or nav entry. agentic.js adds a card per finished request and shows the strip once there is one. ?>
+	<div class="v-done" data-reveal data-agents-done role="region" aria-label="<?php esc_attr_e( 'Completed projects', 'nexs-voyage' ); ?>"<?php echo $voyage_done_shown ? '' : ' hidden'; ?>>
+		<div class="v-done__head">
+			<div class="v-done__label"><?php esc_html_e( 'completed jobs', 'nexs-voyage' ); ?></div>
+			<p class="v-done__intro"><?php esc_html_e( 'Projects the agents have finished. Downloading one needs approval.', 'nexs-voyage' ); ?></p>
+		</div>
+		<ul class="v-done__list" data-agents-done-list></ul>
 	</div>
 
 	<?php // "Download" on a finished job: filled and opened by agentic.js, sent to voyage_access_request(). ?>

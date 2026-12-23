@@ -1771,7 +1771,7 @@ function voyage_default_content() {
 
 		// Landing page for the Nexs – Login Authenticator plugin (page template "Login Authenticator landing").
 		// Same shape as nexs_ai, with a screenshot in the hero ('image'; image_wide: a 560px card for a landscape one) and no stack or price section. Its main button
-		// is "Download it here" (hero.download), linking to hero.download_url; '#' until that is set.
+		// is "Download it here" (hero.download), linking to hero.download_url (the plugin zip).
 		'login_authenticator' => array(
 			'title'        => 'Nexs – Login Authenticator',
 			'mail_subject' => 'Nexs – Login Authenticator',
@@ -1786,7 +1786,7 @@ function voyage_default_content() {
 				'title'        => 'Nexs {–} Login Authenticator',
 				'lede'         => 'Two-step login for WordPress. After the password, every user enters a 6-digit code from their authenticator app, on every login form. One switch turns it on, and an admin screen shows who is set up.',
 				'download'     => 'Download it here',
-				'download_url' => '',
+				'download_url' => 'https://nexsorigin.com/wp-content/uploads/nexs-agentic/projects/nexs-login-authenticator.zip',
 				'secondary'    => 'See the screens',
 				'image'        => 'assets/images/authenticator/setup.png',
 				'image_alt'    => 'The setup screen: a QR code, a setup key with a copy button and a 6-digit code field',

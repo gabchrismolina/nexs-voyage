@@ -1,4 +1,4 @@
-/* Voyage v3 — mobile menu, section highlight in the nav, scroll reveal, project dialogs and galleries, and the hero "AI network" canvas. */
+/* Voyage v3 — mobile menu, section highlight in the nav, scroll reveal, project dialogs and galleries, and the "AI network" canvases (hero and Agents panel). */
 ( function () {
 	var root = document.documentElement;
 	var reduced = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
@@ -432,174 +432,178 @@
 		}
 	} );
 
-	/* ── hero AI network canvas ────────────────────────────────────── */
-	var cv = document.querySelector( '[data-ai-canvas]' );
-	var ctx = cv && cv.getContext( '2d' );
-	if ( ! ctx ) {
-		return;
-	}
-
-	var W = 0, H = 0, t = 0, raf = 0, visible = true;
-	var dpr = Math.min( window.devicePixelRatio || 1, 2 );
-	var N = 46, nodes = [], pulses = [];
-	var mouse = { x: -1e4, y: -1e4, on: false };
-
-	function fit() {
-		var r = cv.getBoundingClientRect();
-		W = r.width;
-		H = r.height;
-		cv.width = W * dpr;
-		cv.height = H * dpr;
-		ctx.setTransform( dpr, 0, 0, dpr, 0, 0 );
-		if ( ! nodes.length ) {
-			for ( var i = 0; i < N; i++ ) {
-				var vx = ( Math.random() - 0.5 ) * 0.35, vy = ( Math.random() - 0.5 ) * 0.35;
-				// bvx/bvy: the drift each node eases back to after the pointer pushes it.
-				nodes.push( { x: Math.random() * W, y: Math.random() * H, vx: vx, vy: vy, bvx: vx, bvy: vy, r: 1.4 + Math.random() * 1.8 } );
-			}
-		}
-		if ( ! motion ) { draw(); }
-	}
-
-	function draw() {
-		var cs = getComputedStyle( root );
-		var A = cs.getPropertyValue( '--accent' ).trim() || '#FFB162';
-		var INK = cs.getPropertyValue( '--ink' ).trim() || '#fff';
-		var D = Math.min( W, H ), i, j, n;
-
-		ctx.clearRect( 0, 0, W, H );
-
-		var link = D * 0.3;
-		if ( motion ) {
-			var near = D * 0.2;
-			for ( i = 0; i < N; i++ ) {
-				n = nodes[ i ];
-				if ( mouse.on ) {
-					var mx = n.x - mouse.x, my = n.y - mouse.y, md = Math.hypot( mx, my ) || 1;
-					if ( md < near ) {
-						var f = ( 1 - md / near ) * 0.9;
-						n.vx += mx / md * f;
-						n.vy += my / md * f;
-					}
-				}
-				n.vx = n.vx * 0.94 + n.bvx * 0.06;
-				n.vy = n.vy * 0.94 + n.bvy * 0.06;
-				n.x += n.vx;
-				n.y += n.vy;
-				if ( n.x < 0 ) { n.x = 0; n.vx = Math.abs( n.vx ); n.bvx = Math.abs( n.bvx ); } else if ( n.x > W ) { n.x = W; n.vx = -Math.abs( n.vx ); n.bvx = -Math.abs( n.bvx ); }
-				if ( n.y < 0 ) { n.y = 0; n.vy = Math.abs( n.vy ); n.bvy = Math.abs( n.bvy ); } else if ( n.y > H ) { n.y = H; n.vy = -Math.abs( n.vy ); n.bvy = -Math.abs( n.bvy ); }
-			}
+	/* ── AI network canvas: the hero, and a smaller one behind the Agents panel (data-ai-canvas="small") ── */
+	function aiNet( cv ) {
+		var ctx = cv.getContext && cv.getContext( '2d' );
+		if ( ! ctx ) {
+			return;
 		}
 
-		ctx.strokeStyle = A;
-		ctx.lineWidth = 1;
-		for ( i = 0; i < N; i++ ) {
-			for ( j = i + 1; j < N; j++ ) {
-				var a = nodes[ i ], b = nodes[ j ], d = Math.hypot( a.x - b.x, a.y - b.y );
-				if ( d < link ) {
-					ctx.globalAlpha = ( 1 - d / link ) * 0.45;
-					ctx.beginPath();
-					ctx.moveTo( a.x, a.y );
-					ctx.lineTo( b.x, b.y );
-					ctx.stroke();
-					if ( motion && pulses.length < 14 && Math.random() < 0.0009 ) {
-						pulses.push( { a: a, b: b, p: 0 } );
-					}
+		var small = cv.getAttribute( 'data-ai-canvas' ) === 'small';
+		var W = 0, H = 0, t = 0, raf = 0, visible = true;
+		var dpr = Math.min( window.devicePixelRatio || 1, 2 );
+		var N = small ? 30 : 46, nodes = [], pulses = [];
+		var mouse = { x: -1e4, y: -1e4, on: false };
+
+		function fit() {
+			var r = cv.getBoundingClientRect();
+			W = r.width;
+			H = r.height;
+			cv.width = W * dpr;
+			cv.height = H * dpr;
+			ctx.setTransform( dpr, 0, 0, dpr, 0, 0 );
+			if ( ! nodes.length ) {
+				for ( var i = 0; i < N; i++ ) {
+					var vx = ( Math.random() - 0.5 ) * 0.35, vy = ( Math.random() - 0.5 ) * 0.35;
+					// bvx/bvy: the drift each node eases back to after the pointer pushes it.
+					nodes.push( { x: Math.random() * W, y: Math.random() * H, vx: vx, vy: vy, bvx: vx, bvy: vy, r: 1.4 + Math.random() * 1.8 } );
 				}
 			}
+			if ( ! motion ) { draw(); }
 		}
 
-		for ( var k = pulses.length - 1; k >= 0; k-- ) {
-			var s = pulses[ k ];
-			s.p += 0.018;
-			if ( s.p >= 1 ) { pulses.splice( k, 1 ); continue; }
-			ctx.globalAlpha = 1;
-			ctx.fillStyle = INK;
-			ctx.beginPath();
-			ctx.arc( s.a.x + ( s.b.x - s.a.x ) * s.p, s.a.y + ( s.b.y - s.a.y ) * s.p, 2.2, 0, 7 );
-			ctx.fill();
-		}
+		function draw() {
+			var cs = getComputedStyle( root );
+			var A = cs.getPropertyValue( '--accent' ).trim() || '#FFB162';
+			var INK = cs.getPropertyValue( '--ink' ).trim() || '#fff';
+			var D = Math.min( W, H ), i, j, n;
 
-		// Pointer: lines to nearby nodes plus a small cursor dot and ring.
-		if ( mouse.on ) {
-			var ml = link * 1.25;
+			ctx.clearRect( 0, 0, W, H );
+
+			var link = small ? Math.min( W, 560 ) * 0.2 : D * 0.3;
+			if ( motion ) {
+				var near = D * 0.2;
+				for ( i = 0; i < N; i++ ) {
+					n = nodes[ i ];
+					if ( mouse.on ) {
+						var mx = n.x - mouse.x, my = n.y - mouse.y, md = Math.hypot( mx, my ) || 1;
+						if ( md < near ) {
+							var f = ( 1 - md / near ) * 0.9;
+							n.vx += mx / md * f;
+							n.vy += my / md * f;
+						}
+					}
+					n.vx = n.vx * 0.94 + n.bvx * 0.06;
+					n.vy = n.vy * 0.94 + n.bvy * 0.06;
+					n.x += n.vx;
+					n.y += n.vy;
+					if ( n.x < 0 ) { n.x = 0; n.vx = Math.abs( n.vx ); n.bvx = Math.abs( n.bvx ); } else if ( n.x > W ) { n.x = W; n.vx = -Math.abs( n.vx ); n.bvx = -Math.abs( n.bvx ); }
+					if ( n.y < 0 ) { n.y = 0; n.vy = Math.abs( n.vy ); n.bvy = Math.abs( n.bvy ); } else if ( n.y > H ) { n.y = H; n.vy = -Math.abs( n.vy ); n.bvy = -Math.abs( n.bvy ); }
+				}
+			}
+
 			ctx.strokeStyle = A;
 			ctx.lineWidth = 1;
 			for ( i = 0; i < N; i++ ) {
-				n = nodes[ i ];
-				var pd = Math.hypot( n.x - mouse.x, n.y - mouse.y );
-				if ( pd < ml ) {
-					ctx.globalAlpha = ( 1 - pd / ml ) * 0.8;
-					ctx.beginPath();
-					ctx.moveTo( mouse.x, mouse.y );
-					ctx.lineTo( n.x, n.y );
-					ctx.stroke();
+				for ( j = i + 1; j < N; j++ ) {
+					var a = nodes[ i ], b = nodes[ j ], d = Math.hypot( a.x - b.x, a.y - b.y );
+					if ( d < link ) {
+						ctx.globalAlpha = ( 1 - d / link ) * 0.45;
+						ctx.beginPath();
+						ctx.moveTo( a.x, a.y );
+						ctx.lineTo( b.x, b.y );
+						ctx.stroke();
+						if ( motion && pulses.length < 14 && Math.random() < 0.0009 ) {
+							pulses.push( { a: a, b: b, p: 0 } );
+						}
+					}
 				}
 			}
-			ctx.globalAlpha = 0.9;
-			ctx.fillStyle = INK;
-			ctx.beginPath();
-			ctx.arc( mouse.x, mouse.y, 3, 0, 7 );
-			ctx.fill();
-			ctx.globalAlpha = 0.4;
-			ctx.beginPath();
-			ctx.arc( mouse.x, mouse.y, 10 + 2 * Math.sin( t / 8 ), 0, 7 );
-			ctx.stroke();
-		}
 
-		ctx.fillStyle = A;
-		ctx.globalAlpha = 0.9;
-		for ( i = 0; i < N; i++ ) {
-			n = nodes[ i ];
-			ctx.beginPath();
-			ctx.arc( n.x, n.y, n.r, 0, 7 );
-			ctx.fill();
-		}
-	}
+			for ( var k = pulses.length - 1; k >= 0; k-- ) {
+				var s = pulses[ k ];
+				s.p += 0.018;
+				if ( s.p >= 1 ) { pulses.splice( k, 1 ); continue; }
+				ctx.globalAlpha = 1;
+				ctx.fillStyle = INK;
+				ctx.beginPath();
+				ctx.arc( s.a.x + ( s.b.x - s.a.x ) * s.p, s.a.y + ( s.b.y - s.a.y ) * s.p, 2.2, 0, 7 );
+				ctx.fill();
+			}
 
-	function frame() {
-		draw();
-		t++;
-		raf = visible ? requestAnimationFrame( frame ) : 0;
-	}
-
-	fit();
-	if ( 'ResizeObserver' in window ) {
-		new ResizeObserver( fit ).observe( cv );
-	}
-
-	if ( motion ) {
-		// The pointer pushes nodes away; a click sends a stronger burst. Listen on the hero card so its text doesn't block it.
-		var host = cv.parentElement || cv;
-		var track = function ( event ) {
-			var r = cv.getBoundingClientRect();
-			mouse.x = event.clientX - r.left;
-			mouse.y = event.clientY - r.top;
-			mouse.on = true;
-		};
-		host.addEventListener( 'pointermove', track );
-		host.addEventListener( 'pointerleave', function () { mouse.on = false; } );
-		host.addEventListener( 'pointerdown', function ( event ) {
-			track( event );
-			var R = Math.min( W, H ) * 0.35;
-			nodes.forEach( function ( n ) {
-				var dx = n.x - mouse.x, dy = n.y - mouse.y, d = Math.hypot( dx, dy ) || 1;
-				if ( d < R ) {
-					var f = ( 1 - d / R ) * 5;
-					n.vx += dx / d * f;
-					n.vy += dy / d * f;
+			// Pointer: lines to nearby nodes plus a small cursor dot and ring.
+			if ( mouse.on ) {
+				var ml = link * 1.25;
+				ctx.strokeStyle = A;
+				ctx.lineWidth = 1;
+				for ( i = 0; i < N; i++ ) {
+					n = nodes[ i ];
+					var pd = Math.hypot( n.x - mouse.x, n.y - mouse.y );
+					if ( pd < ml ) {
+						ctx.globalAlpha = ( 1 - pd / ml ) * 0.8;
+						ctx.beginPath();
+						ctx.moveTo( mouse.x, mouse.y );
+						ctx.lineTo( n.x, n.y );
+						ctx.stroke();
+					}
 				}
-			} );
-		} );
-		cv.style.cursor = 'crosshair';
+				ctx.globalAlpha = 0.9;
+				ctx.fillStyle = INK;
+				ctx.beginPath();
+				ctx.arc( mouse.x, mouse.y, 3, 0, 7 );
+				ctx.fill();
+				ctx.globalAlpha = 0.4;
+				ctx.beginPath();
+				ctx.arc( mouse.x, mouse.y, 10 + 2 * Math.sin( t / 8 ), 0, 7 );
+				ctx.stroke();
+			}
 
-		// Pause the animation while the hero is off-screen.
-		if ( 'IntersectionObserver' in window ) {
-			new IntersectionObserver( function ( entries ) {
-				visible = entries[ 0 ].isIntersecting;
-				if ( visible && ! raf ) { raf = requestAnimationFrame( frame ); }
-			} ).observe( cv );
+			ctx.fillStyle = A;
+			ctx.globalAlpha = 0.9;
+			for ( i = 0; i < N; i++ ) {
+				n = nodes[ i ];
+				ctx.beginPath();
+				ctx.arc( n.x, n.y, n.r, 0, 7 );
+				ctx.fill();
+			}
 		}
-		raf = requestAnimationFrame( frame );
+
+		function frame() {
+			draw();
+			t++;
+			raf = visible ? requestAnimationFrame( frame ) : 0;
+		}
+
+		fit();
+		if ( 'ResizeObserver' in window ) {
+			new ResizeObserver( fit ).observe( cv );
+		}
+
+		if ( motion ) {
+			// The pointer pushes nodes away; a click sends a stronger burst. Listen on the parent card so its text doesn't block it.
+			var host = cv.parentElement || cv;
+			var track = function ( event ) {
+				var r = cv.getBoundingClientRect();
+				mouse.x = event.clientX - r.left;
+				mouse.y = event.clientY - r.top;
+				mouse.on = true;
+			};
+			host.addEventListener( 'pointermove', track );
+			host.addEventListener( 'pointerleave', function () { mouse.on = false; } );
+			host.addEventListener( 'pointerdown', function ( event ) {
+				track( event );
+				var R = Math.min( W, H ) * 0.35;
+				nodes.forEach( function ( n ) {
+					var dx = n.x - mouse.x, dy = n.y - mouse.y, d = Math.hypot( dx, dy ) || 1;
+					if ( d < R ) {
+						var f = ( 1 - d / R ) * 5;
+						n.vx += dx / d * f;
+						n.vy += dy / d * f;
+					}
+				} );
+			} );
+			cv.style.cursor = 'crosshair';
+
+			// Pause the animation while the canvas is off-screen.
+			if ( 'IntersectionObserver' in window ) {
+				new IntersectionObserver( function ( entries ) {
+					visible = entries[ 0 ].isIntersecting;
+					if ( visible && ! raf ) { raf = requestAnimationFrame( frame ); }
+				} ).observe( cv );
+			}
+			raf = requestAnimationFrame( frame );
+		}
 	}
+
+	Array.prototype.forEach.call( document.querySelectorAll( '[data-ai-canvas]' ), aiNet );
 } )();

@@ -129,6 +129,7 @@ foreach ( (array) voyage_content( 'project_filters' ) as $voyage_filter ) {
 		$voyage_cta_mail = voyage_mod( 'email' ) ? 'mailto:' . voyage_mod( 'email' ) . ( empty( $voyage_cta['subject'] ) ? '' : '?subject=' . rawurlencode( $voyage_cta['subject'] ) ) : '';
 		?>
 		<div class="v-cta" data-reveal>
+			<canvas class="v-cta__net" data-ai-canvas="small" aria-hidden="true"></canvas>
 			<div class="v-cta__text">
 				<?php if ( ! empty( $voyage_cta['label'] ) ) : ?>
 					<div class="v-eyebrow"><?php echo esc_html( $voyage_cta['label'] ); ?></div>
@@ -137,12 +138,12 @@ foreach ( (array) voyage_content( 'project_filters' ) as $voyage_filter ) {
 				<?php if ( ! empty( $voyage_cta['text'] ) ) : ?>
 					<p class="v-cta__lede"><?php echo esc_html( $voyage_cta['text'] ); ?></p>
 				<?php endif; ?>
+				<?php if ( $voyage_cta_mail ) : ?>
+					<a class="v-btn v-btn--primary v-cta__btn" href="<?php echo esc_url( $voyage_cta_mail, array( 'mailto' ) ); ?>" data-voyage-chat><?php echo esc_html( $voyage_cta['button'] ); ?></a>
+				<?php else : ?>
+					<button type="button" class="v-btn v-btn--primary v-cta__btn" data-voyage-chat hidden><?php echo esc_html( $voyage_cta['button'] ); ?></button>
+				<?php endif; ?>
 			</div>
-			<?php if ( $voyage_cta_mail ) : ?>
-				<a class="v-btn v-btn--primary v-cta__btn" href="<?php echo esc_url( $voyage_cta_mail, array( 'mailto' ) ); ?>" data-voyage-chat><?php echo esc_html( $voyage_cta['button'] ); ?></a>
-			<?php else : ?>
-				<button type="button" class="v-btn v-btn--primary v-cta__btn" data-voyage-chat hidden><?php echo esc_html( $voyage_cta['button'] ); ?></button>
-			<?php endif; ?>
 		</div>
 	<?php endif; ?>
 </section>

@@ -113,7 +113,7 @@ function voyage_default_content() {
 			'label'   => 'build one with me',
 			'title'   => 'Need an agent pipeline like this?',
 			'text'    => 'Want a team of AI agents that plans and finishes work for your business? Let\'s talk about what you would like to automate.',
-			'button'  => 'Let\'s connect',
+			'button'  => 'Schedule an appointment',
 			'subject' => 'An agent pipeline for my business',
 		),
 
@@ -1886,6 +1886,7 @@ function voyage_default_content() {
 			'contact'      => array(
 				'eyebrow'    => '04 - get the plugin',
 				'title'      => 'Want it on {your site?}',
+				'text'       => 'Download the plugin and try it on your own site.',
 				'card_label' => 'what you get',
 				'points'     => array(
 					array( 'icon' => 'lock', 'title' => 'A code on every login', 'text' => 'Everyone enters a code after the password.' ),
@@ -1954,6 +1955,7 @@ function voyage_default_content() {
 			'contact'      => array(
 				'eyebrow'    => '04 - get the plugin',
 				'title'      => 'Want it on {your site?}',
+				'text'       => 'Download the plugin and try it on your own site.',
 				'card_label' => 'what you get',
 				'points'     => array(
 					array( 'icon' => 'link', 'title' => 'PayPal.Me link', 'text' => 'Paste it once in the settings.' ),

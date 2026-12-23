@@ -681,6 +681,7 @@ function voyage_default_content() {
 				'title'      => 'AI-Powered Appointment Booking Chatbot',
 				'landing'      => 'page-templates/nexs-ai.php',
 				'landing_slug' => 'nexs-ai-appointment-booking-chatbot',
+				'site'         => 'https://nexsorigin.com/nexs-ai-appointment-booking-chatbot/', // Used when this site has no page with that template.
 				'site_label' => 'Reference: Nexs AI – Appointment Booking Chatbot',
 				'site_break' => true,
 				'summary'    => 'A WordPress plugin that puts an AI booking assistant on any site. Visitors chat, ask questions from a knowledge base and book appointments — while the plugin, not the model, decides which actions actually run.',
@@ -855,6 +856,7 @@ function voyage_default_content() {
 				'title'      => 'EReseller Hub',
 				'landing'      => 'page-templates/ereseller-hub.php',
 				'landing_slug' => 'ereseller-hub',
+				'site'         => 'https://nexsorigin.com/ereseller-hub/', // Used when this site has no page with that template.
 				'site_label' => 'Reference: EReseller Hub',
 				'site_break' => true,
 				'summary'    => 'A complete e-commerce plugin for WordPress — storefront, checkout, orders, payments and shipping built in — that also publishes products to eBay and feeds resellers, with the store as the single source of truth.',

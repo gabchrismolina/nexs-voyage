@@ -38,7 +38,7 @@
 		?>
 		<div class="v-nav__tools">
 			<?php // Contact buttons; hidden on small screens (they move into the menu). ?>
-			<?php $voyage_contacts = voyage_contact_links( 'v-contact', 15 ); ?>
+			<?php $voyage_contacts = voyage_contact_links( 'v-contact', 15, '', true ); ?>
 			<?php if ( $voyage_contacts ) : ?>
 				<div class="v-nav__contact"><?php echo $voyage_contacts; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></div>
 			<?php endif; ?>
@@ -65,6 +65,6 @@
 			)
 		);
 		?>
-		<div class="v-menu__contact"><?php echo voyage_contact_links( 'v-contact', 15 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></div>
+		<div class="v-menu__contact"><?php echo voyage_contact_links( 'v-contact', 15, '', true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></div>
 	</div>
 </header>

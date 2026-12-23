@@ -340,12 +340,25 @@
 		return 'running';
 	}
 
+	// What the list last showed; a poll with the same jobs leaves it alone (renderStatus keeps the times fresh).
+	var jobsShown = null;
+
 	function renderJobs( list, live ) {
+		var sig = JSON.stringify( [ live, list.map( function ( j ) {
+			return [ j.id, j.parentId, j.step, j.state, j.agent, j.title, j.createdAt, j.startedAt, j.finishedAt ];
+		} ) ] );
+		if ( sig === jobsShown ) {
+			return;
+		}
+		jobsShown = sig;
 		// Keep keyboard focus on the same request across a refresh.
 		var focused = document.activeElement && jobs.contains( document.activeElement ) ? document.activeElement.getAttribute( 'data-job' ) : null;
-		jobs.textContent = '';
+		// Built off the page and swapped in at once: emptying the live list first made the page shorter for a moment,
+		// which moved the scroll position near the bottom of the page.
+		var out = document.createDocumentFragment(), refocus = null;
 		if ( ! list.length ) {
-			el( 'li', 'v-ag__empty', jobs, 'No jobs yet. The next one shows here as it runs.' );
+			el( 'li', 'v-ag__empty', out, 'No jobs yet. The next one shows here as it runs.' );
+			jobs.replaceChildren( out );
 			return;
 		}
 		// Each request with its worker steps under it, in step order. A step whose
@@ -360,11 +373,11 @@
 			if ( ! kids.length ) {
 				var one = jobRow( 'li', j, live, j.state );
 				one.title.textContent = ( j.parentId ? '↳ ' : '' ) + j.title;
-				jobs.appendChild( one.row );
+				out.appendChild( one.row );
 				return;
 			}
 			var state = groupState( [ j ].concat( kids ) );
-			var li = el( 'li', 'v-ag__group', jobs );
+			var li = el( 'li', 'v-ag__group', out );
 			var det = el( 'details', '', li );
 			// Open while the request is still going; finished ones start closed.
 			det.open = openGroups[ j.id ] !== undefined ? openGroups[ j.id ] : state === 'running' || state === 'queued';
@@ -383,8 +396,11 @@
 				step.title.textContent = k.title;
 				ol.appendChild( step.row );
 			} );
-			if ( focused === String( j.id ) ) main.row.focus();
+			if ( focused === String( j.id ) ) refocus = main.row;
 		} );
+		jobs.replaceChildren( out );
+		// Without preventScroll, focus() scrolled the page back to this row on every refresh.
+		if ( refocus ) refocus.focus( { preventScroll: true } );
 	}
 
 	function renderStatus() {

@@ -57,25 +57,32 @@
 	} );
 }() );
 
-/* Donate dialog: opened by the Donate button; the Payment method dropdown fades in that method's form or QR code. */
+/* Donate dialog: opened by the Donate button. The Payment method list (a listbox) fades in that method's form or QR code. */
 ( function () {
 	var box = document.querySelector( '[data-lp-dn]' );
 	var openers = [].slice.call( document.querySelectorAll( '[data-lp-donate]' ) );
 	if ( ! box || ! openers.length ) {
 		return;
 	}
-	var sel = box.querySelector( '[data-lp-dn-sel]' );
+	var dd = box.querySelector( '[data-lp-dd]' );
+	var btn = box.querySelector( '[data-lp-dd-btn]' );
+	var list = box.querySelector( '[data-lp-dd-list]' );
+	var val = box.querySelector( '[data-lp-dd-val]' );
+	var mono = box.querySelector( '[data-lp-dd-mono]' );
+	var opts = [].slice.call( list.querySelectorAll( '[role="option"]' ) );
 	var closer = box.querySelector( '[data-lp-dn-close]' );
 	var panes = [].slice.call( box.querySelectorAll( '[data-pane]' ) );
 	var reduce = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 	var from = null;
 	var timer = 0;
+	var cur = -1;
+	var active = -1;
 
 	// The current pane fades out, then the chosen one fades in.
 	function show( key ) {
 		clearTimeout( timer );
 		var next = panes.filter( function ( p ) { return p.getAttribute( 'data-pane' ) === key; } )[ 0 ];
-		var cur = panes.filter( function ( p ) { return p.classList.contains( 'is-on' ); } );
+		var on = panes.filter( function ( p ) { return p.classList.contains( 'is-on' ); } );
 		var swap = function () {
 			panes.forEach( function ( p ) { p.classList.remove( 'is-on', 'is-vis' ); } );
 			if ( next ) {
@@ -84,12 +91,54 @@
 				next.classList.add( 'is-vis' );
 			}
 		};
-		if ( ! cur.length || reduce ) {
+		if ( ! on.length || reduce ) {
 			swap();
 			return;
 		}
-		cur.forEach( function ( p ) { p.classList.remove( 'is-vis' ); } );
+		on.forEach( function ( p ) { p.classList.remove( 'is-vis' ); } );
 		timer = setTimeout( swap, 220 );
+	}
+
+	// Listbox: the highlighted option follows the arrow keys and the mouse.
+	function setActive( i ) {
+		active = i;
+		opts.forEach( function ( o, k ) { o.classList.toggle( 'is-active', k === i ); } );
+		if ( i >= 0 ) {
+			list.setAttribute( 'aria-activedescendant', opts[ i ].id );
+			opts[ i ].scrollIntoView( { block: 'nearest' } );
+		} else {
+			list.removeAttribute( 'aria-activedescendant' );
+		}
+	}
+	function isOpen() { return list.classList.contains( 'is-open' ); }
+	function openList() {
+		list.classList.add( 'is-open' );
+		btn.setAttribute( 'aria-expanded', 'true' );
+		setActive( cur >= 0 ? cur : 0 );
+		list.focus();
+	}
+	function closeList( refocus ) {
+		list.classList.remove( 'is-open' );
+		btn.setAttribute( 'aria-expanded', 'false' );
+		setActive( -1 );
+		if ( refocus ) {
+			btn.focus();
+		}
+	}
+	function choose( i ) {
+		cur = i;
+		opts.forEach( function ( o, k ) { o.setAttribute( 'aria-selected', k === i ? 'true' : 'false' ); } );
+		val.textContent = opts[ i ].getAttribute( 'data-name' );
+		mono.textContent = opts[ i ].getAttribute( 'data-mono' );
+		closeList( true );
+		show( opts[ i ].getAttribute( 'data-value' ) );
+	}
+	function resetPick() {
+		cur = -1;
+		opts.forEach( function ( o ) { o.setAttribute( 'aria-selected', 'false' ); } );
+		val.textContent = dd.getAttribute( 'data-choose' ) || '';
+		mono.textContent = '?';
+		show( '' );
 	}
 
 	function open( trigger ) {
@@ -100,11 +149,12 @@
 		setTimeout( function () { closer.focus(); }, 30 );
 	}
 
-	// Closing resets the dropdown once the dialog has faded out.
+	// Closing resets the method once the dialog has faded out.
 	function close() {
 		if ( ! box.classList.contains( 'is-open' ) ) {
 			return;
 		}
+		closeList( false );
 		box.classList.remove( 'is-open' );
 		box.setAttribute( 'aria-hidden', 'true' );
 		document.documentElement.style.overflow = '';
@@ -112,23 +162,36 @@
 			from.focus();
 		}
 		from = null;
-		setTimeout( function () {
-			sel.selectedIndex = 0;
-			show( '' );
-		}, 300 );
+		setTimeout( resetPick, 300 );
 	}
 
 	openers.forEach( function ( b ) {
 		b.addEventListener( 'click', function () { open( b ); } );
 	} );
-	sel.addEventListener( 'change', function () { show( sel.value ); } );
 	box.addEventListener( 'click', function ( event ) {
-		if ( event.target === box || event.target.closest( '[data-lp-dn-close]' ) ) {
+		var t = event.target;
+		if ( t === box || t.closest( '[data-lp-dn-close]' ) ) {
 			close();
 			return;
 		}
+		if ( t.closest( '[data-lp-dd-btn]' ) ) {
+			if ( isOpen() ) {
+				closeList( false );
+			} else {
+				openList();
+			}
+			return;
+		}
+		var o = t.closest( '[role="option"]' );
+		if ( o ) {
+			choose( opts.indexOf( o ) );
+			return;
+		}
+		if ( isOpen() && ! t.closest( '[data-lp-dd-list]' ) ) {
+			closeList( false );
+		}
 		// A link with {amount} in its URL gets the amount typed in its pane.
-		var go = event.target.closest( '.lp-dn-go' );
+		var go = t.closest( '.lp-dn-go' );
 		if ( go ) {
 			var input = go.parentNode.querySelector( '[data-lp-dn-amount]' );
 			var tpl = go.getAttribute( 'data-url' ) || '';
@@ -138,15 +201,48 @@
 			}
 		}
 	} );
+	list.addEventListener( 'mousemove', function ( event ) {
+		var o = event.target.closest( '[role="option"]' );
+		if ( o ) {
+			setActive( opts.indexOf( o ) );
+		}
+	} );
 	box.addEventListener( 'keydown', function ( event ) {
-		if ( event.key === 'Escape' ) {
+		var k = event.key;
+		if ( k === 'Escape' ) {
 			event.preventDefault();
-			close();
+			if ( isOpen() ) {
+				closeList( true );
+			} else {
+				close();
+			}
+			return;
+		}
+		if ( isOpen() ) {
+			var moves = { ArrowDown: ( active + 1 ) % opts.length, ArrowUp: ( active - 1 + opts.length ) % opts.length, Home: 0, End: opts.length - 1 };
+			if ( k in moves ) {
+				event.preventDefault();
+				setActive( moves[ k ] );
+				return;
+			}
+			if ( k === 'Enter' || k === ' ' ) {
+				event.preventDefault();
+				if ( active >= 0 ) {
+					choose( active );
+				}
+				return;
+			}
+			if ( k === 'Tab' ) {
+				closeList( false );
+			}
+		} else if ( document.activeElement === btn && ( k === 'ArrowDown' || k === 'ArrowUp' ) ) {
+			event.preventDefault();
+			openList();
 			return;
 		}
 		// Keep Tab inside the dialog.
-		if ( event.key === 'Tab' ) {
-			var f = [].filter.call( box.querySelectorAll( 'button, a[href], select, input' ), function ( n ) { return n.offsetParent !== null; } );
+		if ( k === 'Tab' ) {
+			var f = [].filter.call( box.querySelectorAll( 'button, a[href], input' ), function ( n ) { return n.offsetParent !== null; } );
 			if ( ! f.length ) {
 				return;
 			}

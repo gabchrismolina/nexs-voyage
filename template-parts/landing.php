@@ -70,8 +70,9 @@ $voyage_hero_btn = ( ! empty( $voyage_hero['get'] ) && ! empty( $voyage_contact[
 	'href'  => '#get',
 ) : $voyage_primary;
 
-// Donate dialog (contact.donate): only the methods that have a link or a QR image; none means no Donate button.
-$voyage_donate  = (array) ( $voyage_lp['donate'] ?? array() );
+// Donate dialog (voyage_content( 'donate' ), on pages with 'donate' => true): only the methods that have a link or a QR
+// image; none means no Donate button.
+$voyage_donate  = empty( $voyage_lp['donate'] ) ? array() : (array) voyage_content( 'donate' );
 $voyage_dn_grps = array();
 foreach ( (array) ( $voyage_donate['groups'] ?? array() ) as $voyage_grp ) {
 	$voyage_methods = array_values( array_filter( (array) ( $voyage_grp['methods'] ?? array() ), static fn( $m ) => ! empty( $m['key'] ) && ( ! empty( $m['url'] ) || ! empty( $m['qr'] ) ) ) );
@@ -421,17 +422,35 @@ $voyage_dn_on = $voyage_dn_grps && ! empty( $voyage_donate['button'] ) && ! empt
 				</div>
 				<button type="button" class="lp-dn-x" aria-label="<?php esc_attr_e( 'Close', 'nexs-voyage' ); ?>" data-lp-dn-close><?php voyage_icon( 'close', 18 ); ?></button>
 			</div>
-			<label class="lp-dn-lbl" for="lp-dn-sel"><?php echo esc_html( $voyage_donate['label'] ?? '' ); ?></label>
-			<select id="lp-dn-sel" class="lp-dn-sel" data-lp-dn-sel>
-				<option value="" selected disabled><?php echo esc_html( $voyage_donate['choose'] ?? '' ); ?></option>
-				<?php foreach ( $voyage_dn_grps as $voyage_grp ) : ?>
-					<optgroup label="<?php echo esc_attr( $voyage_grp['label'] ); ?>">
+			<?php // A listbox (assets/js/nexs-ai.js): the button shows the chosen method's tile and name. ?>
+			<span id="lp-dd-lbl" class="lp-dn-lbl"><?php echo esc_html( $voyage_donate['label'] ?? '' ); ?></span>
+			<div class="lp-dd" data-lp-dd data-choose="<?php echo esc_attr( $voyage_donate['choose'] ?? '' ); ?>">
+				<button type="button" class="lp-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lp-dd-list" aria-labelledby="lp-dd-lbl lp-dd-val" data-lp-dd-btn>
+					<span class="lp-dn-mono" aria-hidden="true" data-lp-dd-mono>?</span>
+					<span id="lp-dd-val" class="lp-dd-val" data-lp-dd-val><?php echo esc_html( $voyage_donate['choose'] ?? '' ); ?></span>
+					<span class="lp-dd-chev" aria-hidden="true"><?php voyage_icon( 'chevron-down', 18 ); ?></span>
+				</button>
+				<ul id="lp-dd-list" class="lp-dd-list" role="listbox" tabindex="-1" aria-labelledby="lp-dd-lbl" data-lp-dd-list>
+					<?php foreach ( $voyage_dn_grps as $voyage_grp ) : ?>
+						<?php if ( '' !== (string) $voyage_grp['label'] ) : ?>
+							<li role="presentation" class="lp-dd-grp"><?php echo esc_html( $voyage_grp['label'] ); ?></li>
+						<?php endif; ?>
 						<?php foreach ( $voyage_grp['methods'] as $voyage_m ) : ?>
-							<option value="<?php echo esc_attr( $voyage_m['key'] ); ?>"><?php echo esc_html( $voyage_m['name'] ?? $voyage_m['key'] ); ?></option>
+							<?php $voyage_mono = (string) ( $voyage_m['mono'] ?? mb_substr( (string) ( $voyage_m['name'] ?? $voyage_m['key'] ), 0, 1 ) ); ?>
+							<li role="option" id="lp-dd-o-<?php echo esc_attr( $voyage_m['key'] ); ?>" class="lp-dd-opt" aria-selected="false" data-value="<?php echo esc_attr( $voyage_m['key'] ); ?>" data-mono="<?php echo esc_attr( $voyage_mono ); ?>" data-name="<?php echo esc_attr( $voyage_m['name'] ?? $voyage_m['key'] ); ?>">
+								<span class="lp-dn-mono" aria-hidden="true"><?php echo esc_html( $voyage_mono ); ?></span>
+								<span class="lp-dd-txt">
+									<span class="lp-dd-name"><?php echo esc_html( $voyage_m['name'] ?? $voyage_m['key'] ); ?></span>
+									<?php if ( ! empty( $voyage_m['desc'] ) ) : ?>
+										<span class="lp-dd-desc"><?php echo esc_html( $voyage_m['desc'] ); ?></span>
+									<?php endif; ?>
+								</span>
+								<span class="lp-dd-tick" aria-hidden="true"><?php voyage_icon( 'tick', 18, 2 ); ?></span>
+							</li>
 						<?php endforeach; ?>
-					</optgroup>
-				<?php endforeach; ?>
-			</select>
+					<?php endforeach; ?>
+				</ul>
+			</div>
 			<?php foreach ( $voyage_dn_grps as $voyage_grp ) : ?>
 				<?php foreach ( $voyage_grp['methods'] as $voyage_m ) : ?>
 					<div class="lp-dn-pane" data-pane="<?php echo esc_attr( $voyage_m['key'] ); ?>">

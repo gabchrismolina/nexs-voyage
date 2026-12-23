@@ -156,6 +156,31 @@
 		} );
 	} );
 
+	/* ── "Let's connect" opens the Nexs AI chatbot ───────────────────── */
+	// The nexs-ai-chatbot plugin mounts its floating widget in an open shadow root on [data-nexs-chat];
+	// clicking its own launcher opens the chat. Without the widget the link stays a plain email link.
+	var chatLauncher = function () {
+		var host = document.querySelector( '[data-nexs-chat]' );
+		return host && host.shadowRoot ? host.shadowRoot.querySelector( '.nx-launcher' ) : null;
+	};
+	var chatButtons = [].slice.call( document.querySelectorAll( '[data-voyage-chat]' ) );
+	if ( chatButtons.length ) {
+		// Buttons with no email fallback stay hidden unless the widget shows up.
+		window.addEventListener( 'load', function () {
+			setTimeout( function () {
+				if ( chatLauncher() ) { chatButtons.forEach( function ( b ) { b.hidden = false; b.setAttribute( 'aria-haspopup', 'dialog' ); } ); }
+			}, 300 );
+		} );
+		chatButtons.forEach( function ( btn ) {
+			btn.addEventListener( 'click', function ( event ) {
+				var launcher = chatLauncher();
+				if ( ! launcher ) { return; }
+				event.preventDefault();
+				if ( launcher.getAttribute( 'aria-expanded' ) !== 'true' ) { launcher.click(); }
+			} );
+		} );
+	}
+
 	/* ── reviews carousel ────────────────────────────────────────────── */
 	[].forEach.call( document.querySelectorAll( '[data-reviews]' ), function ( wrap ) {
 		var track = wrap.querySelector( '[data-reviews-track]' );

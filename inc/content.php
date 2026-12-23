@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Get one block of front-page content.
  *
- * @param string $key nav|hero|stack|sections|project_filters|expertise|experience|projects|reviews|completed_jobs|cv|nexs_ai|ereseller_hub|login_authenticator.
+ * @param string $key nav|hero|stack|sections|project_filters|expertise|experience|projects|reviews|completed_jobs|agents_cta|cv|nexs_ai|ereseller_hub|login_authenticator.
  * @return array
  */
 function voyage_content( $key ) {
@@ -105,6 +105,16 @@ function voyage_default_content() {
 				'title'   => 'Agents at work',
 				'intro'   => 'Live view of my nexs-agentic stack: a lead agent plans each request, then a researcher, a designer, a developer and a tester take the steps.',
 			),
+		),
+
+		// Panel at the end of the Agents section. Its button opens the Nexs AI chatbot (the plugin's own launcher, see assets/js/voyage.js),
+		// or an email with 'subject' to the Customizer address when the chatbot isn't on the page.
+		'agents_cta'     => array(
+			'label'   => 'build one with me',
+			'title'   => 'Need an agent pipeline like this?',
+			'text'    => 'Want a team of AI agents that plans and finishes work for your business? Let\'s talk about what you would like to automate.',
+			'button'  => 'Let\'s connect',
+			'subject' => 'An agent pipeline for my business',
 		),
 
 		// Completed jobs, under the Agents card (not a numbered section, no nav entry): requests the nexs-agentic
@@ -588,7 +598,7 @@ function voyage_default_content() {
 				'key'        => 'n8n',
 				'kind'       => 'Workflow automation',
 				'meta'       => 'bookkeeping · n8n',
-				'title'      => 'Drive Expense Sync',
+				'title'      => 'AI-Powered Drive Expense Sync',
 				'note'       => 'Live project URL withheld due to a non-disclosure agreement (NDA)',
 				'summary'    => 'An n8n workflow that finds invoice PDFs and images in nested Google Drive folders, reads bookkeeping data from structured filenames, and keeps a Google Sheets expense ledger in sync — without duplicates, with every write verified and logged.',
 				'tags'       => array( 'n8n', 'Google Drive API', 'Google Sheets API', 'OAuth2', 'JavaScript' ),
@@ -600,7 +610,7 @@ function voyage_default_content() {
 				),
 				'shots'      => array(
 					array(
-						'image'  => 'assets/images/n8n/call-flow.png',
+						'image'  => 'assets/images/n8n/path-of-an-invoice.png',
 						'group'  => 'n8n workflow',
 						'title'  => 'The path of an invoice',
 						'desc'   => 'Invoices in Google Drive are read from their filenames and synced into the Google Sheets ledger, with every write read back and logged.',
@@ -611,14 +621,47 @@ function voyage_default_content() {
 						),
 					),
 					array(
-						'image'  => 'assets/images/n8n/workflow.png',
+						'image'  => 'assets/images/n8n/ai-invoice-scanner.png',
+						'group'  => 'n8n workflow',
+						'title'  => 'AI Invoice Scanner',
+						'desc'   => 'A sub-workflow the main sync calls for each invoice. It downloads the file from Drive, builds a scan request, sends it to the AI scanner and parses the result.',
+						'points' => array(
+							'Called by the sync workflow, or run by hand with a test file',
+							'Invoices that are not ready to scan skip the scanner',
+							'Scan results are appended and handed back to the sync',
+						),
+					),
+					array(
+						'image'  => 'assets/images/n8n/invoice-to-spreadsheet.png',
 						'group'  => 'n8n workflow',
 						'title'  => 'Invoice to Spreadsheet',
-						'desc'   => 'The full sync: discover invoices in Drive, parse and validate each filename, insert or skip, verify every write, and remove expenses whose invoices are gone.',
+						'desc'   => 'The original sync: discover invoices in Drive, parse and validate each filename, insert or skip, verify every write, and remove expenses whose invoices are gone.',
 						'points' => array(
 							'Year → month → invoice folder discovery in Google Drive',
 							'Insert, duplicate-skip and review-exception branches',
 							'Read-back verification with audit and exception logs',
+						),
+					),
+					array(
+						'image'  => 'assets/images/n8n/format-probe.png',
+						'group'  => 'n8n workflow',
+						'title'  => 'Expense format probe',
+						'desc'   => 'A small test workflow that checks how the Google Sheets expense cells handle dates and amounts before the sync writes to them.',
+						'points' => array(
+							'Writes a probe value, then reads it back formatted and unformatted',
+							'Clears the probe cells and verifies they are empty again',
+							'Run by hand with a manual trigger',
+						),
+					),
+					array(
+						'image'  => 'assets/images/n8n/ai-scanner-workflow.png',
+						'group'  => 'n8n workflow',
+						'title'  => 'Invoice to Spreadsheet (AI Scanner)',
+						'desc'   => 'The full sync with the AI scanner added. Invoices that need it are scanned, the results are combined with the filename data, and Drive files are renamed when needed.',
+						'points' => array(
+							'A “Needs AI Scan?” branch calls the AI Invoice Scanner',
+							'Scanned and parsed data are combined before the duplicate check',
+							'Rename planning with its own audit and exception logs',
 						),
 					),
 				),

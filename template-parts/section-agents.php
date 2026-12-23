@@ -121,4 +121,28 @@ foreach ( (array) voyage_content( 'project_filters' ) as $voyage_filter ) {
 			</div>
 		</div>
 	<?php endif; ?>
+
+	<?php
+	// "Let's connect": voyage.js opens the Nexs AI chatbot with it when the plugin's launcher is on the page; otherwise it is an email link.
+	$voyage_cta = (array) voyage_content( 'agents_cta' );
+	if ( ! empty( $voyage_cta['title'] ) && ! empty( $voyage_cta['button'] ) ) :
+		$voyage_cta_mail = voyage_mod( 'email' ) ? 'mailto:' . voyage_mod( 'email' ) . ( empty( $voyage_cta['subject'] ) ? '' : '?subject=' . rawurlencode( $voyage_cta['subject'] ) ) : '';
+		?>
+		<div class="v-cta" data-reveal>
+			<div class="v-cta__text">
+				<?php if ( ! empty( $voyage_cta['label'] ) ) : ?>
+					<div class="v-eyebrow"><?php echo esc_html( $voyage_cta['label'] ); ?></div>
+				<?php endif; ?>
+				<h3 class="v-cta__title"><?php echo esc_html( $voyage_cta['title'] ); ?></h3>
+				<?php if ( ! empty( $voyage_cta['text'] ) ) : ?>
+					<p class="v-cta__lede"><?php echo esc_html( $voyage_cta['text'] ); ?></p>
+				<?php endif; ?>
+			</div>
+			<?php if ( $voyage_cta_mail ) : ?>
+				<a class="v-btn v-btn--primary v-cta__btn" href="<?php echo esc_url( $voyage_cta_mail, array( 'mailto' ) ); ?>" data-voyage-chat><?php echo esc_html( $voyage_cta['button'] ); ?></a>
+			<?php else : ?>
+				<button type="button" class="v-btn v-btn--primary v-cta__btn" data-voyage-chat hidden><?php echo esc_html( $voyage_cta['button'] ); ?></button>
+			<?php endif; ?>
+		</div>
+	<?php endif; ?>
 </section>

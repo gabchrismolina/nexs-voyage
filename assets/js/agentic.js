@@ -243,94 +243,6 @@
 	var jobs = el( 'ol', 'v-ag__jobs', box );
 	jobs.setAttribute( 'aria-label', 'Latest agent jobs' );
 
-	// The completed-jobs strip under the card (template-parts/section-agents.php): a card per finished request.
-	var done = document.querySelector( '[data-agents-done]' );
-	var doneList = done && done.querySelector( '[data-agents-done-list]' );
-
-	/* ── "Download" on a finished job (dialog in template-parts/section-agents.php) ── */
-
-	var ra = document.querySelector( '[data-access-dialog]' );
-	if ( ra && ra.showModal ) {
-		var raForm = ra.querySelector( '[data-access-form]' );
-		var raSlot = function ( n ) { return ra.querySelector( '[data-ra="' + n + '"]' ); };
-		var raJob = null, raTrigger = null, raFrom = null;
-		var raError = function ( msg ) { var e = raSlot( 'error' ); e.textContent = msg || ''; e.hidden = ! msg; };
-		var raFill = function ( tpl, a, b ) { return String( tpl || '' ).split( '%1$s' ).join( a ).split( '%2$s' ).join( b ); };
-		var raOpen = function ( event ) {
-			var b = event.target.closest && event.target.closest( '[data-req-job]' );
-			if ( ! b ) { return; }
-			// Inside a request's summary row, the click mustn't also open or close its steps.
-			event.preventDefault();
-			raJob = { id: b.getAttribute( 'data-req-job' ), title: b.getAttribute( 'data-req-title' ) || '' };
-			raTrigger = b;
-			raFrom = event.currentTarget;
-			raSlot( 'job' ).textContent = b.getAttribute( 'data-req-label' ) || '';
-			raSlot( 'title' ).textContent = raJob.title;
-			raForm.reset();
-			raError( '' );
-			raSlot( 'form' ).hidden = false;
-			raSlot( 'sent' ).hidden = true;
-			ra.showModal();
-			document.documentElement.style.overflow = 'hidden';
-			var first = raForm.querySelector( 'input[name="name"]' );
-			if ( first ) { first.focus(); }
-		};
-		jobs.addEventListener( 'click', raOpen );
-		if ( doneList ) { doneList.addEventListener( 'click', raOpen ); }
-		// Release the page and return focus (to the same job's button if a refresh redrew it); safe to call twice.
-		var raDone = function () {
-			if ( ra.open ) { ra.close(); }
-			document.documentElement.style.overflow = '';
-			if ( raJob ) {
-				var t = raTrigger && raTrigger.isConnected ? raTrigger : ( raFrom || jobs ).querySelector( '[data-req-job="' + raJob.id + '"]' );
-				raJob = raTrigger = raFrom = null;
-				if ( t ) { t.focus(); }
-			}
-		};
-		ra.addEventListener( 'click', function ( event ) {
-			if ( event.target === ra || event.target.closest( '[data-access-close]' ) ) { raDone(); }
-		} );
-		ra.addEventListener( 'keydown', function ( event ) {
-			if ( event.key === 'Escape' ) { event.preventDefault(); raDone(); }
-		} );
-		ra.addEventListener( 'close', raDone );
-		raForm.addEventListener( 'submit', function ( event ) {
-			event.preventDefault();
-			if ( ! raJob ) { return; }
-			var data = new FormData( raForm ), job = raJob;
-			var send = raForm.querySelector( '[type="submit"]' );
-			send.disabled = true;
-			raError( '' );
-			window.fetch( ra.getAttribute( 'data-access-url' ), {
-				method: 'POST',
-				credentials: 'omit',
-				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify( {
-					job: Number( job.id ),
-					name: String( data.get( 'name' ) || '' ),
-					email: String( data.get( 'email' ) || '' ),
-					message: String( data.get( 'message' ) || '' ),
-					website: String( data.get( 'website' ) || '' )
-				} )
-			} )
-				.then( function ( r ) {
-					return r.json().catch( function () { return {}; } ).then( function ( body ) {
-						if ( ! r.ok ) { throw new Error( body && body.message ? body.message : '' ); }
-					} );
-				} )
-				.then( function () {
-					var name = String( data.get( 'name' ) || '' ).trim().split( /\s+/ )[ 0 ] || 'there';
-					raSlot( 'thanks' ).textContent = raFill( ra.getAttribute( 'data-thanks' ), name, job.title );
-					raSlot( 'form' ).hidden = true;
-					raSlot( 'sent' ).hidden = false;
-					var c = raSlot( 'sent' ).querySelector( '[data-access-close]' );
-					if ( c ) { c.focus(); }
-				} )
-				.catch( function ( e ) { raError( e && e.message ? e.message : ra.getAttribute( 'data-error' ) ); } )
-				.then( function () { send.disabled = false; } );
-		} );
-	}
-
 	/* ── fit the fixed 880 × 456 drawing into the column ─────────────── */
 
 	function fit() {
@@ -416,16 +328,6 @@
 		var time = el( 'time', 'v-ag__time', row, ago( j.finishedAt || j.startedAt || j.createdAt ) );
 		time.dateTime = j.finishedAt || j.startedAt || j.createdAt || '';
 		time.setAttribute( 'data-ago', time.dateTime );
-		// A finished request (not one of its worker steps) can be asked for: the dialog below sends it.
-		var act = el( 'span', 'v-ag__act', row );
-		if ( state === 'done' && j.id && ! j.parentId ) {
-			var req = el( 'button', 'v-ag__req', act, 'Download' );
-			req.type = 'button';
-			req.setAttribute( 'data-req-job', String( j.id ) );
-			req.setAttribute( 'data-req-label', '#' + j.id );
-			req.setAttribute( 'data-req-title', j.title );
-			req.setAttribute( 'aria-label', 'Download: ' + j.title );
-		}
 		return { row: row, title: t };
 	}
 
@@ -440,11 +342,7 @@
 
 	function renderJobs( list, live ) {
 		// Keep keyboard focus on the same request across a refresh.
-		var ae = document.activeElement, focused = null;
-		if ( ae && jobs.contains( ae ) ) {
-			focused = ae.getAttribute( 'data-req-job' ) ? '[data-req-job="' + ae.getAttribute( 'data-req-job' ) + '"]'
-				: ae.getAttribute( 'data-job' ) ? '[data-job="' + ae.getAttribute( 'data-job' ) + '"]' : null;
-		}
+		var focused = document.activeElement && jobs.contains( document.activeElement ) ? document.activeElement.getAttribute( 'data-job' ) : null;
 		jobs.textContent = '';
 		if ( ! list.length ) {
 			el( 'li', 'v-ag__empty', jobs, 'No jobs yet. The next one shows here as it runs.' );
@@ -485,53 +383,8 @@
 				step.title.textContent = k.title;
 				ol.appendChild( step.row );
 			} );
+			if ( focused === String( j.id ) ) main.row.focus();
 		} );
-		var back = focused && jobs.querySelector( focused );
-		if ( back ) back.focus();
-	}
-
-	/** The completed-jobs strip: every finished request in the snapshot, in its order; hidden while there is none. */
-	function renderDone( list ) {
-		if ( ! doneList ) return;
-		var ae = document.activeElement;
-		var focused = ae && doneList.contains( ae ) ? ae.getAttribute( 'data-req-job' ) : null;
-		var steps = {};
-		list.forEach( function ( j ) { if ( j.parentId ) ( steps[ j.parentId ] = steps[ j.parentId ] || [] ).push( j ); } );
-		var finished = list.filter( function ( j ) {
-			return j.id && ! j.parentId && groupState( [ j ].concat( steps[ j.id ] || [] ) ) === 'done';
-		} );
-		doneList.textContent = '';
-		done.hidden = ! finished.length;
-		finished.forEach( function ( j ) {
-			var kids = steps[ j.id ] || [];
-			// Built by the developer when it took a step, else by whoever ran the request.
-			var by = kids.some( function ( k ) { return k.agent === 'developer'; } ) ? 'developer' : j.agent;
-			var a = AGENTS[ by ];
-			var card = el( 'li', 'v-done__card', doneList );
-			card.style.setProperty( '--c', 'var(' + ( a ? a.c : '--muted' ) + ')' );
-			var meta = el( 'div', 'v-done__meta', card );
-			el( 'span', '', meta, '#' + j.id );
-			var st = el( 'span', 'v-done__state', meta );
-			el( 'i', '', st );
-			var at = j.finishedAt || j.startedAt || j.createdAt || '';
-			st.appendChild( document.createTextNode( at ? 'done · ' : 'done' ) );
-			if ( at ) {
-				var time = el( 'time', '', st, ago( at ) );
-				time.dateTime = at;
-				time.setAttribute( 'data-ago', at );
-			}
-			el( 'h3', 'v-done__title', card, j.title );
-			var foot = el( 'div', 'v-done__foot', card );
-			el( 'span', 'v-done__by', foot, 'Built by the ' + ( a ? a.name : by ) + ' agent' );
-			var req = el( 'button', 'v-ag__req', foot, 'Download' );
-			req.type = 'button';
-			req.setAttribute( 'data-req-job', String( j.id ) );
-			req.setAttribute( 'data-req-label', '#' + j.id );
-			req.setAttribute( 'data-req-title', j.title );
-			req.setAttribute( 'aria-label', 'Download: ' + j.title );
-		} );
-		var back = focused && doneList.querySelector( '[data-req-job="' + focused + '"]' );
-		if ( back ) back.focus();
 	}
 
 	function renderStatus() {
@@ -540,7 +393,6 @@
 		status.setAttribute( 'data-state', live ? 'live' : 'standby' );
 		statusText.textContent = live ? 'Live · updated ' + ago( snap.receivedAt || snap.sentAt ) : 'Live · standing by';
 		[].forEach.call( jobs.querySelectorAll( '[data-ago]' ), function ( t ) { t.textContent = ago( t.getAttribute( 'data-ago' ) ); } );
-		if ( doneList ) [].forEach.call( doneList.querySelectorAll( '[data-ago]' ), function ( t ) { t.textContent = ago( t.getAttribute( 'data-ago' ) ); } );
 		return live;
 	}
 
@@ -586,7 +438,6 @@
 		totalsText.textContent = t && t.jobs ? t.jobs + ( t.jobs === 1 ? ' job' : ' jobs' ) + ' · ' + t.done + ' done' + ( t.failed ? ' · ' + t.failed + ' failed' : '' ) : '';
 		renderLanes( byId, live );
 		renderJobs( snap && snap.jobs || [], live );
-		renderDone( snap && snap.jobs || [] );
 	}
 
 	/* ── read the snapshot ────────────────────────────────────────────── */

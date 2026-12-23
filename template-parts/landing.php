@@ -1,12 +1,13 @@
 <?php
 /**
- * A plugin landing page, built from voyage_content( $args['key'] ) (nexs_ai, ereseller_hub). Loaded by the page
- * templates in page-templates/ (nexs-ai.php, ereseller-hub.php).
+ * A plugin landing page, built from voyage_content( $args['key'] ) (nexs_ai, ereseller_hub, login_authenticator).
+ * Loaded by the page templates in page-templates/ (nexs-ai.php, ereseller-hub.php, login-authenticator.php).
  *
  * A standalone document with its own styles (assets/css/nexs-ai.css) and no site header or footer, as in the design.
  * The hero network canvas and the nav highlight come from assets/js/voyage.js; the screenshot tabs from
  * assets/js/nexs-ai.js. Mail links go to the Customizer email, each with its own subject. The hero shows a chat
- * ('chat') or a channel card ('channels'); sections without content are skipped.
+ * ('chat'), a channel card ('channels') or a screenshot (hero.image); sections without content are skipped. The main
+ * button is "Request a demo" by email (hero.demo), or a download link (hero.download, hero.download_url) instead.
  *
  * @package Voyage
  */
@@ -50,7 +51,19 @@ $voyage_tile = static function ( $icon, $solid = false ) {
 	echo '</span>';
 };
 
-$voyage_demo_href = $voyage_mailto( $voyage_hero['demo_subject'] ?? '' );
+// The main button, in the hero and the contact section: a download link when the page has one, else the demo email.
+if ( ! empty( $voyage_hero['download'] ) ) {
+	$voyage_primary = array(
+		'label' => $voyage_hero['download'],
+		'href'  => ! empty( $voyage_hero['download_url'] ) ? $voyage_hero['download_url'] : '#',
+	);
+} else {
+	$voyage_demo_href = $voyage_mailto( $voyage_hero['demo_subject'] ?? '' );
+	$voyage_primary   = $voyage_demo_href && ! empty( $voyage_hero['demo'] ) ? array(
+		'label' => $voyage_hero['demo'],
+		'href'  => $voyage_demo_href,
+	) : null;
+}
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -124,8 +137,8 @@ $voyage_demo_href = $voyage_mailto( $voyage_hero['demo_subject'] ?? '' );
 						<p class="lp-hero__lede"><?php echo esc_html( $voyage_hero['lede'] ); ?></p>
 					<?php endif; ?>
 					<div class="lp-actions">
-						<?php if ( $voyage_demo_href && ! empty( $voyage_hero['demo'] ) ) : ?>
-							<a href="<?php echo esc_url( $voyage_demo_href, array( 'mailto' ) ); ?>" class="lp-btn lp-btn-primary"><?php echo esc_html( $voyage_hero['demo'] ); ?></a>
+						<?php if ( $voyage_primary ) : ?>
+							<a href="<?php echo esc_url( $voyage_primary['href'], array( 'http', 'https', 'mailto' ) ); ?>" class="lp-btn lp-btn-primary"><?php echo esc_html( $voyage_primary['label'] ); ?></a>
 						<?php endif; ?>
 						<?php if ( ! empty( $voyage_hero['secondary'] ) ) : ?>
 							<a href="#inside" class="lp-btn lp-btn-ghost"><?php echo esc_html( $voyage_hero['secondary'] ); ?></a>
@@ -175,6 +188,12 @@ $voyage_demo_href = $voyage_mailto( $voyage_hero['demo_subject'] ?? '' );
 									<?php endforeach; ?>
 								</ul>
 							</div>
+						</div>
+					</div>
+				<?php elseif ( ! empty( $voyage_hero['image'] ) ) : ?>
+					<div class="lp-hero__demo">
+						<div class="lp-card lp-hero__shot">
+							<img class="lp-shot" src="<?php echo esc_url( voyage_image_url( $voyage_hero['image'] ) ); ?>" alt="<?php echo esc_attr( $voyage_hero['image_alt'] ?? '' ); ?>" decoding="async">
 						</div>
 					</div>
 				<?php endif; ?>
@@ -241,16 +260,22 @@ $voyage_demo_href = $voyage_mailto( $voyage_hero['demo_subject'] ?? '' );
 							aria-selected="<?php echo 0 === $voyage_i ? 'true' : 'false'; ?>" tabindex="<?php echo 0 === $voyage_i ? '0' : '-1'; ?>"
 							data-src="<?php echo esc_url( voyage_image_url( $voyage_tab['image'] ?? '' ) ); ?>"
 							data-alt="<?php echo esc_attr( $voyage_tab['title'] ?? '' ); ?>"
-							data-page="<?php echo esc_attr( $voyage_tab['page'] ?? '' ); ?>">
+							data-page="<?php echo esc_attr( $voyage_tab['page'] ?? '' ); ?>"
+							<?php if ( ! empty( $voyage_tab['url'] ) ) : ?>
+								data-url="<?php echo esc_attr( $voyage_tab['url'] ); ?>"
+							<?php endif; ?>
+							<?php if ( ! empty( $voyage_tab['narrow'] ) ) : ?>
+								data-narrow="1"
+							<?php endif; ?>>
 							<b><?php echo esc_html( $voyage_tab['title'] ?? '' ); ?></b>
 							<span><?php echo esc_html( $voyage_tab['text'] ?? '' ); ?></span>
 						</button>
 					<?php endforeach; ?>
 				</div>
 				<div class="lp-win" id="lp-win" role="tabpanel" aria-labelledby="lp-tab-0">
-					<div class="lp-win__bar" aria-hidden="true"><i></i><i></i><i></i><span data-lp-url><?php echo esc_html( $voyage_prefix . ( $voyage_first['page'] ?? '' ) ); ?></span></div>
+					<div class="lp-win__bar" aria-hidden="true"><i></i><i></i><i></i><span data-lp-url><?php echo esc_html( ! empty( $voyage_first['url'] ) ? $voyage_first['url'] : $voyage_prefix . ( $voyage_first['page'] ?? '' ) ); ?></span></div>
 					<div class="lp-win__stage" data-lp-stage>
-						<div class="lp-win__body" data-lp-body>
+						<div class="lp-win__body<?php echo empty( $voyage_first['narrow'] ) ? '' : ' is-narrow'; ?>" data-lp-body>
 							<img src="<?php echo esc_url( voyage_image_url( $voyage_first['image'] ?? '' ) ); ?>" alt="<?php echo esc_attr( $voyage_first['title'] ?? '' ); ?>" decoding="async" data-lp-img>
 						</div>
 						<div class="lp-win__load" aria-hidden="true"><span></span></div>
@@ -335,8 +360,8 @@ $voyage_demo_href = $voyage_mailto( $voyage_hero['demo_subject'] ?? '' );
 							<p class="lp-cta__text"><?php echo esc_html( $voyage_contact['text'] ); ?></p>
 						<?php endif; ?>
 						<div class="lp-actions">
-							<?php if ( $voyage_demo_href && ! empty( $voyage_hero['demo'] ) ) : ?>
-								<a href="<?php echo esc_url( $voyage_demo_href, array( 'mailto' ) ); ?>" class="lp-btn lp-btn-primary"><?php echo esc_html( $voyage_hero['demo'] ); ?></a>
+							<?php if ( $voyage_primary ) : ?>
+								<a href="<?php echo esc_url( $voyage_primary['href'], array( 'http', 'https', 'mailto' ) ); ?>" class="lp-btn lp-btn-primary"><?php echo esc_html( $voyage_primary['label'] ); ?></a>
 							<?php endif; ?>
 						</div>
 					</div>

@@ -123,6 +123,9 @@ body.v-lp-body { margin: 0; background: var(--bg); color: var(--ink); font-famil
 
 /* Chat mock */
 .lp-chat { width: 100%; max-width: 440px; padding: 18px; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .6); }
+/* A screenshot in the hero, in place of the chat (login_authenticator). */
+.lp-hero__shot { width: 100%; max-width: 400px; padding: 14px; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .6); }
+.lp-shot { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel2); }
 .lp-chat__bar { display: flex; align-items: center; gap: 10px; padding: 2px 4px 14px; border-bottom: 1px solid var(--line); }
 .lp-chat__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 .lp-chat__name { font-weight: 600; font-size: 15px; }
@@ -216,6 +219,8 @@ body.v-lp-body { margin: 0; background: var(--bg); color: var(--ink); font-famil
 .lp-win__stage { position: relative; }
 .lp-win__body { max-height: clamp(380px, 46vw, 660px); overflow-y: auto; background: #fff; }
 .lp-win__body img { display: block; width: 100%; height: auto; transition: opacity .25s; }
+.lp-win__body.is-narrow { background: #f0f0f1; }
+.lp-win__body.is-narrow img { max-width: 520px; margin: 0 auto; }
 .lp-win__stage.is-loading .lp-win__body { min-height: 300px; }
 .lp-win__stage.is-loading .lp-win__body img { opacity: .15; }
 .lp-win__load { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; opacity: 0; transition: opacity .2s; }

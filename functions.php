@@ -7,17 +7,18 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VOYAGE_VERSION', '2.45.0' );
+define( 'VOYAGE_VERSION', '2.46.0' );
 define( 'VOYAGE_CV_TEMPLATE', 'page-templates/cv.php' );
 define( 'VOYAGE_NEXS_AI_TEMPLATE', 'page-templates/nexs-ai.php' );
 define( 'VOYAGE_EHUB_TEMPLATE', 'page-templates/ereseller-hub.php' );
+define( 'VOYAGE_AUTH_TEMPLATE', 'page-templates/login-authenticator.php' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/favicon.php';
 require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/agentic.php';
-require get_template_directory() . '/inc/requests.php';
+require get_template_directory() . '/inc/admin.php';
 
 /**
  * Theme supports and menus.
@@ -58,7 +59,7 @@ function voyage_assets() {
 	}
 	// The plugin landing pages (template-parts/landing.php) are standalone too, sharing one stylesheet. They reuse
 	// voyage.js for the hero network canvas and the nav highlight, plus their own script for the screenshot tabs.
-	if ( is_page_template( array( VOYAGE_NEXS_AI_TEMPLATE, VOYAGE_EHUB_TEMPLATE ) ) ) {
+	if ( is_page_template( array( VOYAGE_NEXS_AI_TEMPLATE, VOYAGE_EHUB_TEMPLATE, VOYAGE_AUTH_TEMPLATE ) ) ) {
 		wp_enqueue_style( 'voyage-nexs-ai', $uri . '/assets/css/nexs-ai.css', array( 'voyage-fonts' ), VOYAGE_VERSION );
 		foreach ( array( 'voyage' => 'voyage.js', 'voyage-nexs-ai' => 'nexs-ai.js' ) as $handle => $file ) {
 			wp_enqueue_script(
@@ -434,6 +435,12 @@ function voyage_icon( $name, $size = 18, $stroke = 1.75, $class = '' ) {
 		'pulse'    => '<path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>',
 		'percent'  => '<line x1="19" x2="5" y1="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle>',
 		'palette'  => '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>',
+		'smartphone'  => '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path>',
+		'toggle'      => '<rect width="20" height="12" x="2" y="6" rx="6" ry="6"></rect><circle cx="16" cy="12" r="2"></circle>',
+		'list-checks' => '<path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path>',
+		'rotate-ccw'  => '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path>',
+		'log-in'      => '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path>',
+		'qr-code'     => '<rect width="5" height="5" x="3" y="3" rx="1"></rect><rect width="5" height="5" x="16" y="3" rx="1"></rect><rect width="5" height="5" x="3" y="16" rx="1"></rect><path d="M21 16h-3a2 2 0 0 0-2 2v3"></path><path d="M21 21v.01"></path><path d="M12 7v3a2 2 0 0 1-2 2H7"></path><path d="M3 12h.01"></path><path d="M12 3h.01"></path><path d="M12 16v.01"></path><path d="M16 12h1"></path><path d="M21 12v.01"></path><path d="M12 21v-1"></path>',
 	);
 	if ( ! isset( $paths[ $name ] ) ) {
 		return;

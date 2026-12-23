@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Get one block of front-page content.
  *
- * @param string $key nav|hero|stack|sections|project_filters|expertise|experience|projects|reviews|cv|nexs_ai|ereseller_hub.
+ * @param string $key nav|hero|stack|sections|project_filters|expertise|experience|projects|reviews|cv|nexs_ai|ereseller_hub|login_authenticator.
  * @return array
  */
 function voyage_content( $key ) {
@@ -1744,6 +1744,78 @@ function voyage_default_content() {
 					array( 'icon' => 'arrows', 'title' => 'One catalogue, many channels', 'text' => 'Products live in WordPress and feed eBay and your resellers.' ),
 					array( 'icon' => 'percent', 'title' => 'Pricing that covers the fees', 'text' => 'Rules turn store prices into eBay prices automatically.' ),
 					array( 'icon' => 'cart', 'title' => 'Orders in one place', 'text' => 'Checkout, payments and fulfilment in your own store.' ),
+				),
+			),
+		),
+
+		// Landing page for the Nexs – Login Authenticator plugin (page template "Login Authenticator landing").
+		// Same shape as nexs_ai, with a screenshot in the hero ('image') and no stack or price section. Its main button
+		// is "Download it here" (hero.download), linking to hero.download_url; '#' until that is set.
+		'login_authenticator' => array(
+			'title'        => 'Nexs – Login Authenticator',
+			'mail_subject' => 'Nexs – Login Authenticator',
+			'back_label'   => 'Back to the portfolio',
+			'nav'          => array(
+				'features' => 'Features',
+				'how'      => 'How it works',
+				'inside'   => 'Inside',
+			),
+			'hero'         => array(
+				'eyebrow'      => 'WordPress plugin · 2026',
+				'title'        => 'Nexs {–} Login Authenticator',
+				'lede'         => 'Two-step login for WordPress. After the password, every user enters a 6-digit code from their authenticator app, on every login form. One switch turns it on, and an admin screen shows who is set up.',
+				'download'     => 'Download it here',
+				'download_url' => '',
+				'secondary'    => 'See the screens',
+				'image'        => 'assets/images/authenticator/login-code.png',
+				'image_alt'    => 'The login code step: a 6-digit code field and a Verify and continue button',
+			),
+			'features'     => array(
+				'eyebrow' => '01 - features',
+				'title'   => 'Strong login, light on users',
+				'intro'   => 'A code after the password, set up in a minute, and a clear view for the admin.',
+				'items'   => array(
+					array( 'icon' => 'shield', 'title' => 'A code on every login', 'text' => 'After the password, everyone enters a 6-digit code from their authenticator app, on every login form.', 'meta' => 'password · 6-digit code · every form', 'featured' => true ),
+					array( 'icon' => 'smartphone', 'title' => 'Works with your app', 'text' => 'Scan a QR code with an app such as Google Authenticator, or type the setup key by hand.', 'meta' => 'qr code · setup key · copy key' ),
+					array( 'icon' => 'toggle', 'title' => 'One switch for everyone', 'text' => 'Turn it on once. Anyone without an authenticator sets it up at their next login.', 'meta' => 'on · off · next login' ),
+					array( 'icon' => 'list-checks', 'title' => 'See who is covered', 'text' => 'An enrollment count and progress bar, plus filters for enabled and not set up users.', 'meta' => 'all · enabled · not set up' ),
+					array( 'icon' => 'rotate-ccw', 'title' => 'Reset a lost phone', 'text' => 'Reset any user from the table. The login screen tells them to ask a site administrator.', 'meta' => 'reset · per user · admin only' ),
+					array( 'icon' => 'log-in', 'title' => 'Clear next steps', 'text' => 'Each user shows what happens next: asks for a code, or sets up an authenticator.', 'meta' => 'next login · per user · at a glance' ),
+				),
+			),
+			'how'          => array(
+				'eyebrow' => '02 - how it works',
+				'title'   => 'Password first. Then the code.',
+				'intro'   => 'Nothing changes for the first step. The second step is what keeps a stolen password from being enough.',
+				'steps'   => array(
+					array( 'icon' => 'toggle', 'title' => 'Admin turns it on', 'text' => 'Switch on “Require authenticator code” in Settings. Existing users are asked to set up at their next login.', 'meta' => 'settings · on · saved' ),
+					array( 'icon' => 'qr-code', 'title' => 'User sets up', 'text' => 'They scan the QR code, or type the setup key, then confirm with the first code.', 'meta' => 'scan · key · confirm' ),
+					array( 'icon' => 'lock', 'title' => 'Password, as usual', 'text' => 'Nothing changes for the first step of login.', 'meta' => 'username · password' ),
+					array( 'icon' => 'shield', 'title' => 'Code decides', 'text' => 'The 6-digit code from the app lets them in. It changes every 30 seconds.', 'meta' => '6 digits · 30 s · verify', 'gate' => true ),
+				),
+			),
+			// url: the window bar's text for that screen (in place of url_prefix + page); narrow: a portrait screenshot, centred.
+			'inside'       => array(
+				'eyebrow'    => '03 - inside',
+				'title'      => 'From admin screen to login form',
+				'intro'      => 'The settings page for admins, and the two screens your users see.',
+				'tabs_label' => 'Plugin screens',
+				'tabs'       => array(
+					array( 'title' => 'Admin dashboard', 'text' => 'Turn it on for everyone, watch enrollment and reset a lost authenticator.', 'url' => 'yoursite.com/wp-admin · Settings · Nexs Authenticator', 'image' => 'assets/images/authenticator/admin.png' ),
+					array( 'title' => 'Set up in one screen', 'text' => 'A QR code, a setup key with a copy button, and the first code to finish.', 'url' => 'yoursite.com · Login · Set up your authenticator', 'image' => 'assets/images/authenticator/setup.png' ),
+					array( 'title' => 'The code step', 'text' => 'A short step on every login form, with a way back and what to do if the phone is lost.', 'url' => 'yoursite.com · Login · Enter your code', 'image' => 'assets/images/authenticator/login-code.png', 'narrow' => true ),
+				),
+			),
+			// The button reuses hero.download / hero.download_url.
+			'contact'      => array(
+				'eyebrow'    => '04 - contact',
+				'title'      => 'Want it on {your site?}',
+				'text'       => 'Tell me about your site and who logs in. I will show you how the plugin would fit.',
+				'card_label' => 'what you get',
+				'points'     => array(
+					array( 'icon' => 'lock', 'title' => 'A code on every login', 'text' => 'Everyone enters a code after the password.' ),
+					array( 'icon' => 'qr-code', 'title' => 'Setup in one screen', 'text' => 'Scan the QR code or type the key.' ),
+					array( 'icon' => 'rotate-ccw', 'title' => 'Reset when needed', 'text' => 'An admin resets a lost authenticator in one click.' ),
 				),
 			),
 		),

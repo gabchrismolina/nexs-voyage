@@ -1,4 +1,4 @@
-/* Nexs AI landing page: dashboard screenshot tabs (click or arrow keys) with a loading spinner. */
+/* Plugin landing pages: screenshot tabs (click or arrow keys) with a loading spinner. */
 ( function () {
 	var box = document.querySelector( '[data-lp-tabs]' );
 	if ( ! box ) {
@@ -34,7 +34,9 @@
 		}
 		img.alt = tab.getAttribute( 'data-alt' ) || '';
 		body.scrollTop = 0;
-		if ( url ) { url.textContent = prefix + ( tab.getAttribute( 'data-page' ) || '' ); }
+		if ( url ) { url.textContent = tab.getAttribute( 'data-url' ) || prefix + ( tab.getAttribute( 'data-page' ) || '' ); }
+		// A portrait screenshot sits centred on grey instead of filling the window.
+		body.classList.toggle( 'is-narrow', tab.getAttribute( 'data-narrow' ) === '1' );
 		if ( panel ) { panel.setAttribute( 'aria-labelledby', tab.id ); }
 	}
 

@@ -107,8 +107,9 @@ function voyage_default_content() {
 			),
 		),
 
-		// Completed jobs, under the Agents card (not a numbered section, no nav entry). Filtered with project_filters
-		// by 'kind'. landing (+ landing_slug): the card links to the published page using that template.
+		// Completed jobs, under the Agents card (not a numbered section, no nav entry): requests the nexs-agentic
+		// workers finished, by job number, each linking to its landing page. Filtered with project_filters by 'kind'.
+		// agent: the agent that ran the request (lead, researcher, designer, developer, tester).
 		'completed_jobs' => array(
 			'label' => 'completed jobs',
 			'title' => 'Finished and shipped',
@@ -116,25 +117,12 @@ function voyage_default_content() {
 			'link'  => 'View landing page →',
 			'items' => array(
 				array(
-					'kind'         => 'WordPress plugin',
-					'title'        => 'AI-Powered Appointment Booking Chatbot',
-					'desc'         => 'An AI booking assistant for any WordPress site. Visitors chat, get answers from a knowledge base and book appointments.',
-					'landing'      => 'page-templates/nexs-ai.php',
-					'landing_slug' => 'nexs-ai-appointment-booking-chatbot',
-				),
-				array(
-					'kind'         => 'WordPress plugin',
-					'title'        => 'EReseller Hub',
-					'desc'         => 'A complete store for WordPress, with checkout, orders, payments and shipping, that also publishes products to eBay.',
-					'landing'      => 'page-templates/ereseller-hub.php',
-					'landing_slug' => 'ereseller-hub',
-				),
-				array(
-					'kind'         => 'WordPress plugin',
-					'title'        => 'Nexs - Login Authenticator',
-					'desc'         => 'Two-step login for every WordPress login form. Users enter a code from their authenticator app after their password.',
-					'landing'      => 'page-templates/login-authenticator.php',
-					'landing_slug' => 'login-authenticator',
+					'id'    => 48,
+					'agent' => 'lead',
+					'kind'  => 'WordPress plugin',
+					'title' => 'Nexs - Login Authenticator',
+					'desc'  => 'Planned by the lead, then designed, built and tested by the workers: the login and admin screens, TOTP login with an admin switch, and the plugin’s tests.',
+					'url'   => 'https://nexsorigin.com/nexs-login-authenticator-wordpress-plugin/',
 				),
 			),
 		),

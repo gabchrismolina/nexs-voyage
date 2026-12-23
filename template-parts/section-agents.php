@@ -13,7 +13,7 @@ if ( ! voyage_agents_enabled() ) {
 $voyage_head        = voyage_content( 'sections' )['agents'];
 $voyage_agents_file = voyage_agents_file();
 
-// Completed jobs under the card, filtered like Projects: each filter that matches a job, with its count.
+// Completed jobs under the card (inc/content.php 'completed_jobs'), filtered like Projects: each filter that matches a job, with its count.
 $voyage_done       = (array) voyage_content( 'completed_jobs' );
 $voyage_done_items = array_values( array_filter( (array) ( $voyage_done['items'] ?? array() ), static fn( $j ) => ! empty( $j['title'] ) ) );
 $voyage_done_tags  = array_fill( 0, count( $voyage_done_items ), array() );
@@ -84,11 +84,25 @@ foreach ( (array) voyage_content( 'project_filters' ) as $voyage_filter ) {
 			<?php endif; ?>
 			<div class="v-projects" id="voyage-completed-jobs">
 				<?php foreach ( $voyage_done_items as $voyage_n => $voyage_job ) : ?>
-					<?php $voyage_url = ! empty( $voyage_job['landing'] ) ? voyage_landing_url( $voyage_job['landing'], $voyage_job['landing_slug'] ?? '' ) : ''; ?>
+					<?php
+					$voyage_url   = (string) ( $voyage_job['url'] ?? '' );
+					$voyage_agent = array(
+						'lead'       => __( 'Lead', 'nexs-voyage' ),
+						'researcher' => __( 'Researcher', 'nexs-voyage' ),
+						'designer'   => __( 'Designer', 'nexs-voyage' ),
+						'developer'  => __( 'Developer', 'nexs-voyage' ),
+						'tester'     => __( 'Tester', 'nexs-voyage' ),
+					)[ $voyage_job['agent'] ?? '' ] ?? '';
+					// "#48 · Lead · done", leaving out what the entry doesn't give.
+					$voyage_meta = implode( ' · ', array_filter( array( empty( $voyage_job['id'] ) ? '' : '#' . absint( $voyage_job['id'] ), $voyage_agent, __( 'done', 'nexs-voyage' ) ) ) );
+					?>
 					<article class="v-cj__card" data-reveal data-filters="<?php echo esc_attr( implode( ' ', $voyage_done_tags[ $voyage_n ] ) ); ?>">
-						<?php if ( ! empty( $voyage_job['kind'] ) ) : ?>
-							<span class="v-cj__kind"><?php echo esc_html( $voyage_job['kind'] ); ?></span>
-						<?php endif; ?>
+						<div class="v-cj__top">
+							<?php if ( ! empty( $voyage_job['kind'] ) ) : ?>
+								<span class="v-cj__kind"><?php echo esc_html( $voyage_job['kind'] ); ?></span>
+							<?php endif; ?>
+							<span class="v-cj__meta"><?php echo esc_html( $voyage_meta ); ?></span>
+						</div>
 						<h4 class="v-cj__name"><?php echo esc_html( $voyage_job['title'] ); ?></h4>
 						<?php if ( ! empty( $voyage_job['desc'] ) ) : ?>
 							<p class="v-cj__desc"><?php echo esc_html( $voyage_job['desc'] ); ?></p>

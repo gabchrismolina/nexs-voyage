@@ -70,17 +70,20 @@ $voyage_hero_btn = ( ! empty( $voyage_hero['get'] ) && ! empty( $voyage_contact[
 	'href'  => '#get',
 ) : $voyage_primary;
 
-// Donate dialog (voyage_content( 'donate' ), on pages with 'donate' => true): only the methods that have a link or a QR
-// image; none means no Donate button.
-$voyage_donate  = empty( $voyage_lp['donate'] ) ? array() : (array) voyage_content( 'donate' );
-$voyage_dn_grps = array();
-foreach ( (array) ( $voyage_donate['groups'] ?? array() ) as $voyage_grp ) {
-	$voyage_methods = array_values( array_filter( (array) ( $voyage_grp['methods'] ?? array() ), static fn( $m ) => ! empty( $m['key'] ) && ( ! empty( $m['url'] ) || ! empty( $m['qr'] ) ) ) );
-	if ( $voyage_methods ) {
-		$voyage_dn_grps[] = array( 'label' => $voyage_grp['label'] ?? '', 'methods' => $voyage_methods );
-	}
+// Donate: the Nexs - Donations plugin's form in its Voyage look, which puts a dialog at the end of <body> and opens it from
+// any link to #nexs-donate. Its own Donate button is hidden (.lp-dn-host in nexs-ai.css) for the theme's one beside the
+// download button. The plugin returns no dialog while no payment method is set up (administrators get a notice), and
+// then there is no Donate button.
+$voyage_donate  = array();
+$voyage_dn_html = '';
+if ( ! empty( $voyage_lp['donate'] ) && ! empty( $voyage_contact['title'] ) && shortcode_exists( 'nexs_donations' ) ) {
+	$voyage_donate  = (array) voyage_content( 'donate' );
+	$voyage_dn_html = (string) call_user_func(
+		$GLOBALS['shortcode_tags']['nexs_donations'],
+		array_intersect_key( $voyage_donate, array_flip( array( 'title', 'text', 'thanks' ) ) )
+	);
 }
-$voyage_dn_on = $voyage_dn_grps && ! empty( $voyage_donate['button'] ) && ! empty( $voyage_contact['title'] );
+$voyage_dn_on = false !== strpos( $voyage_dn_html, 'data-nexs-don-modal' );
 ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -381,9 +384,12 @@ $voyage_dn_on = $voyage_dn_grps && ! empty( $voyage_donate['button'] ) && ! empt
 								<a href="<?php echo esc_url( $voyage_primary['href'], array( 'http', 'https', 'mailto' ) ); ?>" class="lp-btn lp-btn-primary"><?php echo esc_html( $voyage_primary['label'] ); ?></a>
 							<?php endif; ?>
 							<?php if ( $voyage_dn_on ) : ?>
-								<button type="button" class="lp-btn lp-btn-ghost" aria-haspopup="dialog" aria-controls="lp-dn" data-lp-donate><?php voyage_icon( 'coffee', 16 ); ?><?php echo esc_html( $voyage_donate['button'] ); ?></button>
+								<a href="#nexs-donate" class="lp-btn lp-btn-ghost" role="button" aria-haspopup="dialog"><?php voyage_icon( 'coffee', 16 ); ?><?php echo esc_html( $voyage_donate['button'] ?? __( 'Donate', 'nexs-voyage' ) ); ?></a>
 							<?php endif; ?>
 						</div>
+						<?php if ( '' !== trim( $voyage_dn_html ) ) : ?>
+							<div class="lp-dn-host"><?php echo $voyage_dn_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the plugin's shortcode output, escaped there. ?></div>
+						<?php endif; ?>
 					</div>
 					<?php if ( ! empty( $voyage_contact['points'] ) ) : ?>
 						<div class="lp-cta__side">
@@ -408,74 +414,6 @@ $voyage_dn_on = $voyage_dn_grps && ! empty( $voyage_donate['button'] ) && ! empt
 		</section>
 	<?php endif; ?>
 </main>
-
-<?php if ( $voyage_dn_on ) : ?>
-	<?php // Opened by the Donate button (assets/js/nexs-ai.js). ?>
-	<div id="lp-dn" class="lp-dn" role="dialog" aria-modal="true" aria-labelledby="lp-dn-title" aria-hidden="true" data-lp-dn>
-		<div class="lp-dn-card">
-			<div class="lp-dn-top">
-				<div class="lp-dn-intro">
-					<h3 id="lp-dn-title" class="lp-dn-title"><?php echo esc_html( $voyage_donate['title'] ?? '' ); ?></h3>
-					<?php if ( ! empty( $voyage_donate['text'] ) ) : ?>
-						<p class="lp-dn-text"><?php echo esc_html( $voyage_donate['text'] ); ?></p>
-					<?php endif; ?>
-				</div>
-				<button type="button" class="lp-dn-x" aria-label="<?php esc_attr_e( 'Close', 'nexs-voyage' ); ?>" data-lp-dn-close><?php voyage_icon( 'close', 18 ); ?></button>
-			</div>
-			<?php // A listbox (assets/js/nexs-ai.js): the button shows the chosen method's tile and name. ?>
-			<span id="lp-dd-lbl" class="lp-dn-lbl"><?php echo esc_html( $voyage_donate['label'] ?? '' ); ?></span>
-			<div class="lp-dd" data-lp-dd data-choose="<?php echo esc_attr( $voyage_donate['choose'] ?? '' ); ?>">
-				<button type="button" class="lp-dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lp-dd-list" aria-labelledby="lp-dd-lbl lp-dd-val" data-lp-dd-btn>
-					<span class="lp-dn-mono" aria-hidden="true" data-lp-dd-mono>?</span>
-					<span id="lp-dd-val" class="lp-dd-val" data-lp-dd-val><?php echo esc_html( $voyage_donate['choose'] ?? '' ); ?></span>
-					<span class="lp-dd-chev" aria-hidden="true"><?php voyage_icon( 'chevron-down', 18 ); ?></span>
-				</button>
-				<ul id="lp-dd-list" class="lp-dd-list" role="listbox" tabindex="-1" aria-labelledby="lp-dd-lbl" data-lp-dd-list>
-					<?php foreach ( $voyage_dn_grps as $voyage_grp ) : ?>
-						<?php if ( '' !== (string) $voyage_grp['label'] ) : ?>
-							<li role="presentation" class="lp-dd-grp"><?php echo esc_html( $voyage_grp['label'] ); ?></li>
-						<?php endif; ?>
-						<?php foreach ( $voyage_grp['methods'] as $voyage_m ) : ?>
-							<?php $voyage_mono = (string) ( $voyage_m['mono'] ?? mb_substr( (string) ( $voyage_m['name'] ?? $voyage_m['key'] ), 0, 1 ) ); ?>
-							<li role="option" id="lp-dd-o-<?php echo esc_attr( $voyage_m['key'] ); ?>" class="lp-dd-opt" aria-selected="false" data-value="<?php echo esc_attr( $voyage_m['key'] ); ?>" data-mono="<?php echo esc_attr( $voyage_mono ); ?>" data-name="<?php echo esc_attr( $voyage_m['name'] ?? $voyage_m['key'] ); ?>">
-								<span class="lp-dn-mono" aria-hidden="true"><?php echo esc_html( $voyage_mono ); ?></span>
-								<span class="lp-dd-txt">
-									<span class="lp-dd-name"><?php echo esc_html( $voyage_m['name'] ?? $voyage_m['key'] ); ?></span>
-									<?php if ( ! empty( $voyage_m['desc'] ) ) : ?>
-										<span class="lp-dd-desc"><?php echo esc_html( $voyage_m['desc'] ); ?></span>
-									<?php endif; ?>
-								</span>
-								<span class="lp-dd-tick" aria-hidden="true"><?php voyage_icon( 'tick', 18, 2 ); ?></span>
-							</li>
-						<?php endforeach; ?>
-					<?php endforeach; ?>
-				</ul>
-			</div>
-			<?php foreach ( $voyage_dn_grps as $voyage_grp ) : ?>
-				<?php foreach ( $voyage_grp['methods'] as $voyage_m ) : ?>
-					<div class="lp-dn-pane" data-pane="<?php echo esc_attr( $voyage_m['key'] ); ?>">
-						<?php if ( ! empty( $voyage_m['url'] ) ) : ?>
-							<?php $voyage_has_amount = false !== strpos( $voyage_m['url'], '{amount}' ); ?>
-							<?php if ( $voyage_has_amount ) : ?>
-								<label class="lp-dn-fld"><?php echo esc_html( $voyage_donate['amount'] ?? '' ); ?><input class="lp-dn-in" type="number" inputmode="decimal" min="1" step="any" placeholder="0.00" data-lp-dn-amount></label>
-							<?php endif; ?>
-							<?php // {amount} is kept as typed in the template URL; nexs-ai.js fills it in on click. ?>
-							<a href="<?php echo esc_url( str_replace( '{amount}', '', $voyage_m['url'] ) ); ?>" data-url="<?php echo esc_attr( $voyage_m['url'] ); ?>" class="lp-btn lp-btn-primary lp-dn-go" target="_blank" rel="noopener"><?php echo esc_html( $voyage_m['button'] ?? $voyage_m['name'] ); ?></a>
-						<?php else : ?>
-							<img class="lp-dn-qr" src="<?php echo esc_url( voyage_image_url( $voyage_m['qr'] ) ); ?>" alt="<?php echo esc_attr( sprintf( /* translators: %s: payment method, such as GCash. */ __( '%s QR code', 'nexs-voyage' ), $voyage_m['name'] ?? '' ) ); ?>" loading="lazy" decoding="async">
-						<?php endif; ?>
-						<?php if ( ! empty( $voyage_m['note'] ) ) : ?>
-							<p class="lp-dn-note"><?php echo esc_html( $voyage_m['note'] ); ?></p>
-						<?php endif; ?>
-					</div>
-				<?php endforeach; ?>
-			<?php endforeach; ?>
-			<?php if ( ! empty( $voyage_donate['thanks'] ) ) : ?>
-				<p class="lp-dn-thanks"><?php echo esc_html( $voyage_donate['thanks'] ); ?></p>
-			<?php endif; ?>
-		</div>
-	</div>
-<?php endif; ?>
 
 <footer class="lp-footer">
 	<div class="lp-footer__inner">

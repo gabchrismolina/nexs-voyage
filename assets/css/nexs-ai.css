@@ -289,48 +289,7 @@ body.v-lp-body { margin: 0; background: var(--bg); color: var(--ink); font-famil
 .lp-footer__location { font-style: normal; display: flex; align-items: center; gap: 6px; }
 .lp-footer a:hover { color: var(--ink); }
 
-/* Donate dialog ('donate'): a Payment method list, each method's form or QR code fading in below it */
-button.lp-btn { appearance: none; background: transparent; font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; }
+/* Donate: the Nexs - Donations plugin's dialog, opened by the theme's button (#nexs-donate); its own button stays hidden. */
 .lp-btn svg { flex: none; }
-.lp-dn { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: clamp(16px, 4vw, 40px); background: rgba(10, 16, 22, .78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .28s ease, visibility 0s linear .28s; }
-.lp-dn.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .28s ease, visibility 0s; }
-.lp-dn-card { width: min(460px, 100%); max-height: 100%; overflow-y: auto; padding: clamp(22px, 3vw, 30px); border: 1px solid var(--line); border-radius: 22px; background: var(--panel); box-shadow: 0 40px 100px -30px rgba(0, 0, 0, .7); transform: translateY(10px) scale(.985); transition: transform .28s ease; }
-.lp-dn.is-open .lp-dn-card { transform: none; }
-.lp-dn-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.lp-dn-intro { display: flex; flex-direction: column; gap: 6px; }
-.lp-dn-title { margin: 0; font-weight: 600; font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; }
-.lp-dn-text { margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
-.lp-dn-x { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; padding: 0; flex: none; }
-.lp-dn-x:hover { border-color: var(--accent); color: var(--accent); }
-.lp-dn-lbl { display: block; font-size: 13px; font-weight: 600; margin: 22px 0 8px; color: var(--ink); }
-.lp-dn-mono { flex: none; width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: color-mix(in oklch, var(--accent) 12%, transparent); color: var(--accent); font-family: var(--mono); font-weight: 600; font-size: 13px; }
-.lp-dd-btn { width: 100%; display: flex; align-items: center; gap: 12px; font: inherit; font-size: 16px; color: var(--ink); text-align: left; padding: 10px 14px 10px 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel2); cursor: pointer; transition: border-color .2s; }
-.lp-dd-btn:hover, .lp-dd-btn:focus-visible, .lp-dd-btn[aria-expanded="true"] { border-color: var(--accent); outline: none; }
-.lp-dd-btn .lp-dn-mono { width: 36px; height: 36px; border-radius: 10px; }
-.lp-dd-val { flex: 1; min-width: 0; }
-.lp-dd-chev { flex: none; margin-left: auto; display: grid; color: var(--muted); transition: transform .25s ease; }
-.lp-dd-btn[aria-expanded="true"] .lp-dd-chev { transform: rotate(180deg); }
-.lp-dd-list { display: none; list-style: none; margin: 8px 0 0; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel2); outline: none; }
-.lp-dd-list.is-open { display: block; animation: lp-ddin .2s ease both; }
-@keyframes lp-ddin { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-.lp-dd-grp { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); padding: 10px 10px 4px; }
-.lp-dd-grp:first-child { padding-top: 6px; }
-.lp-dd-opt { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 10px; cursor: pointer; }
-.lp-dd-opt.is-active { background: color-mix(in oklch, var(--accent) 12%, transparent); }
-.lp-dd-opt .lp-dn-mono { width: 34px; height: 34px; border-radius: 10px; font-size: 12px; }
-.lp-dd-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.lp-dd-name { font-weight: 600; font-size: 15.5px; }
-.lp-dd-desc { font-size: 13px; color: var(--muted); }
-.lp-dd-tick { margin-left: auto; flex: none; display: grid; color: var(--accent); opacity: 0; }
-.lp-dd-opt[aria-selected="true"] .lp-dd-tick { opacity: 1; }
-.lp-dn-pane { margin-top: 18px; display: none; flex-direction: column; gap: 14px; opacity: 0; transform: translateY(8px); transition: opacity .38s ease, transform .38s ease; }
-.lp-dn-pane.is-on { display: flex; }
-.lp-dn-pane.is-vis { opacity: 1; transform: none; }
-.lp-dn-fld { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
-.lp-dn-in { font: inherit; font-size: 16px; color: var(--ink); padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: transparent; width: 100%; }
-.lp-dn-in:focus-visible { border-color: var(--accent); outline: none; }
-.lp-dn-go { justify-content: center; }
-.lp-dn-qr { display: block; align-self: center; width: 200px; max-width: 100%; height: auto; border-radius: 16px; background: #fff; }
-.lp-dn-note { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); text-align: center; text-wrap: pretty; }
-.lp-dn-thanks { margin: 22px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.55; color: var(--muted); text-align: center; text-wrap: pretty; }
-@media (prefers-reduced-motion: reduce) { .lp-dn, .lp-dn-card, .lp-dn-pane, .lp-dd-chev { transition: none; } .lp-dn-pane { transform: none; } .lp-dd-list.is-open { animation: none; } }
+.lp-dn-host .nexs-don-launch { display: none; }
+.lp-dn-host:empty { display: none; }

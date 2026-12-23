@@ -1880,7 +1880,7 @@ function voyage_default_content() {
 					array( 'title' => 'The code step', 'text' => 'A short step on every login form, with a way back and what to do if the phone is lost.', 'url' => 'yoursite.com · Login · Enter your code', 'image' => 'assets/images/authenticator/login-code.png', 'narrow' => true ),
 				),
 			),
-			// The download button reuses hero.download / hero.download_url. Next to it, "Donate" opens the 'donate' dialog.
+			// The download button reuses hero.download / hero.download_url. Next to it, "Donate" (see 'donate' below).
 			'contact'      => array(
 				'eyebrow'    => '04 - get the plugin',
 				'title'      => 'Want it on {your site?}',
@@ -1891,7 +1891,7 @@ function voyage_default_content() {
 					array( 'icon' => 'rotate-ccw', 'title' => 'Reset when needed', 'text' => 'An admin resets a lost authenticator in one click.' ),
 				),
 			),
-			'donate'       => true, // Shows the shared Donate dialog ('donate' below) next to the download button.
+			'donate'       => true, // A Donate button next to the download button ('donate' below).
 		),
 
 		// Landing page for the Nexs – Donations plugin (page template "Donations landing"), same shape as login_authenticator.
@@ -1965,36 +1965,14 @@ function voyage_default_content() {
 			'donate'       => true,
 		),
 
-		// The Donate dialog on plugin landing pages that set 'donate' => true: a Payment method list (each method with a
-		// letter tile 'mono' and a line 'desc'), each method showing its own form or QR code.
-		// A method appears only once it has a 'url' (PayPal, card: opens in a new tab; {amount} in the url is replaced with
-		// the amount typed in, and without {amount} there is no amount field) or a 'qr' image (theme path or URL).
-		// The Donate button is hidden while no method is set.
+		// The Donate button on plugin landing pages that set 'donate' => true. The dialog is the Nexs - Donations plugin's
+		// [nexs_donations] form (its Voyage look), given this title, text and thanks; the payment methods are set in the
+		// plugin's settings. No plugin, or no method set up, means no Donate button.
 		'donate'         => array(
 			'button' => 'Donate',
 			'title'  => 'Support this project',
 			'text'   => 'Thank you for taking a moment to be here. Your support helps keep this project maintained and improving, and it gives me more time to build things like it. Choose whichever way is easiest for you.',
-			'label'  => 'Payment method',
-			'choose' => 'Choose a method',
-			'amount' => 'Amount',
 			'thanks' => 'However you choose to give, it truly means a lot. Thank you for your kindness and generosity.',
-			'groups' => array(
-				array(
-					'label'   => 'International',
-					'methods' => array(
-						array( 'key' => 'paypal', 'name' => 'PayPal', 'mono' => 'PP', 'desc' => 'Pay with your PayPal account', 'url' => '', 'button' => 'Continue to PayPal' ),
-						array( 'key' => 'card', 'name' => 'Card', 'mono' => 'CC', 'desc' => 'Debit or credit card', 'url' => '', 'button' => 'Continue to card payment', 'note' => 'Card details are entered on a secure checkout page.' ),
-					),
-				),
-				array(
-					'label'   => 'Philippines',
-					'methods' => array(
-						array( 'key' => 'gcash', 'name' => 'GCash', 'mono' => 'G', 'desc' => 'Scan with the GCash app', 'qr' => '', 'note' => 'Open the GCash app, scan the code and enter any amount.' ),
-						array( 'key' => 'maya', 'name' => 'Maya', 'mono' => 'M', 'desc' => 'Scan with the Maya app', 'qr' => '', 'note' => 'Open the Maya app, scan the code and enter any amount.' ),
-						array( 'key' => 'gotyme', 'name' => 'GoTyme', 'mono' => 'GT', 'desc' => 'Scan with the GoTyme app', 'qr' => '', 'note' => 'Open the GoTyme app, scan the code and enter any amount.' ),
-					),
-				),
-			),
 		),
 
 		// Printable CV (page template "CV", page-templates/cv.php): three 8.5 × 13 in pages, laid out page by page as in

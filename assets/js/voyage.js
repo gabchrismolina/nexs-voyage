@@ -1,4 +1,4 @@
-/* Voyage v3 — mobile menu, section highlight in the nav, scroll reveal, project dialogs and galleries, and the "AI network" canvases (hero and Agents panel). */
+/* Voyage v3 — mobile menu, section highlight in the nav, scroll reveal, project dialogs and galleries, and the hero "AI network" canvas. */
 ( function () {
 	var root = document.documentElement;
 	var reduced = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
@@ -432,14 +432,13 @@
 		}
 	} );
 
-	/* ── AI network canvas: the hero, and a smaller one behind the Agents panel (data-ai-canvas="small") ── */
+	/* ── hero AI network canvas ────────────────────────────────────── */
 	function aiNet( cv ) {
 		var ctx = cv.getContext && cv.getContext( '2d' );
 		if ( ! ctx ) {
 			return;
 		}
 
-		var small = cv.getAttribute( 'data-ai-canvas' ) === 'small';
 		var W = 0, H = 0, t = 0, raf = 0, visible = true;
 		var dpr = Math.min( window.devicePixelRatio || 1, 2 );
 		var N = 46, nodes = [], pulses = [];
@@ -466,8 +465,7 @@
 			var cs = getComputedStyle( root );
 			var A = cs.getPropertyValue( '--accent' ).trim() || '#FFB162';
 			var INK = cs.getPropertyValue( '--ink' ).trim() || '#fff';
-			// The Agents panel is wide and short, so it uses a fixed scale instead of its height.
-			var D = small ? 420 : Math.min( W, H ), i, j, n;
+			var D = Math.min( W, H ), i, j, n;
 
 			ctx.clearRect( 0, 0, W, H );
 
@@ -583,7 +581,7 @@
 			host.addEventListener( 'pointerleave', function () { mouse.on = false; } );
 			host.addEventListener( 'pointerdown', function ( event ) {
 				track( event );
-				var R = ( small ? 420 : Math.min( W, H ) ) * 0.35;
+				var R = Math.min( W, H ) * 0.35;
 				nodes.forEach( function ( n ) {
 					var dx = n.x - mouse.x, dy = n.y - mouse.y, d = Math.hypot( dx, dy ) || 1;
 					if ( d < R ) {

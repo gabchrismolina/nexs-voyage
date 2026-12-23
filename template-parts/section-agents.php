@@ -129,7 +129,6 @@ foreach ( (array) voyage_content( 'project_filters' ) as $voyage_filter ) {
 		$voyage_cta_mail = voyage_mod( 'email' ) ? 'mailto:' . voyage_mod( 'email' ) . ( empty( $voyage_cta['subject'] ) ? '' : '?subject=' . rawurlencode( $voyage_cta['subject'] ) ) : '';
 		?>
 		<div class="v-cta" data-reveal>
-			<canvas class="v-cta__net" data-ai-canvas="small" aria-hidden="true"></canvas>
 			<div class="v-cta__text">
 				<?php if ( ! empty( $voyage_cta['label'] ) ) : ?>
 					<div class="v-eyebrow"><?php echo esc_html( $voyage_cta['label'] ); ?></div>

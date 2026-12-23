@@ -47,10 +47,10 @@ function voyage_default_content() {
 		'nav'            => array(
 			'origin'         => __( 'Origin', 'nexs-voyage' ),
 			'expertise'      => __( 'Expertise', 'nexs-voyage' ),
-			'agents'         => __( 'Agents', 'nexs-voyage' ),
 			'experience'     => __( 'Experience', 'nexs-voyage' ),
 			'projects'       => __( 'Projects', 'nexs-voyage' ),
 			'reviews'        => __( 'Reviews', 'nexs-voyage' ),
+			'agents'         => __( 'Agents', 'nexs-voyage' ),
 		),
 
 		'hero'           => array(
@@ -85,31 +85,32 @@ function voyage_default_content() {
 				'title'   => 'What I build',
 				'intro'   => 'Production-grade AI workflow automation, Laravel applications and WordPress plugins, wired into the services a business already depends on.',
 			),
-			'agents'         => array(
-				'eyebrow' => '03 - agents',
-				'title'   => 'Agents at work',
-				'intro'   => 'Live view of my nexs-agentic stack: a lead agent plans each request, then a researcher, a designer, a developer and a tester take the steps.',
-			),
 			'experience'     => array(
-				'eyebrow' => '04 - experience',
+				'eyebrow' => '03 - experience',
 				'title'   => "Where I've shipped",
 				'intro'   => 'A decade across WordPress, Magento and Laravel — from agency e‑commerce to AI automation.',
 			),
 			'projects'       => array(
-				'eyebrow' => '05 - projects',
+				'eyebrow' => '04 - projects',
 				'title'   => "Projects I've worked on",
 				'intro'   => 'The problem, the build, and what changed.',
 			),
 			'reviews'        => array(
-				'eyebrow' => '06 - reviews',
+				'eyebrow' => '05 - reviews',
 				'title'   => 'What clients & teams say',
 				'intro'   => 'Feedback from the clients and teams I’ve shipped with.',
+			),
+			'agents'         => array(
+				'eyebrow' => '06 - agents',
+				'title'   => 'Agents at work',
+				'intro'   => 'Live view of my nexs-agentic stack: a lead agent plans each request, then a researcher, a designer, a developer and a tester take the steps.',
 			),
 		),
 
 		// Completed jobs, under the Agents card (not a numbered section, no nav entry): requests the nexs-agentic
 		// workers finished, by job number, each linking to its landing page. Filtered with project_filters by 'kind'.
-		// agent: the agent that ran the request (lead, researcher, designer, developer, tester).
+		// agent: the agent that ran the request (lead, researcher, designer, developer, tester). The description is the
+		// hero lede of its landing page's content (landing: a content key such as login_authenticator), unless 'desc' is set.
 		'completed_jobs' => array(
 			'label' => 'completed jobs',
 			'title' => 'Finished and shipped',
@@ -117,12 +118,12 @@ function voyage_default_content() {
 			'link'  => 'View landing page →',
 			'items' => array(
 				array(
-					'id'    => 48,
-					'agent' => 'lead',
-					'kind'  => 'WordPress plugin',
-					'title' => 'Nexs - Login Authenticator',
-					'desc'  => 'Planned by the lead, then designed, built and tested by the workers: the login and admin screens, TOTP login with an admin switch, and the plugin’s tests.',
-					'url'   => 'https://nexsorigin.com/nexs-login-authenticator-wordpress-plugin/',
+					'id'      => 48,
+					'agent'   => 'lead',
+					'kind'    => 'WordPress plugin',
+					'title'   => 'Nexs - Login Authenticator',
+					'landing' => 'login_authenticator',
+					'url'     => 'https://nexsorigin.com/nexs-login-authenticator-wordpress-plugin/',
 				),
 			),
 		),

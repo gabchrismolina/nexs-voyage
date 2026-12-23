@@ -86,6 +86,11 @@ foreach ( (array) voyage_content( 'project_filters' ) as $voyage_filter ) {
 				<?php foreach ( $voyage_done_items as $voyage_n => $voyage_job ) : ?>
 					<?php
 					$voyage_url   = (string) ( $voyage_job['url'] ?? '' );
+					// The description from the landing page's hero, unless the entry has its own.
+					$voyage_desc = (string) ( $voyage_job['desc'] ?? '' );
+					if ( '' === $voyage_desc && ! empty( $voyage_job['landing'] ) ) {
+						$voyage_desc = (string) ( ( (array) voyage_content( (string) $voyage_job['landing'] ) )['hero']['lede'] ?? '' );
+					}
 					$voyage_agent = array(
 						'lead'       => __( 'Lead', 'nexs-voyage' ),
 						'researcher' => __( 'Researcher', 'nexs-voyage' ),
@@ -104,8 +109,8 @@ foreach ( (array) voyage_content( 'project_filters' ) as $voyage_filter ) {
 							<span class="v-cj__meta"><?php echo esc_html( $voyage_meta ); ?></span>
 						</div>
 						<h4 class="v-cj__name"><?php echo esc_html( $voyage_job['title'] ); ?></h4>
-						<?php if ( ! empty( $voyage_job['desc'] ) ) : ?>
-							<p class="v-cj__desc"><?php echo esc_html( $voyage_job['desc'] ); ?></p>
+						<?php if ( $voyage_desc ) : ?>
+							<p class="v-cj__desc"><?php echo esc_html( $voyage_desc ); ?></p>
 						<?php endif; ?>
 						<?php if ( $voyage_url && ! empty( $voyage_done['link'] ) ) : ?>
 							<?php /* translators: %s: the job's title. */ ?>

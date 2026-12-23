@@ -442,7 +442,7 @@
 		var small = cv.getAttribute( 'data-ai-canvas' ) === 'small';
 		var W = 0, H = 0, t = 0, raf = 0, visible = true;
 		var dpr = Math.min( window.devicePixelRatio || 1, 2 );
-		var N = small ? 30 : 46, nodes = [], pulses = [];
+		var N = 46, nodes = [], pulses = [];
 		var mouse = { x: -1e4, y: -1e4, on: false };
 
 		function fit() {
@@ -466,11 +466,12 @@
 			var cs = getComputedStyle( root );
 			var A = cs.getPropertyValue( '--accent' ).trim() || '#FFB162';
 			var INK = cs.getPropertyValue( '--ink' ).trim() || '#fff';
-			var D = Math.min( W, H ), i, j, n;
+			// The Agents panel is wide and short, so it uses a fixed scale instead of its height.
+			var D = small ? 420 : Math.min( W, H ), i, j, n;
 
 			ctx.clearRect( 0, 0, W, H );
 
-			var link = small ? Math.min( W, 560 ) * 0.2 : D * 0.3;
+			var link = D * 0.3;
 			if ( motion ) {
 				var near = D * 0.2;
 				for ( i = 0; i < N; i++ ) {
@@ -582,7 +583,7 @@
 			host.addEventListener( 'pointerleave', function () { mouse.on = false; } );
 			host.addEventListener( 'pointerdown', function ( event ) {
 				track( event );
-				var R = Math.min( W, H ) * 0.35;
+				var R = ( small ? 420 : Math.min( W, H ) ) * 0.35;
 				nodes.forEach( function ( n ) {
 					var dx = n.x - mouse.x, dy = n.y - mouse.y, d = Math.hypot( dx, dy ) || 1;
 					if ( d < R ) {

@@ -28,8 +28,9 @@ $voyage_lines = static function ( $text ) {
 
 // Contact rows for the first page's sidebar: [ icon, size modifier, link, HTML label ].
 $voyage_contacts = array();
-if ( $voyage_phone && voyage_tel_url( $voyage_phone ) ) {
-	$voyage_contacts[] = array( 'phone', 'lg', voyage_tel_url( $voyage_phone ), esc_html( $voyage_phone ) );
+// The phone number opens a WhatsApp chat, as in the site header.
+if ( $voyage_phone && voyage_whatsapp_url( $voyage_phone ) ) {
+	$voyage_contacts[] = array( 'whatsapp', 'lg', voyage_whatsapp_url( $voyage_phone ), esc_html( $voyage_phone ) );
 }
 if ( $voyage_email ) {
 	$voyage_at         = strpos( $voyage_email, '@' );

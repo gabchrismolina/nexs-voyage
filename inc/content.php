@@ -230,7 +230,7 @@ function voyage_default_content() {
 					'Migration of legacy native PHP applications to Laravel, with REST APIs and backend services consumed by Next.js and React.js frontends.',
 					'Custom business modules and enterprise system enhancements, plus performance optimization, debugging and production maintenance.',
 				),
-				'skills' => array( 'PHP', 'Laravel', 'NodeJS', 'WebSockets', 'TypeScript', 'REST API', 'ReactJS', 'NextJS', 'Tailwind', 'Bootstrap', 'CSS', 'jQuery', 'Vanilla JavaScript', 'HTML', 'Twilio Services', 'Twilio ConversationRelay', 'ConnexAI Athena', 'Vapi AI', 'LangChain', 'LangGraph', 'Deepgram Flux', 'ElevenLabs', 'Google Calendar', 'ServiceMinder', 'ServiceTitan', 'Housecall Pro', 'GoHighLevel', 'MySQL', 'AI Assistants (Codex, Claude, Junie)', 'Git' ),
+				'skills' => array( 'PHP', 'Laravel', 'NodeJS', 'WebSockets', 'TypeScript', 'REST API', 'ReactJS', 'NextJS', 'Tailwind', 'Bootstrap', 'CSS', 'jQuery', 'Vanilla JavaScript', 'HTML', 'Twilio Services', 'Twilio ConversationRelay', 'ConnexAI Athena', 'Vapi AI', 'LangChain', 'LangGraph', 'Zapier', 'n8n', 'Deepgram Flux', 'ElevenLabs', 'Google Calendar', 'ServiceMinder', 'ServiceTitan', 'Housecall Pro', 'GoHighLevel', 'MySQL', 'AI Assistants (Codex, Claude, Junie)', 'Git' ),
 			),
 			array(
 				'dates'  => 'Nov 2019 — Dec 2026',
@@ -254,7 +254,7 @@ function voyage_default_content() {
 					'System development using Laravel Framework, Backpack, AdminLTE, Vue.js.',
 					'DevOps for any Linux-based servers.',
 				),
-				'skills' => array( 'PHP', 'Python', 'Magento', 'Laravel', 'WooCommerce', 'HubSpot', 'Joomla', 'Drupal', 'React Native', 'ReactJS', 'VueJS', 'NodeJS', 'TypeScript', 'Knockout JS', 'jQuery', 'REST API', 'MySQL', 'Vanilla JavaScript', 'Redux', 'CSS', 'HTML', 'AI Workflows', 'AWS', 'Docker', 'CI/CD' ),
+				'skills' => array( 'PHP', 'Python', 'Magento', 'Laravel', 'WooCommerce', 'HubSpot', 'Joomla', 'Drupal', 'React Native', 'ReactJS', 'VueJS', 'NodeJS', 'TypeScript', 'Knockout JS', 'jQuery', 'REST API', 'MySQL', 'Vanilla JavaScript', 'Redux', 'CSS', 'HTML', 'AI Workflows', 'Zapier', 'n8n', 'AWS', 'Docker', 'CI/CD' ),
 			),
 			array(
 				'dates'  => 'Feb 2019 — Aug 2019',
@@ -2030,7 +2030,7 @@ function voyage_default_content() {
 								'Custom business modules and enterprise system enhancements, plus performance optimization, debugging and production maintenance.',
 							),
 						),
-						array( 'type' => 'skills', 'text' => 'PHP, Laravel, NodeJS, WebSockets, TypeScript, REST API, ReactJS, NextJS, Tailwind, Bootstrap, CSS, jQuery, Vanilla JavaScript, HTML, Twilio Services, Twilio ConversationRelay, ConnexAI Athena, Vapi AI, LangChain, LangGraph, Deepgram Flux, ElevenLabs, Google Calendar, ServiceMinder, ServiceTitan, Housecall Pro, GoHighLevel, MySQL, AI Assistants (Codex, Claude, Junie), Git' ),
+						array( 'type' => 'skills', 'text' => 'PHP, Laravel, NodeJS, WebSockets, TypeScript, REST API, ReactJS, NextJS, Tailwind, Bootstrap, CSS, jQuery, Vanilla JavaScript, HTML, Twilio Services, Twilio ConversationRelay, ConnexAI Athena, Vapi AI, LangChain, LangGraph, Zapier, n8n, Deepgram Flux, ElevenLabs, Google Calendar, ServiceMinder, ServiceTitan, Housecall Pro, GoHighLevel, MySQL, AI Assistants (Codex, Claude, Junie), Git' ),
 						array( 'type' => 'company', 'name' => 'WP Salad - Tickera', 'dates' => 'Nov. 2019 – Dec. 2026' ),
 						array(
 							'type'   => 'role',
@@ -2090,7 +2090,7 @@ function voyage_default_content() {
 								'DevOps for any Linux-based servers.',
 							),
 						),
-						array( 'type' => 'skills', 'text' => 'PHP, Python, Magento, Laravel, WooCommerce, HubSpot, Joomla, Drupal, React Native, ReactJS, VueJS, NodeJS, TypeScript, Knockout JS, jQuery, REST API, MySQL, Vanilla JavaScript, Redux, CSS, HTML, AI Workflows, AWS, Docker, CI/CD' ),
+						array( 'type' => 'skills', 'text' => 'PHP, Python, Magento, Laravel, WooCommerce, HubSpot, Joomla, Drupal, React Native, ReactJS, VueJS, NodeJS, TypeScript, Knockout JS, jQuery, REST API, MySQL, Vanilla JavaScript, Redux, CSS, HTML, AI Workflows, Zapier, n8n, AWS, Docker, CI/CD' ),
 						array( 'type' => 'company', 'name' => 'Crylls Inc.', 'dates' => 'Sept. 2016 – Aug. 2019' ),
 						array(
 							'type'   => 'role',

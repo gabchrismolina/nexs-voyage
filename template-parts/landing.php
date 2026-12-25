@@ -110,7 +110,7 @@ $voyage_dn_on = false !== strpos( $voyage_dn_html, 'data-nexs-don-modal' );
 				<?php endforeach; ?>
 			</div>
 		<?php endif; ?>
-		<?php $voyage_contacts = voyage_contact_links( 'lp-soc', 13, (string) ( $voyage_lp['mail_subject'] ?? '' ) ); ?>
+		<?php $voyage_contacts = voyage_contact_links( 'lp-soc', 13, (string) ( $voyage_lp['mail_subject'] ?? '' ), true ); ?>
 		<div class="lp-bar__end">
 			<?php if ( $voyage_contacts ) : ?>
 				<div class="lp-bar__contact"><?php echo $voyage_contacts; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></div>

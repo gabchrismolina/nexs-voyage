@@ -225,7 +225,7 @@ body.v-lp-body { margin: 0; background: var(--bg); color: var(--ink); font-famil
 .lp-win__body { max-height: clamp(380px, 46vw, 660px); overflow-y: auto; background: #fff; }
 .lp-win__body img { display: block; width: 100%; height: auto; transition: opacity .25s; }
 .lp-win__body.is-narrow { background: #f0f0f1; }
-.lp-win__body.is-narrow img { max-width: 520px; margin: 0 auto; }
+.lp-win__body.is-narrow img { max-width: var(--lp-narrow, 520px); margin: 0 auto; }
 .lp-win__stage.is-loading .lp-win__body { min-height: 300px; }
 .lp-win__stage.is-loading .lp-win__body img { opacity: .15; }
 .lp-win__load { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; opacity: 0; transition: opacity .2s; }

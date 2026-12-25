@@ -1974,10 +1974,9 @@ function voyage_default_content() {
 			'donate'       => true,
 		),
 
-		// Landing page for the Nexs – Downloads plugin (page template "Downloads landing"), same shape as donations but
-		// without the Donate button. No screenshots yet: the hero and "A look inside" show placeholders (hero.placeholder,
-		// inside.placeholder) until hero.image and inside.tabs are set. The download button links to # until
-		// hero.download_url is set.
+		// Landing page for the Nexs – Downloads plugin (page template "Downloads landing"), same shape as donations.
+		// The download button links to # until hero.download_url is set. image_bg / a tab's bg: the colour behind a
+		// screenshot; narrow_width: the width of the narrow screenshots (default 520).
 		'downloads'      => array(
 			'title'        => 'Nexs – Downloads',
 			'mail_subject' => 'Nexs – Downloads',
@@ -1995,7 +1994,10 @@ function voyage_default_content() {
 				'download'     => 'Download it here',
 				'download_url' => '',
 				'secondary'    => 'See the screens',
-				'placeholder'  => 'Screenshot goes here',
+				'image'        => 'assets/images/downloads/voyage-details.png',
+				'image_alt'    => 'The download dialog asking for a full name and email',
+				'image_wide'   => true,
+				'image_bg'     => '#0d131a',
 			),
 			'features'     => array(
 				'eyebrow' => '01 - features',
@@ -2003,8 +2005,8 @@ function voyage_default_content() {
 				'intro'   => 'Upload in the admin, show with a shortcode and track every download.',
 				'items'   => array(
 					array( 'icon' => 'upload', 'title' => 'Upload in the admin', 'text' => 'Add your files from the WordPress admin dashboard.', 'meta' => 'upload · dashboard · files', 'featured' => true ),
-					array( 'icon' => 'code', 'title' => 'A shortcode per download', 'text' => 'Each download has its own shortcode that shows it on your site’s frontend.', 'meta' => 'shortcode · per file · frontend' ),
-					array( 'icon' => 'chart', 'title' => 'Download analytics', 'text' => 'See how many times your files were downloaded, which files, and who downloaded them.', 'meta' => 'counts · files · who' ),
+					array( 'icon' => 'code', 'title' => 'A shortcode per download', 'text' => 'Each download has its own shortcode that shows it on your site’s frontend.', 'meta' => '[nexs_download_1]' ),
+					array( 'icon' => 'chart', 'title' => 'Download analytics', 'text' => 'See how many times each file was downloaded, when, and by whom, with a log you can export as a CSV.', 'meta' => 'counts · files · who' ),
 				),
 			),
 			'how'          => array(
@@ -2013,7 +2015,7 @@ function voyage_default_content() {
 				'intro'   => 'From a file to a tracked download, in four steps.',
 				'steps'   => array(
 					array( 'icon' => 'upload', 'title' => 'Upload a file', 'text' => 'Add the file in the WordPress admin dashboard.', 'meta' => 'admin · upload · file' ),
-					array( 'icon' => 'code', 'title' => 'Get its shortcode', 'text' => 'Every download has its own shortcode.', 'meta' => 'shortcode · per file' ),
+					array( 'icon' => 'code', 'title' => 'Get its shortcode', 'text' => 'Every download has its own shortcode.', 'meta' => '[nexs_download_1]' ),
 					array( 'icon' => 'download', 'title' => 'Place it on your site', 'text' => 'Put the shortcode where you want the download to appear.', 'meta' => 'shortcode · page · frontend' ),
 					array( 'icon' => 'chart', 'title' => 'Check the analytics', 'text' => 'See the download counts, which files were downloaded and who downloaded them.', 'meta' => 'counts · files · who', 'gate' => true ),
 				),
@@ -2021,10 +2023,16 @@ function voyage_default_content() {
 			'inside'       => array(
 				'eyebrow'     => '03 - inside',
 				'title'       => 'A look inside',
-				'intro'       => 'Screenshots of the plugin.',
-				'placeholder' => 'Screenshots go here',
-				'url'         => 'yoursite.com · Nexs - Downloads',
-				'tabs'        => array(),
+				'intro'        => 'The download button on your site.',
+				'tabs_label'   => 'Plugin screens',
+				'narrow_width' => 560,
+				'tabs'         => array(
+					array( 'title' => 'Voyage: the button', 'text' => 'The shortcode shows a download button with its own label.', 'url' => 'yoursite.com · Voyage template', 'image' => 'assets/images/downloads/voyage-button.png', 'narrow' => true, 'bg' => '#1b2632' ),
+					array( 'title' => 'Voyage: name and email', 'text' => 'With collection on, visitors enter a name and email first.', 'url' => 'yoursite.com · Voyage template', 'image' => 'assets/images/downloads/voyage-details.png', 'narrow' => true, 'bg' => '#0d131a' ),
+					array( 'title' => 'Voyage: download started', 'text' => 'Then the file starts, with a button to try again.', 'url' => 'yoursite.com · Voyage template', 'image' => 'assets/images/downloads/voyage-started.png', 'narrow' => true, 'bg' => '#0d131a' ),
+					array( 'title' => 'Default: the button', 'text' => 'The Default template is a light button in the page.', 'url' => 'yoursite.com · Default template', 'image' => 'assets/images/downloads/default-button.png', 'narrow' => true, 'bg' => '#ffffff' ),
+					array( 'title' => 'Default: name and email', 'text' => 'Name and email open in a card below the button.', 'url' => 'yoursite.com · Default template', 'image' => 'assets/images/downloads/default-details.png', 'narrow' => true, 'bg' => '#ffffff' ),
+				),
 			),
 			// The download button reuses hero.download / hero.download_url.
 			'contact'      => array(
@@ -2038,6 +2046,7 @@ function voyage_default_content() {
 					array( 'icon' => 'chart', 'title' => 'Download analytics', 'text' => 'Counts, files and who.' ),
 				),
 			),
+			'donate'       => true,
 		),
 
 		// The Donate button on plugin landing pages that set 'donate' => true. The dialog is the Nexs - Donations plugin's

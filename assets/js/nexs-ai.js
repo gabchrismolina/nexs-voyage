@@ -37,6 +37,8 @@
 		if ( url ) { url.textContent = tab.getAttribute( 'data-url' ) || prefix + ( tab.getAttribute( 'data-page' ) || '' ); }
 		// A portrait screenshot sits centred on grey instead of filling the window.
 		body.classList.toggle( 'is-narrow', tab.getAttribute( 'data-narrow' ) === '1' );
+		// The colour behind the screenshot, when the tab sets one (data-bg), so it blends with the image's edges.
+		body.style.background = tab.getAttribute( 'data-bg' ) || '';
 		if ( panel ) { panel.setAttribute( 'aria-labelledby', tab.id ); }
 	}
 

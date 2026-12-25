@@ -215,7 +215,7 @@ $voyage_dn_on = false !== strpos( $voyage_dn_html, 'data-nexs-don-modal' );
 				<?php elseif ( ! empty( $voyage_hero['image'] ) ) : ?>
 					<div class="lp-hero__demo">
 						<div class="lp-card lp-hero__shot<?php echo empty( $voyage_hero['image_wide'] ) ? '' : ' lp-hero__shot--wide'; ?>">
-							<img class="lp-shot" src="<?php echo esc_url( voyage_image_url( $voyage_hero['image'] ) ); ?>" alt="<?php echo esc_attr( $voyage_hero['image_alt'] ?? '' ); ?>" decoding="async">
+							<img class="lp-shot" src="<?php echo esc_url( voyage_image_url( $voyage_hero['image'] ) ); ?>" alt="<?php echo esc_attr( $voyage_hero['image_alt'] ?? '' ); ?>" decoding="async"<?php echo empty( $voyage_hero['image_bg'] ) ? '' : ' style="' . esc_attr( 'background:' . sanitize_hex_color( $voyage_hero['image_bg'] ) ) . '"'; ?>>
 						</div>
 					</div>
 				<?php elseif ( ! empty( $voyage_hero['placeholder'] ) ) : ?>
@@ -281,7 +281,7 @@ $voyage_dn_on = false !== strpos( $voyage_dn_html, 'data-nexs-don-modal' );
 		?>
 		<section id="inside" class="lp-wrap lp-section" aria-labelledby="lp-inside-title">
 			<?php $voyage_head( $voyage_inside, 'lp-inside-title' ); ?>
-			<div class="lp-tabs<?php echo empty( $voyage_inside['compact'] ) ? '' : ' lp-tabs--compact'; ?>" data-lp-tabs data-url-prefix="<?php echo esc_attr( $voyage_prefix ); ?>">
+			<div class="lp-tabs<?php echo empty( $voyage_inside['compact'] ) ? '' : ' lp-tabs--compact'; ?>" data-lp-tabs data-url-prefix="<?php echo esc_attr( $voyage_prefix ); ?>"<?php echo empty( $voyage_inside['narrow_width'] ) ? '' : ' style="' . esc_attr( '--lp-narrow:' . absint( $voyage_inside['narrow_width'] ) . 'px' ) . '"'; ?>>
 				<div class="lp-tablist" role="tablist" aria-label="<?php echo esc_attr( $voyage_inside['tabs_label'] ?? __( 'Dashboard screens', 'nexs-voyage' ) ); ?>">
 					<?php foreach ( $voyage_tabs as $voyage_i => $voyage_tab ) : ?>
 						<button type="button" class="lp-tab" role="tab" id="<?php echo esc_attr( 'lp-tab-' . $voyage_i ); ?>" aria-controls="lp-win"
@@ -294,6 +294,9 @@ $voyage_dn_on = false !== strpos( $voyage_dn_html, 'data-nexs-don-modal' );
 							<?php endif; ?>
 							<?php if ( ! empty( $voyage_tab['narrow'] ) ) : ?>
 								data-narrow="1"
+							<?php endif; ?>
+							<?php if ( ! empty( $voyage_tab['bg'] ) ) : ?>
+								data-bg="<?php echo esc_attr( sanitize_hex_color( $voyage_tab['bg'] ) ); ?>"
 							<?php endif; ?>>
 							<b><?php echo esc_html( $voyage_tab['title'] ?? '' ); ?></b>
 							<span><?php echo esc_html( $voyage_tab['text'] ?? '' ); ?></span>
@@ -303,7 +306,7 @@ $voyage_dn_on = false !== strpos( $voyage_dn_html, 'data-nexs-don-modal' );
 				<div class="lp-win" id="lp-win" role="tabpanel" aria-labelledby="lp-tab-0">
 					<div class="lp-win__bar" aria-hidden="true"><i></i><i></i><i></i><span data-lp-url><?php echo esc_html( ! empty( $voyage_first['url'] ) ? $voyage_first['url'] : $voyage_prefix . ( $voyage_first['page'] ?? '' ) ); ?></span></div>
 					<div class="lp-win__stage" data-lp-stage>
-						<div class="lp-win__body<?php echo empty( $voyage_first['narrow'] ) ? '' : ' is-narrow'; ?>" data-lp-body>
+						<div class="lp-win__body<?php echo empty( $voyage_first['narrow'] ) ? '' : ' is-narrow'; ?>" data-lp-body<?php echo empty( $voyage_first['bg'] ) ? '' : ' style="' . esc_attr( 'background:' . sanitize_hex_color( $voyage_first['bg'] ) ) . '"'; ?>>
 							<img src="<?php echo esc_url( voyage_image_url( $voyage_first['image'] ?? '' ) ); ?>" alt="<?php echo esc_attr( $voyage_first['title'] ?? '' ); ?>" decoding="async" data-lp-img>
 						</div>
 						<div class="lp-win__load" aria-hidden="true"><span></span></div>

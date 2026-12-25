@@ -9,7 +9,8 @@
  * The hero network canvas and the nav highlight come from assets/js/voyage.js; the screenshot tabs from
  * assets/js/nexs-ai.js. Mail links go to the Customizer email, each with its own subject. The hero shows a chat
  * ('chat'), a channel card ('channels') or a screenshot (hero.image); sections without content are skipped. The main
- * button is "Request a demo" by email (hero.demo), or a download link (hero.download, hero.download_url) instead.
+ * button is "Request a demo" by email (hero.demo), or a download link (hero.download, hero.download_url) instead; with
+ * hero.download_shortcode and the Nexs - Downloads plugin active, the contact section shows that download button instead.
  *
  * @package Voyage
  */
@@ -71,6 +72,18 @@ $voyage_hero_btn = ( ! empty( $voyage_hero['get'] ) && ! empty( $voyage_contact[
 	'label' => $voyage_hero['get'],
 	'href'  => '#get',
 ) : $voyage_primary;
+
+// The download shortcode (hero.download_shortcode, e.g. nexs_download_1 from the Nexs - Downloads plugin): when the plugin is
+// active the contact section shows its button (a tracked download) in place of the plain link; otherwise the link stays.
+$voyage_dl_html = '';
+$voyage_dl_tag  = isset( $voyage_hero['download_shortcode'] ) ? sanitize_key( (string) $voyage_hero['download_shortcode'] ) : '';
+if ( '' !== $voyage_dl_tag && shortcode_exists( $voyage_dl_tag ) ) {
+	$voyage_dl_html = (string) do_shortcode( '[' . $voyage_dl_tag . ']' );
+	// A missing or deleted file renders a disabled button; the zip link is better, when the page has one.
+	if ( false !== strpos( $voyage_dl_html, 'data-state="unavailable"' ) && ! empty( $voyage_hero['download_url'] ) ) {
+		$voyage_dl_html = '';
+	}
+}
 
 // Donate: the Nexs - Donations plugin's form in its Voyage look, which puts a dialog at the end of <body> and opens it from
 // any link to #nexs-donate. Its own Donate button is hidden (.lp-dn-host in nexs-ai.css) for the theme's one beside the
@@ -399,7 +412,9 @@ $voyage_dn_on = false !== strpos( $voyage_dn_html, 'data-nexs-don-modal' );
 							<p class="lp-cta__text"><?php echo esc_html( $voyage_contact['text'] ); ?></p>
 						<?php endif; ?>
 						<div class="lp-actions">
-							<?php if ( $voyage_primary ) : ?>
+							<?php if ( '' !== trim( $voyage_dl_html ) ) : ?>
+								<div class="lp-dl-host"><?php echo $voyage_dl_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the plugin's shortcode output, escaped there. ?></div>
+							<?php elseif ( $voyage_primary ) : ?>
 								<a href="<?php echo esc_url( $voyage_primary['href'], array( 'http', 'https', 'mailto' ) ); ?>" class="lp-btn lp-btn-primary"><?php echo esc_html( $voyage_primary['label'] ); ?></a>
 							<?php endif; ?>
 							<?php if ( $voyage_dn_on ) : ?>

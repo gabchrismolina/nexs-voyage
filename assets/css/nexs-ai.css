@@ -296,3 +296,8 @@ body.v-lp-body { margin: 0; background: var(--bg); color: var(--ink); font-famil
 .lp-btn svg { flex: none; }
 .lp-dn-host .nexs-don-launch { display: none; }
 .lp-dn-host:empty { display: none; }
+
+.lp-dl-host { display: contents; }
+/* The Nexs - Downloads plugin's button (hero.download_shortcode), sized like the theme's .lp-btn beside the Donate button. */
+.lp-actions .lp-dl-host .nexs-dl { margin: 0; --ndl-button-height: 48px; --ndl-button-pad: 0 22px; --ndl-button-weight: 600; }
+.lp-actions .lp-dl-host .nexs-dl .nexs-dl__button { gap: 8px; border-radius: 12px; font-size: 15px; }

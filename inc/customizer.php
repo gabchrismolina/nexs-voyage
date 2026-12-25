@@ -28,6 +28,7 @@ function voyage_mod_defaults() {
 		'cv'            => '',
 		'seo_description' => 'AI Senior Software Engineer working as Nexs Origin in Davao, Philippines. 10+ years building WordPress, Laravel and e-commerce systems plus AI workflow automation.',
 		'seo_index_cv'  => false,
+		'seo_same_as'   => '',
 		'seo_google_verification' => '',
 		'seo_bing_verification'   => '',
 		'seo_ga_id'     => '',

@@ -251,7 +251,7 @@ function voyage_seo_meta() {
 	}
 
 	$image = voyage_seo_image();
-	$type  = is_singular() && ! is_front_page() ? 'article' : 'website';
+	$type  = is_singular( 'post' ) ? 'article' : 'website';
 	$tags  = array(
 		'og:type'         => $type,
 		'og:site_name'    => get_bloginfo( 'name' ),
@@ -290,18 +290,172 @@ function voyage_seo_meta() {
 add_action( 'wp_head', 'voyage_seo_meta', 2 );
 
 /**
+ * Profile links for the Person's sameAs: LinkedIn plus any extra URLs added in Customize → Voyage SEO
+ * (one per line). Only https:// addresses are kept.
+ *
+ * @return string[]
+ */
+function voyage_seo_same_as() {
+	$urls = array( (string) voyage_mod( 'linkedin' ) );
+	foreach ( preg_split( '/\R/', (string) voyage_mod( 'seo_same_as' ) ) as $line ) {
+		$urls[] = $line;
+	}
+	$clean = array();
+	foreach ( $urls as $url ) {
+		$url = trim( (string) $url );
+		if ( '' !== $url && 0 === strpos( $url, 'https://' ) ) {
+			$clean[] = esc_url_raw( $url );
+		}
+	}
+	return array_values( array_unique( array_filter( $clean ) ) );
+}
+
+/**
+ * Sanitize a list of profile URLs (one per line): keeps https:// addresses only.
+ *
+ * @param string $value Submitted value.
+ * @return string
+ */
+function voyage_seo_sanitize_urls( $value ) {
+	$clean = array();
+	foreach ( preg_split( '/\R/', (string) $value ) as $line ) {
+		$line = trim( $line );
+		if ( 0 === strpos( $line, 'https://' ) ) {
+			$clean[] = esc_url_raw( $line );
+		}
+	}
+	return implode( "\n", array_unique( array_filter( $clean ) ) );
+}
+
+/**
+ * The content key of the plugin landing page being shown, or '' on any other page.
+ *
+ * @return string nexs_ai|ereseller_hub|login_authenticator|donations
+ */
+function voyage_seo_landing_key() {
+	$map = array(
+		VOYAGE_NEXS_AI_TEMPLATE  => 'nexs_ai',
+		VOYAGE_EHUB_TEMPLATE     => 'ereseller_hub',
+		VOYAGE_AUTH_TEMPLATE     => 'login_authenticator',
+		VOYAGE_DONATIONS_TEMPLATE => 'donations',
+	);
+	foreach ( $map as $template => $key ) {
+		if ( is_page_template( $template ) ) {
+			return $key;
+		}
+	}
+	return '';
+}
+
+/**
+ * Structured data for a plugin landing page: WebPage, SoftwareApplication (name, summary, download link and
+ * screenshot as the page itself states them), BreadcrumbList, WebSite and the author. No prices, ratings or
+ * reviews are marked up.
+ *
+ * @return array|null schema.org @graph document, or null when the page is not a landing page.
+ */
+function voyage_seo_landing_graph() {
+	$key = voyage_seo_landing_key();
+	if ( '' === $key || ! is_singular() ) {
+		return null;
+	}
+	$content = (array) voyage_content( $key );
+	$hero    = (array) ( $content['hero'] ?? array() );
+	$home    = home_url( '/' );
+	$url     = voyage_seo_url();
+	$name    = trim( (string) ( $content['title'] ?? '' ) );
+	$name    = '' !== $name ? $name : get_the_title();
+	$summary = trim( (string) ( $hero['lede'] ?? '' ) );
+	$summary = '' !== $summary ? $summary : voyage_seo_description();
+
+	$software = array(
+		'@type'               => 'SoftwareApplication',
+		'@id'                 => $url . '#software',
+		'name'                => $name,
+		'description'         => $summary,
+		'url'                 => $url,
+		'applicationCategory' => 'WordPress plugin',
+		'operatingSystem'     => 'WordPress',
+		'author'              => array( '@id' => $home . '#person' ),
+	);
+	$image = ! empty( $hero['image'] ) ? voyage_image_url( $hero['image'] ) : '';
+	if ( $image ) {
+		$software['screenshot'] = $image;
+	}
+	if ( ! empty( $hero['download_url'] ) && 0 === strpos( (string) $hero['download_url'], 'https://' ) ) {
+		$software['downloadUrl'] = esc_url_raw( $hero['download_url'] );
+	}
+
+	$graph = array(
+		'@context' => 'https://schema.org',
+		'@graph'   => array(
+			array(
+				'@type'      => 'WebSite',
+				'@id'        => $home . '#website',
+				'url'        => $home,
+				'name'       => get_bloginfo( 'name' ),
+				'inLanguage' => get_bloginfo( 'language' ),
+			),
+			array(
+				'@type'      => 'WebPage',
+				'@id'        => $url . '#webpage',
+				'url'        => $url,
+				'name'       => wp_get_document_title(),
+				'isPartOf'   => array( '@id' => $home . '#website' ),
+				'about'      => array( '@id' => $url . '#software' ),
+				'mainEntity' => array( '@id' => $url . '#software' ),
+				'breadcrumb' => array( '@id' => $url . '#breadcrumb' ),
+				'inLanguage' => get_bloginfo( 'language' ),
+			),
+			array(
+				'@type'           => 'BreadcrumbList',
+				'@id'             => $url . '#breadcrumb',
+				'itemListElement' => array(
+					array(
+						'@type'    => 'ListItem',
+						'position' => 1,
+						'name'     => get_bloginfo( 'name' ),
+						'item'     => $home,
+					),
+					array(
+						'@type'    => 'ListItem',
+						'position' => 2,
+						'name'     => $name,
+						'item'     => $url,
+					),
+				),
+			),
+			$software,
+			array(
+				'@type' => 'Person',
+				'@id'   => $home . '#person',
+				'name'  => voyage_seo_name(),
+				'url'   => $home,
+			),
+		),
+	);
+	/**
+	 * Filters the landing-page schema.org graph.
+	 *
+	 * @param array  $graph JSON-LD document.
+	 * @param string $key   Content key of the landing page.
+	 */
+	return apply_filters( 'voyage_seo_landing_graph', $graph, $key );
+}
+
+/**
  * Structured data for the front page: WebSite, Person (with the organisation they founded) and ProfilePage.
  *
  * @return array|null schema.org @graph document, or null when not on the front page.
  */
 function voyage_seo_graph() {
 	if ( ! is_front_page() ) {
-		return null;
+		return voyage_seo_landing_graph();
 	}
 	$home   = home_url( '/' );
 	$name   = voyage_seo_name();
 	$image  = voyage_seo_image();
-	$same   = array_values( array_filter( array( voyage_mod( 'linkedin' ) ) ) );
+	$same   = voyage_seo_same_as();
 	$brand  = trim( str_replace( '/', ' ', (string) voyage_mod( 'brand' ) ) );
 	$brand  = $brand ? ucwords( $brand ) : get_bloginfo( 'name' );
 	$stack  = array_map( 'strval', (array) voyage_content( 'stack' ) );
@@ -563,6 +717,23 @@ function voyage_seo_customize_register( $wp_customize ) {
 				'section'     => 'voyage_seo',
 				'mime_type'   => 'image',
 			)
+		)
+	);
+
+	$wp_customize->add_setting(
+		'voyage_seo_same_as',
+		array(
+			'default'           => '',
+			'sanitize_callback' => 'voyage_seo_sanitize_urls',
+		)
+	);
+	$wp_customize->add_control(
+		'voyage_seo_same_as',
+		array(
+			'label'       => __( 'Other profile links', 'nexs-voyage' ),
+			'description' => __( 'Your other public profiles (GitHub, WordPress.org author page and so on), one https:// address per line. Added to the structured data next to LinkedIn so search engines and AI tools can tell it is the same person.', 'nexs-voyage' ),
+			'section'     => 'voyage_seo',
+			'type'        => 'textarea',
 		)
 	);
 

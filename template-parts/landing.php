@@ -1,7 +1,9 @@
 <?php
 /**
- * A plugin landing page, built from voyage_content( $args['key'] ) (nexs_ai, ereseller_hub, login_authenticator).
- * Loaded by the page templates in page-templates/ (nexs-ai.php, ereseller-hub.php, login-authenticator.php).
+ * A plugin landing page, built from voyage_content( $args['key'] ) (nexs_ai, ereseller_hub, login_authenticator,
+ * donations, downloads). Loaded by the page templates in page-templates/ (nexs-ai.php, ereseller-hub.php,
+ * login-authenticator.php, donations.php, downloads.php). Without screenshots yet, hero.placeholder and
+ * inside.placeholder show a "screenshot goes here" box in the hero and in place of the screenshot tabs.
  *
  * A standalone document with its own styles (assets/css/nexs-ai.css) and no site header or footer, as in the design.
  * The hero network canvas and the nav highlight come from assets/js/voyage.js; the screenshot tabs from
@@ -216,6 +218,12 @@ $voyage_dn_on = false !== strpos( $voyage_dn_html, 'data-nexs-don-modal' );
 							<img class="lp-shot" src="<?php echo esc_url( voyage_image_url( $voyage_hero['image'] ) ); ?>" alt="<?php echo esc_attr( $voyage_hero['image_alt'] ?? '' ); ?>" decoding="async">
 						</div>
 					</div>
+				<?php elseif ( ! empty( $voyage_hero['placeholder'] ) ) : ?>
+					<div class="lp-hero__demo">
+						<div class="lp-card lp-hero__shot lp-hero__shot--wide">
+							<div class="lp-ph" role="img" aria-label="<?php echo esc_attr( $voyage_hero['placeholder'] ); ?>"><?php echo esc_html( $voyage_hero['placeholder'] ); ?></div>
+						</div>
+					</div>
 				<?php endif; ?>
 			</div>
 		</div>
@@ -301,6 +309,14 @@ $voyage_dn_on = false !== strpos( $voyage_dn_html, 'data-nexs-don-modal' );
 						<div class="lp-win__load" aria-hidden="true"><span></span></div>
 					</div>
 				</div>
+			</div>
+		</section>
+	<?php elseif ( ! empty( $voyage_inside['placeholder'] ) ) : ?>
+		<section id="inside" class="lp-wrap lp-section" aria-labelledby="lp-inside-title">
+			<?php $voyage_head( $voyage_inside, 'lp-inside-title' ); ?>
+			<div class="lp-win">
+				<div class="lp-win__bar" aria-hidden="true"><i></i><i></i><i></i><span><?php echo esc_html( $voyage_inside['url'] ?? '' ); ?></span></div>
+				<div class="lp-ph lp-ph--win" role="img" aria-label="<?php echo esc_attr( $voyage_inside['placeholder'] ); ?>"><?php echo esc_html( $voyage_inside['placeholder'] ); ?></div>
 			</div>
 		</section>
 	<?php endif; ?>

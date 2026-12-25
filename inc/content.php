@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Get one block of front-page content.
  *
- * @param string $key nav|hero|stack|sections|project_filters|expertise|experience|projects|reviews|completed_jobs|agents_cta|cv|nexs_ai|ereseller_hub|login_authenticator|donations|donate.
+ * @param string $key nav|hero|stack|sections|project_filters|expertise|experience|projects|reviews|completed_jobs|agents_cta|cv|nexs_ai|ereseller_hub|login_authenticator|donations|downloads|donate.
  * @return array
  */
 function voyage_content( $key ) {
@@ -1964,6 +1964,72 @@ function voyage_default_content() {
 				),
 			),
 			'donate'       => true,
+		),
+
+		// Landing page for the Nexs – Downloads plugin (page template "Downloads landing"), same shape as donations but
+		// without the Donate button. No screenshots yet: the hero and "A look inside" show placeholders (hero.placeholder,
+		// inside.placeholder) until hero.image and inside.tabs are set. The download button links to # until
+		// hero.download_url is set.
+		'downloads'      => array(
+			'title'        => 'Nexs – Downloads',
+			'mail_subject' => 'Nexs – Downloads',
+			'back_label'   => 'Back to the portfolio',
+			'nav'          => array(
+				'features' => 'Features',
+				'how'      => 'How it works',
+				'inside'   => 'Inside',
+			),
+			'hero'         => array(
+				'eyebrow'      => 'WordPress plugin · 2026',
+				'title'        => 'Nexs {–} Downloads',
+				'lede'         => 'Share files from your WordPress site. Upload them in the admin, show each one with its own shortcode, and see how many times they are downloaded and by whom.',
+				'get'          => 'Get the plugin',
+				'download'     => 'Download it here',
+				'download_url' => '',
+				'secondary'    => 'See the screens',
+				'placeholder'  => 'Screenshot goes here',
+			),
+			'features'     => array(
+				'eyebrow' => '01 - features',
+				'title'   => 'Share files, see the numbers',
+				'intro'   => 'Upload in the admin, show with a shortcode and track every download.',
+				'items'   => array(
+					array( 'icon' => 'upload', 'title' => 'Upload in the admin', 'text' => 'Add your files from the WordPress admin dashboard.', 'meta' => 'upload · dashboard · files', 'featured' => true ),
+					array( 'icon' => 'code', 'title' => 'A shortcode per download', 'text' => 'Each download has its own shortcode that shows it on your site’s frontend.', 'meta' => 'shortcode · per file · frontend' ),
+					array( 'icon' => 'chart', 'title' => 'Download analytics', 'text' => 'See how many times your files were downloaded, which files, and who downloaded them.', 'meta' => 'counts · files · who' ),
+				),
+			),
+			'how'          => array(
+				'eyebrow' => '02 - how it works',
+				'title'   => 'Upload. Place. Track.',
+				'intro'   => 'From a file to a tracked download, in four steps.',
+				'steps'   => array(
+					array( 'icon' => 'upload', 'title' => 'Upload a file', 'text' => 'Add the file in the WordPress admin dashboard.', 'meta' => 'admin · upload · file' ),
+					array( 'icon' => 'code', 'title' => 'Get its shortcode', 'text' => 'Every download has its own shortcode.', 'meta' => 'shortcode · per file' ),
+					array( 'icon' => 'download', 'title' => 'Place it on your site', 'text' => 'Put the shortcode where you want the download to appear.', 'meta' => 'shortcode · page · frontend' ),
+					array( 'icon' => 'chart', 'title' => 'Check the analytics', 'text' => 'See the download counts, which files were downloaded and who downloaded them.', 'meta' => 'counts · files · who', 'gate' => true ),
+				),
+			),
+			'inside'       => array(
+				'eyebrow'     => '03 - inside',
+				'title'       => 'A look inside',
+				'intro'       => 'Screenshots of the plugin.',
+				'placeholder' => 'Screenshots go here',
+				'url'         => 'yoursite.com · Nexs - Downloads',
+				'tabs'        => array(),
+			),
+			// The download button reuses hero.download / hero.download_url.
+			'contact'      => array(
+				'eyebrow'    => '04 - get the plugin',
+				'title'      => 'Want it on {your site?}',
+				'text'       => 'Download the plugin and try it on your own site.',
+				'card_label' => 'what you get',
+				'points'     => array(
+					array( 'icon' => 'upload', 'title' => 'Files from the admin', 'text' => 'Upload them in the dashboard.' ),
+					array( 'icon' => 'code', 'title' => 'A shortcode per download', 'text' => 'Show each one on your site.' ),
+					array( 'icon' => 'chart', 'title' => 'Download analytics', 'text' => 'Counts, files and who.' ),
+				),
+			),
 		),
 
 		// The Donate button on plugin landing pages that set 'donate' => true. The dialog is the Nexs - Donations plugin's

@@ -127,6 +127,9 @@ body.v-lp-body { margin: 0; background: var(--bg); color: var(--ink); font-famil
 .lp-hero__shot { width: 100%; max-width: 400px; padding: 14px; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .6); }
 .lp-hero__shot--wide { max-width: 560px; }
 .lp-hero__shot .lp-shot { background: #f0f0f1; }
+/* A placeholder for a screenshot not taken yet (hero.placeholder, inside.placeholder). */
+.lp-ph { min-height: 280px; display: grid; place-items: center; text-align: center; padding: 24px; border: 1.5px dashed var(--line); border-radius: 12px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.lp-ph--win { min-height: 340px; border: 0; border-radius: 0; background: var(--panel2); }
 .lp-shot { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--panel2); }
 .lp-chat__bar { display: flex; align-items: center; gap: 10px; padding: 2px 4px 14px; border-bottom: 1px solid var(--line); }
 .lp-chat__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }

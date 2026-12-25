@@ -143,6 +143,14 @@ function voyage_default_content() {
 					'landing' => 'donations',
 					'url'     => 'https://nexsorigin.com/nexs-donations-wordpress-plugin/',
 				),
+				array(
+					'id'      => 58,
+					'agent'   => 'lead',
+					'kind'    => 'WordPress plugin',
+					'title'   => 'Nexs - Downloads',
+					'landing' => 'downloads',
+					'url'     => 'https://nexsorigin.com/nexs-downloads-wordpress-plugin/',
+				),
 			),
 		),
 

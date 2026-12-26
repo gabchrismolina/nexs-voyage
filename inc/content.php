@@ -1615,6 +1615,15 @@ function voyage_default_content() {
 				'avatar' => 'assets/images/reviews/chona-mercado.png',
 				'url'    => 'https://www.linkedin.com/in/nexs-gabriel-molina/',
 			),
+			array(
+				'source' => 'LinkedIn · Recommendation',
+				'title'  => 'Strong development and integration skills',
+				'quote'  => 'I had the opportunity to work with him and was impressed by his technical knowledge, problem-solving skills, and ability to develop and integrate complex systems. He has strong expertise in web development, e-commerce platforms, and API integrations, and is always willing to explore practical solutions to technical challenges. He is a reliable and skilled developer whom I would confidently recommend to anyone looking for someone with strong development and integration capabilities.',
+				'name'   => 'Jannel Tangaro',
+				'role'   => 'eCommerce Marketplace & Integration Specialist',
+				'avatar' => 'assets/images/reviews/jannel-tangaro.png',
+				'url'    => 'https://www.linkedin.com/in/nexs-gabriel-molina/',
+			),
 		),
 
 		// Nexs AI – Appointment Booking Chatbot landing page (page template "Nexs AI landing", page-templates/nexs-ai.php).

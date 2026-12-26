@@ -2029,16 +2029,13 @@ function voyage_default_content() {
 			'inside'       => array(
 				'eyebrow'     => '03 - inside',
 				'title'       => 'A look inside',
-				'intro'        => 'The download button on your site, and the admin behind it.',
+				'intro'        => 'The download button on your site.',
 				'tabs_label'   => 'Plugin screens',
 				'narrow_width' => 560,
 				'tabs'         => array(
 					array( 'title' => 'Voyage: the button', 'text' => 'The shortcode shows a download button with its own label.', 'url' => 'yoursite.com · Voyage template', 'image' => 'assets/images/downloads/voyage-button-v2.png', 'narrow' => true, 'bg' => '#1b2632' ),
 					array( 'title' => 'Voyage: name and email', 'text' => 'With collection on, visitors enter a name and email first.', 'url' => 'yoursite.com · Voyage template', 'image' => 'assets/images/downloads/voyage-details-v2.png', 'narrow' => true, 'bg' => '#0d131a' ),
 					array( 'title' => 'Voyage: download started', 'text' => 'Then the file starts, with a button to try again.', 'url' => 'yoursite.com · Voyage template', 'image' => 'assets/images/downloads/voyage-started-v2.png', 'narrow' => true, 'bg' => '#0d131a' ),
-					array( 'title' => 'Admin: Files', 'text' => 'Every file with its shortcode, button label and download count.', 'url' => 'yoursite.com/wp-admin · Nexs - Downloads · Files', 'image' => 'assets/images/downloads/admin-files-v2.png' ),
-					array( 'title' => 'Admin: Add file', 'text' => 'Upload a file, set its button label and copy the shortcode.', 'url' => 'yoursite.com/wp-admin · Nexs - Downloads · Add file', 'image' => 'assets/images/downloads/admin-add-file.png' ),
-					array( 'title' => 'Admin: Analytic', 'text' => 'See who downloaded what, search it and export it as a CSV.', 'url' => 'yoursite.com/wp-admin · Nexs - Downloads · Analytic', 'image' => 'assets/images/downloads/admin-analytic.png' ),
 				),
 			),
 			// The download button reuses hero.download / hero.download_url.

@@ -1,5 +1,5 @@
 /* Voyage → General and Voyage → SEO & analytics (inc/admin.php). WordPress admin styles, grouped into cards. */
-.voyage-admin { max-width: 980px; }
+.voyage-admin { max-width: none; }
 .voyage-admin__title { display: flex; align-items: center; gap: 10px; }
 .voyage-admin__mark { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #ffb162; color: #1b2632; flex: none; }
 .voyage-admin__intro { margin: 4px 0 0; color: #50575e; font-size: 14px; }

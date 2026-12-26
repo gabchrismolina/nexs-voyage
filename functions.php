@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VOYAGE_VERSION', '2.67.0' );
+define( 'VOYAGE_VERSION', '2.68.0' );
 define( 'VOYAGE_CV_TEMPLATE', 'page-templates/cv.php' );
 define( 'VOYAGE_NEXS_AI_TEMPLATE', 'page-templates/nexs-ai.php' );
 define( 'VOYAGE_EHUB_TEMPLATE', 'page-templates/ereseller-hub.php' );
@@ -16,7 +16,8 @@ define( 'VOYAGE_DONATIONS_TEMPLATE', 'page-templates/donations.php' );
 define( 'VOYAGE_DOWNLOADS_TEMPLATE', 'page-templates/downloads.php' );
 
 require get_template_directory() . '/inc/content.php';
-require get_template_directory() . '/inc/customizer.php';
+require get_template_directory() . '/inc/settings.php';
+require get_template_directory() . '/inc/admin.php';
 require get_template_directory() . '/inc/favicon.php';
 require get_template_directory() . '/inc/seo.php';
 require get_template_directory() . '/inc/agentic.php';
@@ -187,7 +188,7 @@ function voyage_landing_url( $template, $slug = '' ) {
 }
 
 /**
- * Where "Download CV" points: the Customizer URL if set, else the CV preview page (the first published page
+ * Where "Download CV" points: the Voyage → General CV URL if set, else the CV preview page (the first published page
  * using the CV template, whose "Save as PDF" downloads the theme's PDF), else that PDF itself.
  *
  * @return string URL, or '' when there is no CV.
@@ -207,7 +208,7 @@ function voyage_cv_url() {
 
 /**
  * Extra attributes and screen-reader note for a "Download CV" link to voyage_cv_url(): the CV page (or a
- * Customizer URL) opens in a new tab; the theme's PDF, used only when there is no CV page, downloads directly.
+ * Voyage → General URL) opens in a new tab; the theme's PDF, used only when there is no CV page, downloads directly.
  *
  * @return array{attrs: string, note: string} Escaped attributes (with a leading space) and the note text.
  */
@@ -248,7 +249,7 @@ function voyage_whatsapp_url( $phone ) {
 }
 
 /**
- * LinkedIn / call (or WhatsApp) / email icon buttons (each only when set in the Customizer).
+ * LinkedIn / call (or WhatsApp) / email icon buttons (each only when set in Voyage → General).
  *
  * @param string $class        Class for each link (size variant).
  * @param int    $icon_size    Icon size in px.

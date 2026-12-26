@@ -1,0 +1,22 @@
+/* Voyage → General and Voyage → SEO & analytics (inc/admin.php). WordPress admin styles, grouped into cards. */
+.voyage-admin { max-width: 980px; }
+.voyage-admin__title { display: flex; align-items: center; gap: 10px; }
+.voyage-admin__mark { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: #ffb162; color: #1b2632; flex: none; }
+.voyage-admin__intro { margin: 4px 0 0; color: #50575e; font-size: 14px; }
+.voyage-admin__tabs { margin-top: 16px; }
+.voyage-admin__form { margin-top: 20px; }
+.voyage-admin__card { background: #fff; border: 1px solid #c3c4c7; border-radius: 6px; padding: 4px 24px 8px; margin: 0 0 20px; box-shadow: 0 1px 1px rgba(0, 0, 0, .04); }
+.voyage-admin__card > h2 { margin: 18px 0 4px; font-size: 15px; }
+.voyage-admin__card .notice.inline { margin: 12px 0 4px; }
+.voyage-admin__section-intro { margin: 4px 0 0; color: #50575e; }
+.voyage-admin__card .form-table th { width: 220px; }
+.voyage-admin__count { margin: 4px 0 0; color: #50575e; font-size: 12px; }
+.voyage-admin__count.is-off { color: #b32d2e; }
+.voyage-admin__preview { max-width: 360px; margin-bottom: 8px; border: 1px solid #dcdcde; border-radius: 4px; overflow: hidden; background: #f6f7f7; }
+.voyage-admin__preview img { display: block; width: 100%; height: auto; }
+.voyage-admin__image p { display: flex; align-items: center; gap: 12px; margin: 0; }
+.voyage-admin [hidden] { display: none !important; }
+@media (max-width: 782px) {
+	.voyage-admin__card { padding: 4px 14px 8px; }
+	.voyage-admin__card .form-table th { width: auto; }
+}

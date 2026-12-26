@@ -7,7 +7,7 @@
  *
  * A standalone document with its own styles (assets/css/nexs-ai.css) and no site header or footer, as in the design.
  * The hero network canvas and the nav highlight come from assets/js/voyage.js; the screenshot tabs from
- * assets/js/nexs-ai.js. Mail links go to the Customizer email, each with its own subject. The hero shows a chat
+ * assets/js/nexs-ai.js. Mail links go to the Voyage → General email, each with its own subject. The hero shows a chat
  * ('chat'), a channel card ('channels') or a screenshot (hero.image); sections without content are skipped. The main
  * button is "Request a demo" by email (hero.demo), or a download link (hero.download, hero.download_url) instead; with
  * hero.download_shortcode and the Nexs - Downloads plugin active, the contact section shows that download button instead.
@@ -29,7 +29,7 @@ $voyage_stack   = (array) ( $voyage_lp['stack'] ?? array() );
 $voyage_price   = (array) ( $voyage_lp['price'] ?? array() );
 $voyage_contact = (array) ( $voyage_lp['contact'] ?? array() );
 
-// mailto: link to the Customizer email with a subject, or '' when no email is set.
+// mailto: link to the Voyage → General email with a subject, or '' when no email is set.
 $voyage_mailto = static function ( $subject ) use ( $voyage_email ) {
 	return $voyage_email ? 'mailto:' . $voyage_email . ( $subject ? '?subject=' . rawurlencode( $subject ) : '' ) : '';
 };

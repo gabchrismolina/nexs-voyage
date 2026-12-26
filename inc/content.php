@@ -108,7 +108,7 @@ function voyage_default_content() {
 		),
 
 		// Panel at the end of the Agents section. Its button opens the Nexs AI chatbot (the plugin's own launcher, see assets/js/voyage.js),
-		// or an email with 'subject' to the Customizer address when the chatbot isn't on the page.
+		// or an email with 'subject' to the Voyage → General address when the chatbot isn't on the page.
 		'agents_cta'     => array(
 			'label'   => 'build one with me',
 			'title'   => 'Need an agent pipeline like this?',
@@ -1615,7 +1615,7 @@ function voyage_default_content() {
 		),
 
 		// Nexs AI – Appointment Booking Chatbot landing page (page template "Nexs AI landing", page-templates/nexs-ai.php).
-		// Mail links go to the Customizer email; each has its own subject. {braces} mark accent-coloured text.
+		// Mail links go to the Voyage → General email; each has its own subject. {braces} mark accent-coloured text.
 		// icon: a voyage_icon() name. image: theme-relative path, attachment ID or URL.
 		'nexs_ai'        => array(
 			'title'        => 'Nexs AI – Appointment Booking Chatbot',
@@ -2065,7 +2065,7 @@ function voyage_default_content() {
 
 		// Printable CV (page template "CV", page-templates/cv.php): three 8.5 × 13 in pages, laid out page by page as in
 		// the design. Each page has a sidebar ('side') and a main column ('main'). Email, phone, LinkedIn and location come
-		// from the Customizer; the website below is the CV's own.
+		// from Voyage → General; the website below is the CV's own.
 		'cv'             => array(
 			'name'     => 'Gabriel Christopher Molina',
 			'headline' => 'AI Senior Software Engineer | AI Workflow Automation, Telephony | Laravel, NodeJS, TypeScript, ReactJS | WordPress and Magento',

@@ -3,7 +3,7 @@
  * SEO: meta description, canonical, Open Graph, Twitter cards, schema.org JSON-LD, robots and the page title.
  *
  * Everything here steps aside when a dedicated SEO plugin (Yoast, Rank Math, All in One SEO, SEOPress,
- * SiteSEO, The SEO Framework) is active, so tags are never printed twice. Edit the copy in Customize → Voyage SEO.
+ * SiteSEO, The SEO Framework) is active, so tags are never printed twice. Edit the copy in Voyage → SEO & analytics.
  *
  * @package Voyage
  */
@@ -126,7 +126,7 @@ function voyage_seo_url() {
 }
 
 /**
- * Share image (Open Graph / Twitter): the post's featured image, else the Customizer image, else the theme's default card.
+ * Share image (Open Graph / Twitter): the post's featured image, else the Voyage → SEO & analytics image, else the theme's default card.
  *
  * @return array{url: string, width: int, height: int, alt: string}
  */
@@ -290,7 +290,7 @@ function voyage_seo_meta() {
 add_action( 'wp_head', 'voyage_seo_meta', 2 );
 
 /**
- * Profile links for the Person's sameAs: LinkedIn plus any extra URLs added in Customize → Voyage SEO
+ * Profile links for the Person's sameAs: LinkedIn plus any extra URLs added in Voyage → SEO & analytics
  * (one per line). Only https:// addresses are kept.
  *
  * @return string[]
@@ -666,134 +666,3 @@ function voyage_seo_analytics_noscript() {
 	}
 }
 add_action( 'wp_body_open', 'voyage_seo_analytics_noscript' );
-
-/**
- * Customizer: SEO settings.
- *
- * @param WP_Customize_Manager $wp_customize Customizer instance.
- */
-function voyage_seo_customize_register( $wp_customize ) {
-	$defaults = voyage_mod_defaults();
-
-	$wp_customize->add_section(
-		'voyage_seo',
-		array(
-			'title'       => __( 'Voyage SEO', 'nexs-voyage' ),
-			'description' => __( 'Search and social-sharing details. Ignored while an SEO plugin (SiteSEO, Yoast, Rank Math, All in One SEO, SEOPress) is active; the theme takes over once it is deactivated.', 'nexs-voyage' ),
-			'priority'    => 31,
-		)
-	);
-
-	$wp_customize->add_setting(
-		'voyage_seo_description',
-		array(
-			'default'           => $defaults['seo_description'],
-			'sanitize_callback' => 'sanitize_textarea_field',
-		)
-	);
-	$wp_customize->add_control(
-		'voyage_seo_description',
-		array(
-			'label'       => __( 'Meta description', 'nexs-voyage' ),
-			'description' => __( 'Shown under your title in search results and in link previews. Aim for 120–160 characters.', 'nexs-voyage' ),
-			'section'     => 'voyage_seo',
-			'type'        => 'textarea',
-		)
-	);
-
-	$wp_customize->add_setting(
-		'voyage_seo_image',
-		array(
-			'default'           => 0,
-			'sanitize_callback' => 'absint',
-		)
-	);
-	$wp_customize->add_control(
-		new WP_Customize_Media_Control(
-			$wp_customize,
-			'voyage_seo_image',
-			array(
-				'label'       => __( 'Share image', 'nexs-voyage' ),
-				'description' => __( 'Used for link previews (LinkedIn, Slack, X, Facebook). 1200 × 630 px works best. Leave empty for the theme\'s default card.', 'nexs-voyage' ),
-				'section'     => 'voyage_seo',
-				'mime_type'   => 'image',
-			)
-		)
-	);
-
-	$wp_customize->add_setting(
-		'voyage_seo_same_as',
-		array(
-			'default'           => '',
-			'sanitize_callback' => 'voyage_seo_sanitize_urls',
-		)
-	);
-	$wp_customize->add_control(
-		'voyage_seo_same_as',
-		array(
-			'label'       => __( 'Other profile links', 'nexs-voyage' ),
-			'description' => __( 'Your other public profiles (GitHub, WordPress.org author page and so on), one https:// address per line. Added to the structured data next to LinkedIn so search engines and AI tools can tell it is the same person.', 'nexs-voyage' ),
-			'section'     => 'voyage_seo',
-			'type'        => 'textarea',
-		)
-	);
-
-	$wp_customize->add_setting(
-		'voyage_seo_index_cv',
-		array(
-			'default'           => $defaults['seo_index_cv'],
-			'sanitize_callback' => 'wp_validate_boolean',
-		)
-	);
-	$wp_customize->add_control(
-		'voyage_seo_index_cv',
-		array(
-			'label'       => __( 'Allow search engines to index the CV page', 'nexs-voyage' ),
-			'description' => __( 'Off by default: the CV repeats the Experience section and includes contact details.', 'nexs-voyage' ),
-			'section'     => 'voyage_seo',
-			'type'        => 'checkbox',
-		)
-	);
-
-	$fields = array(
-		'seo_google_verification' => array(
-			__( 'Google Search Console verification', 'nexs-voyage' ),
-			__( 'The token from the HTML tag method (paste the whole <meta> tag or just the content value). Not needed if you verified with a DNS record.', 'nexs-voyage' ),
-			'voyage_seo_sanitize_token',
-		),
-		'seo_bing_verification'   => array(
-			__( 'Bing Webmaster verification', 'nexs-voyage' ),
-			__( 'The msvalidate.01 content value. Optional.', 'nexs-voyage' ),
-			'voyage_seo_sanitize_token',
-		),
-		'seo_ga_id'               => array(
-			__( 'Google Analytics 4 measurement ID', 'nexs-voyage' ),
-			__( 'For example G-ABC123XYZ. Not loaded for logged-in users. Leave empty if you use Tag Manager.', 'nexs-voyage' ),
-			'voyage_seo_sanitize_ga',
-		),
-		'seo_gtm_id'              => array(
-			__( 'Google Tag Manager container ID', 'nexs-voyage' ),
-			__( 'For example GTM-ABC123. When set, it replaces the Analytics ID above, so add GA4 inside the container instead.', 'nexs-voyage' ),
-			'voyage_seo_sanitize_gtm',
-		),
-	);
-	foreach ( $fields as $key => $field ) {
-		$wp_customize->add_setting(
-			'voyage_' . $key,
-			array(
-				'default'           => '',
-				'sanitize_callback' => $field[2],
-			)
-		);
-		$wp_customize->add_control(
-			'voyage_' . $key,
-			array(
-				'label'       => $field[0],
-				'description' => $field[1],
-				'section'     => 'voyage_seo',
-				'type'        => 'text',
-			)
-		);
-	}
-}
-add_action( 'customize_register', 'voyage_seo_customize_register' );

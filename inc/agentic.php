@@ -192,7 +192,8 @@ function voyage_agents_receive( $request ) {
 	}
 
 	$jobs = array();
-	foreach ( array_slice( $in['jobs'], 0, 20 ) as $j ) {
+	// Rows, not requests: each request comes with all its steps (nexs-agentic sends the newest 5, up to 13 rows each).
+	foreach ( array_slice( $in['jobs'], 0, 100 ) as $j ) {
 		if ( ! is_array( $j ) || ! in_array( $j['agent'] ?? '', $ids, true ) ) {
 			continue;
 		}

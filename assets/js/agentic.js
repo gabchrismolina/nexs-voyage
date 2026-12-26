@@ -362,17 +362,18 @@
 			return;
 		}
 		// Each request with its worker steps under it, in step order. A step whose
-		// request fell outside the snapshot shows on its own.
+		// request isn't in the snapshot is left out (older nexs-agentic builds sent
+		// the newest 20 rows, which could cut a request off from its steps).
 		var ids = {}, steps = {};
 		list.forEach( function ( j ) { ids[ j.id ] = true; } );
 		list.forEach( function ( j ) {
 			if ( j.parentId && ids[ j.parentId ] ) ( steps[ j.parentId ] = steps[ j.parentId ] || [] ).push( j );
 		} );
-		list.filter( function ( j ) { return ! ( j.parentId && ids[ j.parentId ] ); } ).slice( 0, JOBS_SHOWN ).forEach( function ( j ) {
+		list.filter( function ( j ) { return ! j.parentId; } ).slice( 0, JOBS_SHOWN ).forEach( function ( j ) {
 			var kids = ( steps[ j.id ] || [] ).sort( function ( a, b ) { return ( a.step || 0 ) - ( b.step || 0 ) || a.id - b.id; } );
 			if ( ! kids.length ) {
 				var one = jobRow( 'li', j, live, j.state );
-				one.title.textContent = ( j.parentId ? '↳ ' : '' ) + j.title;
+				one.title.textContent = j.title;
 				out.appendChild( one.row );
 				return;
 			}

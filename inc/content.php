@@ -2054,7 +2054,7 @@ function voyage_default_content() {
 		),
 
 		// Landing page for the Nexs – GA Dashboard plugin (page template "GA Dashboard landing"), same shape as downloads,
-		// without screenshots yet (no hero image, no "A look inside"). The download button is the Downloads plugin's
+		// with the dashboard as the hero image and no "A look inside". The download button is the Downloads plugin's
 		// [nexs_download_4]; without the plugin, it links to # until hero.download_url is set.
 		'ga_dashboard'   => array(
 			'title'        => 'Nexs – GA Dashboard',
@@ -2072,6 +2072,10 @@ function voyage_default_content() {
 				'download'         => 'Download',
 				'download_url'     => '',
 				'download_shortcode' => 'nexs_download_4', // Nexs - Downloads plugin, Files screen.
+				'image'            => 'assets/images/ga-dashboard/dashboard-30-days.jpg',
+				'image_alt'        => 'The Website Analytics dashboard in the WordPress admin, showing 30 days of demo data: users, sessions, page views, traffic over time, traffic sources, real-time users, top pages, devices and countries',
+				'image_wide'       => true,
+				'image_bg'         => '#f0f0f1',
 				'secondary'        => 'How it works',
 				'secondary_target' => 'how',
 			),

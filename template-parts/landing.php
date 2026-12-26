@@ -1,8 +1,9 @@
 <?php
 /**
  * A plugin landing page, built from voyage_content( $args['key'] ) (nexs_ai, ereseller_hub, login_authenticator,
- * donations, downloads). Loaded by the page templates in page-templates/ (nexs-ai.php, ereseller-hub.php,
- * login-authenticator.php, donations.php, downloads.php). Without screenshots yet, hero.placeholder and
+ * donations, downloads, ga_dashboard). Loaded by the page templates in page-templates/ (nexs-ai.php, ereseller-hub.php,
+ * login-authenticator.php, donations.php, downloads.php, ga-dashboard.php). hero.secondary_target: the section the
+ * hero's second button scrolls to (default inside). Without screenshots yet, hero.placeholder and
  * inside.placeholder show a "screenshot goes here" box in the hero and in place of the screenshot tabs.
  *
  * A standalone document with its own styles (assets/css/nexs-ai.css) and no site header or footer, as in the design.
@@ -176,7 +177,7 @@ $voyage_dn_on = false !== strpos( $voyage_dn_html, 'data-nexs-don-modal' );
 							<a href="<?php echo esc_url( $voyage_hero_btn['href'], array( 'http', 'https', 'mailto' ) ); ?>" class="lp-btn lp-btn-primary"><?php echo esc_html( $voyage_hero_btn['label'] ); ?></a>
 						<?php endif; ?>
 						<?php if ( ! empty( $voyage_hero['secondary'] ) ) : ?>
-							<a href="#inside" class="lp-btn lp-btn-ghost"><?php echo esc_html( $voyage_hero['secondary'] ); ?></a>
+							<a href="<?php echo esc_attr( '#' . sanitize_key( $voyage_hero['secondary_target'] ?? 'inside' ) ); ?>" class="lp-btn lp-btn-ghost"><?php echo esc_html( $voyage_hero['secondary'] ); ?></a>
 						<?php endif; ?>
 					</div>
 				</div>

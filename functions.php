@@ -7,13 +7,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VOYAGE_VERSION', '2.68.0' );
+define( 'VOYAGE_VERSION', '2.69.0' );
 define( 'VOYAGE_CV_TEMPLATE', 'page-templates/cv.php' );
 define( 'VOYAGE_NEXS_AI_TEMPLATE', 'page-templates/nexs-ai.php' );
 define( 'VOYAGE_EHUB_TEMPLATE', 'page-templates/ereseller-hub.php' );
 define( 'VOYAGE_AUTH_TEMPLATE', 'page-templates/login-authenticator.php' );
 define( 'VOYAGE_DONATIONS_TEMPLATE', 'page-templates/donations.php' );
 define( 'VOYAGE_DOWNLOADS_TEMPLATE', 'page-templates/downloads.php' );
+define( 'VOYAGE_GA_DASHBOARD_TEMPLATE', 'page-templates/ga-dashboard.php' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/settings.php';
@@ -61,7 +62,7 @@ function voyage_assets() {
 	}
 	// The plugin landing pages (template-parts/landing.php) are standalone too, sharing one stylesheet. They reuse
 	// voyage.js for the hero network canvas and the nav highlight, plus their own script for the screenshot tabs.
-	if ( is_page_template( array( VOYAGE_NEXS_AI_TEMPLATE, VOYAGE_EHUB_TEMPLATE, VOYAGE_AUTH_TEMPLATE, VOYAGE_DONATIONS_TEMPLATE, VOYAGE_DOWNLOADS_TEMPLATE ) ) ) {
+	if ( is_page_template( array( VOYAGE_NEXS_AI_TEMPLATE, VOYAGE_EHUB_TEMPLATE, VOYAGE_AUTH_TEMPLATE, VOYAGE_DONATIONS_TEMPLATE, VOYAGE_DOWNLOADS_TEMPLATE, VOYAGE_GA_DASHBOARD_TEMPLATE ) ) ) {
 		wp_enqueue_style( 'voyage-nexs-ai', $uri . '/assets/css/nexs-ai.css', array( 'voyage-fonts' ), VOYAGE_VERSION );
 		foreach ( array( 'voyage' => 'voyage.js', 'voyage-nexs-ai' => 'nexs-ai.js' ) as $handle => $file ) {
 			wp_enqueue_script(
@@ -419,6 +420,7 @@ function voyage_icon( $name, $size = 18, $stroke = 1.75, $class = '' ) {
 		'upload'   => '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" x2="12" y1="3" y2="15"></line>',
 		'code'     => '<path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path>',
 		'chart'    => '<path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path>',
+		'sliders'  => '<line x1="21" x2="14" y1="4" y2="4"></line><line x1="10" x2="3" y1="4" y2="4"></line><line x1="21" x2="12" y1="12" y2="12"></line><line x1="8" x2="3" y1="12" y2="12"></line><line x1="21" x2="16" y1="20" y2="20"></line><line x1="12" x2="3" y1="20" y2="20"></line><line x1="14" x2="14" y1="2" y2="6"></line><line x1="8" x2="8" y1="10" y2="14"></line><line x1="16" x2="16" y1="18" y2="22"></line>',
 		'sun'      => '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>',
 		'moon'     => '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>',
 		'plug'     => '<path d="M12 22v-5"></path><path d="M9 8V2"></path><path d="M15 8V2"></path><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path>',

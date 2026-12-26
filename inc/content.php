@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Get one block of front-page content.
  *
- * @param string $key nav|hero|stack|sections|project_filters|expertise|experience|projects|reviews|completed_jobs|agents_cta|cv|nexs_ai|ereseller_hub|login_authenticator|donations|downloads|donate.
+ * @param string $key nav|hero|stack|sections|project_filters|expertise|experience|projects|reviews|completed_jobs|agents_cta|cv|nexs_ai|ereseller_hub|login_authenticator|donations|downloads|ga_dashboard|donate.
  * @return array
  */
 function voyage_content( $key ) {
@@ -2048,6 +2048,62 @@ function voyage_default_content() {
 					array( 'icon' => 'upload', 'title' => 'Files from the admin', 'text' => 'Upload them in the dashboard.' ),
 					array( 'icon' => 'code', 'title' => 'A shortcode per download', 'text' => 'Show each one on your site.' ),
 					array( 'icon' => 'chart', 'title' => 'Download analytics', 'text' => 'Counts, files and who.' ),
+				),
+			),
+			'donate'       => true,
+		),
+
+		// Landing page for the Nexs – GA Dashboard plugin (page template "GA Dashboard landing"), same shape as downloads,
+		// without screenshots yet (no hero image, no "A look inside"). The download button links to # until
+		// hero.download_shortcode or hero.download_url is set.
+		'ga_dashboard'   => array(
+			'title'        => 'Nexs – GA Dashboard',
+			'mail_subject' => 'Nexs – GA Dashboard',
+			'back_label'   => 'Back to the portfolio',
+			'nav'          => array(
+				'features' => 'Features',
+				'how'      => 'How it works',
+			),
+			'hero'         => array(
+				'eyebrow'          => 'WordPress plugin · 2026',
+				'title'            => 'Nexs {–} GA Dashboard',
+				'lede'             => 'Your Google Analytics dashboard, inside WordPress. Open it from the admin and see your site’s numbers without leaving your site.',
+				'get'              => 'Get the plugin',
+				'download'         => 'Download',
+				'download_url'     => '',
+				'secondary'        => 'How it works',
+				'secondary_target' => 'how',
+			),
+			'features'     => array(
+				'eyebrow' => '01 - features',
+				'title'   => 'Analytics, in your admin',
+				'intro'   => 'Your Google Analytics dashboard, inside the WordPress admin.',
+				'items'   => array(
+					array( 'icon' => 'dashboard', 'title' => 'Dashboard in WordPress', 'text' => 'Open your Google Analytics dashboard from the WordPress admin.', 'meta' => 'admin · dashboard · analytics', 'featured' => true ),
+					array( 'icon' => 'chart', 'title' => 'Google Analytics data', 'text' => 'Your site’s numbers from Google Analytics, in one place.', 'meta' => 'google analytics · reports' ),
+					array( 'icon' => 'download', 'title' => 'A WordPress plugin', 'text' => 'Install it like any other plugin and use it on your own site.', 'meta' => 'install · activate · wordpress' ),
+				),
+			),
+			'how'          => array(
+				'eyebrow' => '02 - how it works',
+				'title'   => 'Install. Connect. Open.',
+				'intro'   => 'From download to dashboard, in four steps.',
+				'steps'   => array(
+					array( 'icon' => 'download', 'title' => 'Download the plugin', 'text' => 'Get the plugin zip from this page.', 'meta' => 'zip · download' ),
+					array( 'icon' => 'upload', 'title' => 'Install it', 'text' => 'Upload and activate it in your WordPress admin.', 'meta' => 'plugins · add new · activate' ),
+					array( 'icon' => 'sliders', 'title' => 'Add your details', 'text' => 'Set up the plugin with your Google Analytics details.', 'meta' => 'settings · google analytics' ),
+					array( 'icon' => 'chart', 'title' => 'Open the dashboard', 'text' => 'See your Google Analytics numbers in the WordPress admin.', 'meta' => 'admin · dashboard', 'gate' => true ),
+				),
+			),
+			'contact'      => array(
+				'eyebrow'    => '03 - get the plugin',
+				'title'      => 'Want it on {your site?}',
+				'text'       => 'Download the plugin and try it on your own site.',
+				'card_label' => 'what you get',
+				'points'     => array(
+					array( 'icon' => 'dashboard', 'title' => 'Dashboard in WordPress', 'text' => 'Open it from the admin.' ),
+					array( 'icon' => 'chart', 'title' => 'Google Analytics data', 'text' => 'Your numbers in one place.' ),
+					array( 'icon' => 'download', 'title' => 'A WordPress plugin', 'text' => 'Install it like any other.' ),
 				),
 			),
 			'donate'       => true,

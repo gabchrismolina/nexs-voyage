@@ -330,7 +330,7 @@ function voyage_seo_sanitize_urls( $value ) {
 /**
  * The content key of the plugin landing page being shown, or '' on any other page.
  *
- * @return string nexs_ai|ereseller_hub|login_authenticator|donations|downloads
+ * @return string nexs_ai|ereseller_hub|login_authenticator|donations|downloads|ga_dashboard
  */
 function voyage_seo_landing_key() {
 	$map = array(
@@ -339,6 +339,7 @@ function voyage_seo_landing_key() {
 		VOYAGE_AUTH_TEMPLATE     => 'login_authenticator',
 		VOYAGE_DONATIONS_TEMPLATE => 'donations',
 		VOYAGE_DOWNLOADS_TEMPLATE => 'downloads',
+		VOYAGE_GA_DASHBOARD_TEMPLATE => 'ga_dashboard',
 	);
 	foreach ( $map as $template => $key ) {
 		if ( is_page_template( $template ) ) {

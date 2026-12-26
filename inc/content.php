@@ -103,7 +103,7 @@ function voyage_default_content() {
 			'agents'         => array(
 				'eyebrow' => '06 - agents',
 				'title'   => 'Agents at work',
-				'intro'   => 'Live view of my nexs-agentic stack: a lead agent plans each request, then a researcher, a designer, a developer and a tester take the steps.',
+				'intro'   => 'Live view of my nexs-agentic stack: a lead agent plans each request, then a researcher, a designer, a Web App Builder, a Mobile App Builder and a tester take the steps.',
 			),
 		),
 

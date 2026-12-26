@@ -36,7 +36,8 @@ function voyage_agents() {
 		'lead'       => 'Lead',
 		'researcher' => 'Researcher',
 		'designer'   => 'Designer',
-		'developer'  => 'Developer',
+		'developer'  => 'Web App Builder',
+		'mobile'     => 'Mobile App Builder',
 		'tester'     => 'Tester',
 	);
 }

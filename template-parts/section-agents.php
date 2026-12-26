@@ -98,7 +98,8 @@ foreach ( (array) voyage_content( 'project_filters' ) as $voyage_filter ) {
 						'lead'       => __( 'Lead', 'nexs-voyage' ),
 						'researcher' => __( 'Researcher', 'nexs-voyage' ),
 						'designer'   => __( 'Designer', 'nexs-voyage' ),
-						'developer'  => __( 'Developer', 'nexs-voyage' ),
+						'developer'  => __( 'Web App Builder', 'nexs-voyage' ),
+						'mobile'     => __( 'Mobile App Builder', 'nexs-voyage' ),
 						'tester'     => __( 'Tester', 'nexs-voyage' ),
 					)[ $voyage_job['agent'] ?? '' ] ?? '';
 					// "#48 · Lead · done", leaving out what the entry doesn't give.

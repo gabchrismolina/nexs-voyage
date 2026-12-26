@@ -26,8 +26,8 @@ $voyage_cv    = voyage_cv_url();
 		</div>
 
 		<ol class="v-timeline">
-			<?php foreach ( $voyage_roles as $voyage_i => $voyage_role ) : ?>
-				<li class="v-role v-panel<?php echo 0 === $voyage_i ? ' is-current' : ''; ?>" data-reveal>
+			<?php foreach ( $voyage_roles as $voyage_role ) : ?>
+				<li class="v-role v-panel<?php echo false !== strpos( (string) $voyage_role['dates'], 'Present' ) ? ' is-current' : ''; ?>" data-reveal>
 					<span class="v-role__dot" aria-hidden="true"></span>
 					<div class="v-role__head">
 						<h3><?php echo esc_html( $voyage_role['role'] ); ?></h3>

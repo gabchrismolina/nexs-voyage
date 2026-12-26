@@ -227,16 +227,8 @@ function voyage_default_content() {
 			),
 		),
 
-		// The first role gets the glowing "current" dot. points: bullet list; skills: optional chips under a divider.
+		// A role whose dates end in "Present" gets the glowing "current" dot. points: bullet list; skills: optional chips under a divider.
 		'experience'     => array(
-			array(
-				'dates'  => 'Jul 2026 — Present',
-				'role'   => 'Founder',
-				'org'    => 'Nexs IT Solutions · Davao, Philippines',
-				'points' => array(
-					'Nexs IT Solutions is a Philippine-based IT service provider specializing in web development and customized digital solutions. We help businesses streamline operations, enhance their digital presence, and achieve sustainable growth through reliable, scalable, and innovative technology solutions.',
-				),
-			),
 			array(
 				'dates'  => 'Aug 2024 — Dec 2026',
 				'role'   => 'Software Engineer',

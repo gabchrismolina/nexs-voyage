@@ -121,6 +121,7 @@ function voyage_default_content() {
 		// workers finished, by job number, each linking to its landing page. Filtered with project_filters by 'kind'.
 		// agent: the agent that ran the request (lead, researcher, designer, developer, tester). The description is the
 		// hero lede of its landing page's content (landing: a content key such as login_authenticator), unless 'desc' is set.
+		// Without 'url', 'template' links to the published page using that page template (no link while there is none).
 		'completed_jobs' => array(
 			'label' => 'completed jobs',
 			'title' => 'Finished and shipped',
@@ -150,6 +151,16 @@ function voyage_default_content() {
 					'title'   => 'Nexs - Downloads',
 					'landing' => 'downloads',
 					'url'     => 'https://nexsorigin.com/nexs-downloads-wordpress-plugin/',
+				),
+				array(
+					'id'       => 65,
+					'agent'    => 'lead',
+					'kind'     => 'WordPress plugin',
+					'title'    => 'Nexs - GA Dashboard',
+					'landing'  => 'ga_dashboard',
+					'desc'     => 'See your Google Analytics dashboard inside WordPress. Open it from the admin and check your site’s numbers without leaving your site.',
+					// No live page yet: links to the published page using this template, once there is one.
+					'template' => 'page-templates/ga-dashboard.php',
 				),
 			),
 		),

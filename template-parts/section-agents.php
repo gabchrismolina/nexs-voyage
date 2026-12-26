@@ -86,6 +86,9 @@ foreach ( (array) voyage_content( 'project_filters' ) as $voyage_filter ) {
 				<?php foreach ( $voyage_done_items as $voyage_n => $voyage_job ) : ?>
 					<?php
 					$voyage_url   = (string) ( $voyage_job['url'] ?? '' );
+					if ( '' === $voyage_url && ! empty( $voyage_job['template'] ) ) {
+						$voyage_url = voyage_template_page_url( (string) $voyage_job['template'] );
+					}
 					// The description from the landing page's hero, unless the entry has its own.
 					$voyage_desc = (string) ( $voyage_job['desc'] ?? '' );
 					if ( '' === $voyage_desc && ! empty( $voyage_job['landing'] ) ) {

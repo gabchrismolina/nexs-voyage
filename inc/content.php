@@ -2065,8 +2065,8 @@ function voyage_default_content() {
 		),
 
 		// Landing page for the Nexs – GA Dashboard plugin (page template "GA Dashboard landing"), same shape as downloads,
-		// without screenshots yet (no hero image, no "A look inside"). The download button links to # until
-		// hero.download_shortcode or hero.download_url is set.
+		// without screenshots yet (no hero image, no "A look inside"). The download button is the Downloads plugin's
+		// [nexs_download_4]; without the plugin, it links to # until hero.download_url is set.
 		'ga_dashboard'   => array(
 			'title'        => 'Nexs – GA Dashboard',
 			'mail_subject' => 'Nexs – GA Dashboard',
@@ -2082,6 +2082,7 @@ function voyage_default_content() {
 				'get'              => 'Get the plugin',
 				'download'         => 'Download',
 				'download_url'     => '',
+				'download_shortcode' => 'nexs_download_4', // Nexs - Downloads plugin, Files screen.
 				'secondary'        => 'How it works',
 				'secondary_target' => 'how',
 			),

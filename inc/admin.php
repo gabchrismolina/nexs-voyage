@@ -191,7 +191,7 @@ function voyage_admin_sanitize_image( $value ) {
 }
 
 /**
- * The menu icon: the theme's » mark (as in the favicon and the header) pointing up, as filled shapes so WordPress can colour it.
+ * The menu icon: the theme's » mark (as in the favicon and the header) pointing down, as filled shapes so WordPress can colour it.
  *
  * @return string A data URI.
  */
@@ -204,8 +204,8 @@ function voyage_admin_icon() {
 			$rects .= sprintf( '<rect x="%1$s" y="%2$s" width="9.87" height="2.8" rx="1.4" transform="rotate(%3$d %4$s %5$s)"/>', $cx - 4.935, $bar[0] - 1.4, $bar[1], $cx, $bar[0] );
 		}
 	}
-	// Turned to point up.
-	$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="black"><g transform="rotate(-90 12 12)">' . $rects . '</g></svg>';
+	// Turned to point down.
+	$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="black"><g transform="rotate(90 12 12)">' . $rects . '</g></svg>';
 	return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- a menu icon.
 }
 
@@ -406,7 +406,7 @@ function voyage_admin_render() {
 	?>
 	<div class="wrap voyage-admin">
 		<h1 class="voyage-admin__title">
-			<span class="voyage-admin__mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-90 12 12)"><path d="m6 17 5-5-5-5"></path><path d="m13 17 5-5-5-5"></path></g></svg></span>
+			<span class="voyage-admin__mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(90 12 12)"><path d="m6 17 5-5-5-5"></path><path d="m13 17 5-5-5-5"></path></g></svg></span>
 			<?php echo esc_html( $page['title'] ); ?>
 		</h1>
 		<p class="voyage-admin__intro"><?php echo esc_html( $page['intro'] ); ?></p>

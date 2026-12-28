@@ -2134,8 +2134,9 @@ function voyage_default_content() {
 
 		// Landing page for the Nexs – AI Usage Tracker macOS app (page template "AI Usage Tracker landing"), same shape
 		// as ga_dashboard. The screenshots are rendered from the app's design mockups (sample data). The download button
-		// links to # until hero.download_url (the .dmg) is set. seo: the app's category and operating system in the
-		// JSON-LD (plugin pages default to WordPress plugin / WordPress).
+		// is the Downloads plugin's [nexs_download_5]; without the plugin, it links to # until hero.download_url (the
+		// .dmg) is set. seo: the app's category and operating system in the JSON-LD (plugin pages default to WordPress
+		// plugin / WordPress).
 		'ai_usage'       => array(
 			'title'        => 'Nexs – AI Usage Tracker',
 			'mail_subject' => 'Nexs – AI Usage Tracker',
@@ -2152,6 +2153,7 @@ function voyage_default_content() {
 				'get'              => 'Get the app',
 				'download'         => 'Download',
 				'download_url'     => '',
+				'download_shortcode' => 'nexs_download_5', // Nexs - Downloads plugin, Files screen.
 				'secondary'        => 'See the screens',
 				'image'            => 'assets/images/ai-usage/widgets.png',
 				'image_alt'        => 'The large and medium desktop widgets showing hourly, daily, weekly and on-demand usage for Claude, ChatGPT and Gemini (sample data)',
@@ -2165,7 +2167,7 @@ function voyage_default_content() {
 				'items'   => array(
 					array( 'icon' => 'dashboard', 'title' => 'Usage for your LLMs', 'text' => 'See usage for each AI LLM you connect, in one place.', 'meta' => 'connected llms · usage', 'featured' => true ),
 					array( 'icon' => 'chart', 'title' => 'Desktop widget', 'text' => 'Keep your usage on your desktop with the widget.', 'meta' => 'desktop · widget' ),
-					array( 'icon' => 'download', 'title' => 'Read-only', 'text' => 'It only tracks and shows your usage. It doesn’t change anything.', 'meta' => 'tracks · shows · nothing else' ),
+					array( 'icon' => 'download', 'title' => 'Read-only', 'text' => 'It only tracks and shows your usage. It doesn’t change anything, and checking your usage uses none of your LLM tokens.', 'meta' => 'tracks · shows · no tokens used' ),
 				),
 			),
 			'how'          => array(

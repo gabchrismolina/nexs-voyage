@@ -2196,12 +2196,12 @@ function voyage_default_content() {
 			'contact'      => array(
 				'eyebrow'    => '04 - get the app',
 				'title'      => 'Want it on {your Mac?}',
-				'text'       => 'Download the app for macOS Golden Gate 27.0.1 or later.',
+				'text'       => 'Download the app for macOS Golden Gate 27.0.1 or later. Tested and running on a Mac with Apple silicon, on macOS Golden Gate 27.2.1.',
 				'card_label' => 'what you get',
 				'points'     => array(
 					array( 'icon' => 'dashboard', 'title' => 'Usage for your LLMs', 'text' => 'One app for all of them.' ),
 					array( 'icon' => 'chart', 'title' => 'Desktop widget', 'text' => 'Your usage on your desktop.' ),
-					array( 'icon' => 'download', 'title' => 'macOS Golden Gate 27.0.1+', 'text' => 'Made for the latest macOS.' ),
+					array( 'icon' => 'download', 'title' => 'macOS Golden Gate 27.0.1+', 'text' => 'Tested on Apple silicon with 27.2.1.' ),
 				),
 			),
 			'seo'          => array(

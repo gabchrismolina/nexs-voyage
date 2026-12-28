@@ -162,6 +162,15 @@ function voyage_default_content() {
 					// No live page yet: links to the published page using this template, once there is one.
 					'template' => 'page-templates/ga-dashboard.php',
 				),
+				array(
+					'id'       => 71,
+					'agent'    => 'lead',
+					'kind'     => 'macOS app',
+					'title'    => 'Nexs - AI Usage Tracker',
+					'landing'  => 'ai_usage',
+					// No live page yet: links to the published page using this template, once there is one.
+					'template' => 'page-templates/ai-usage-tracker.php',
+				),
 			),
 		),
 

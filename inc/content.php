@@ -2124,9 +2124,9 @@ function voyage_default_content() {
 		),
 
 		// Landing page for the Nexs – AI Usage Tracker macOS app (page template "AI Usage Tracker landing"), same shape
-		// as ga_dashboard. No screenshot yet: hero.meters draws the app window with one usage meter per row (label and
-		// fill in %). The download button links to # until hero.download_url (the .dmg) is set. seo: the app's category
-		// and operating system in the JSON-LD (plugin pages default to WordPress plugin / WordPress).
+		// as ga_dashboard. The screenshots are rendered from the app's design mockups (sample data). The download button
+		// links to # until hero.download_url (the .dmg) is set. seo: the app's category and operating system in the
+		// JSON-LD (plugin pages default to WordPress plugin / WordPress).
 		'ai_usage'       => array(
 			'title'        => 'Nexs – AI Usage Tracker',
 			'mail_subject' => 'Nexs – AI Usage Tracker',
@@ -2134,6 +2134,7 @@ function voyage_default_content() {
 			'nav'          => array(
 				'features' => 'Features',
 				'how'      => 'How it works',
+				'inside'   => 'Inside',
 			),
 			'hero'         => array(
 				'eyebrow'          => 'macOS app · 2026',
@@ -2142,20 +2143,11 @@ function voyage_default_content() {
 				'get'              => 'Get the app',
 				'download'         => 'Download',
 				'download_url'     => '',
-				'meters'           => array(
-					'label' => 'Illustration of the Nexs AI Usage Tracker window: one usage meter per connected AI LLM',
-					'title' => 'AI Usage Tracker',
-					'left'  => 'connected LLMs',
-					'right' => 'read-only',
-					'unit'  => 'usage',
-					'rows'  => array(
-						array( 'name' => 'LLM one', 'pct' => 62 ),
-						array( 'name' => 'LLM two', 'pct' => 38 ),
-						array( 'name' => 'LLM three', 'pct' => 21 ),
-					),
-				),
-				'secondary'        => 'How it works',
-				'secondary_target' => 'how',
+				'secondary'        => 'See the screens',
+				'image'            => 'assets/images/ai-usage/widgets.png',
+				'image_alt'        => 'The large and medium desktop widgets showing hourly, daily, weekly and on-demand usage for Claude, ChatGPT and Gemini (sample data)',
+				'image_wide'       => true,
+				'image_bg'         => '#101821',
 			),
 			'features'     => array(
 				'eyebrow' => '01 - features',
@@ -2178,8 +2170,22 @@ function voyage_default_content() {
 					array( 'icon' => 'chart', 'title' => 'See your usage', 'text' => 'Check it in the app, or on your desktop with the widget.', 'meta' => 'app · widget', 'gate' => true ),
 				),
 			),
+			'inside'       => array(
+				'eyebrow'      => '03 - inside',
+				'title'        => 'A look inside',
+				'intro'        => 'The desktop widgets, the menu bar and the settings. All figures are sample data.',
+				'tabs_label'   => 'App screens',
+				'url_prefix'   => 'AI Usage Tracker · ',
+				'narrow_width' => 440,
+				'tabs'         => array(
+					array( 'title' => 'Desktop widgets', 'text' => 'Large and medium widgets with hourly, daily, weekly and on-demand usage for each LLM.', 'page' => 'Desktop widgets', 'image' => 'assets/images/ai-usage/widgets.png', 'bg' => '#101821' ),
+					array( 'title' => 'Menu bar', 'text' => 'Your highest current usage in the menu bar, with every reported window one click away.', 'page' => 'Menu bar', 'image' => 'assets/images/ai-usage/menu-bar.png', 'narrow' => true, 'bg' => '#101821' ),
+					array( 'title' => 'Connections', 'text' => 'Connect or disconnect each LLM. Sign-ins stay in your Mac’s Keychain.', 'page' => 'Settings · Connections', 'image' => 'assets/images/ai-usage/connections.png', 'bg' => '#101821' ),
+					array( 'title' => 'General', 'text' => 'Show it in the menu bar, open it at login and choose how often usage updates.', 'page' => 'Settings · General', 'image' => 'assets/images/ai-usage/general.png', 'bg' => '#101821' ),
+				),
+			),
 			'contact'      => array(
-				'eyebrow'    => '03 - get the app',
+				'eyebrow'    => '04 - get the app',
 				'title'      => 'Want it on {your Mac?}',
 				'text'       => 'Download the app for macOS Golden Gate 27.0.1 or later.',
 				'card_label' => 'what you get',

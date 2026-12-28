@@ -126,6 +126,21 @@ body.v-lp-body { margin: 0; background: var(--bg); color: var(--ink); font-famil
 /* A screenshot in the hero, in place of the chat (login_authenticator). */
 .lp-hero__shot { width: 100%; max-width: 400px; padding: 14px; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .6); }
 .lp-hero__shot--wide { max-width: 560px; }
+.lp-hero__shot--app { max-width: 520px; }
+/* hero.meters: an app window drawn in HTML, one usage meter per row (AI Usage Tracker). */
+.lp-meters, .lp-hero__shot .lp-shot.lp-meters { padding: 0; overflow: hidden; background: var(--bg); }
+.lp-meters__bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); background: var(--panel2); }
+.lp-meters__bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.lp-meters__bar i:nth-child(2) { background: #febc2e; }
+.lp-meters__bar i:nth-child(3) { background: #28c840; }
+.lp-meters__bar span { margin-left: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.lp-meters__body { display: flex; flex-direction: column; gap: 20px; padding: 22px 20px 24px; }
+.lp-meters__head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.lp-meter { display: flex; flex-direction: column; gap: 8px; }
+.lp-meter__top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+.lp-meter__unit { font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); }
+.lp-meter__track { height: 8px; border-radius: 99px; background: var(--panel2); }
+.lp-meter__track i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
 .lp-hero__shot .lp-shot { background: #f0f0f1; }
 /* A placeholder for a screenshot not taken yet (hero.placeholder, inside.placeholder). */
 .lp-ph { min-height: 280px; display: grid; place-items: center; text-align: center; padding: 24px; border: 1.5px dashed var(--line); border-radius: 12px; font-family: var(--mono); font-size: 13px; color: var(--muted); }

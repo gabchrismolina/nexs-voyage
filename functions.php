@@ -15,6 +15,7 @@ define( 'VOYAGE_AUTH_TEMPLATE', 'page-templates/login-authenticator.php' );
 define( 'VOYAGE_DONATIONS_TEMPLATE', 'page-templates/donations.php' );
 define( 'VOYAGE_DOWNLOADS_TEMPLATE', 'page-templates/downloads.php' );
 define( 'VOYAGE_GA_DASHBOARD_TEMPLATE', 'page-templates/ga-dashboard.php' );
+define( 'VOYAGE_AI_USAGE_TEMPLATE', 'page-templates/ai-usage-tracker.php' );
 
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/settings.php';
@@ -62,7 +63,7 @@ function voyage_assets() {
 	}
 	// The plugin landing pages (template-parts/landing.php) are standalone too, sharing one stylesheet. They reuse
 	// voyage.js for the hero network canvas and the nav highlight, plus their own script for the screenshot tabs.
-	if ( is_page_template( array( VOYAGE_NEXS_AI_TEMPLATE, VOYAGE_EHUB_TEMPLATE, VOYAGE_AUTH_TEMPLATE, VOYAGE_DONATIONS_TEMPLATE, VOYAGE_DOWNLOADS_TEMPLATE, VOYAGE_GA_DASHBOARD_TEMPLATE ) ) ) {
+	if ( is_page_template( array( VOYAGE_NEXS_AI_TEMPLATE, VOYAGE_EHUB_TEMPLATE, VOYAGE_AUTH_TEMPLATE, VOYAGE_DONATIONS_TEMPLATE, VOYAGE_DOWNLOADS_TEMPLATE, VOYAGE_GA_DASHBOARD_TEMPLATE, VOYAGE_AI_USAGE_TEMPLATE ) ) ) {
 		wp_enqueue_style( 'voyage-nexs-ai', $uri . '/assets/css/nexs-ai.css', array( 'voyage-fonts' ), VOYAGE_VERSION );
 		foreach ( array( 'voyage' => 'voyage.js', 'voyage-nexs-ai' => 'nexs-ai.js' ) as $handle => $file ) {
 			wp_enqueue_script(

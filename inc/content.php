@@ -2123,6 +2123,79 @@ function voyage_default_content() {
 			'donate'       => true,
 		),
 
+		// Landing page for the Nexs – AI Usage Tracker macOS app (page template "AI Usage Tracker landing"), same shape
+		// as ga_dashboard. No screenshot yet: hero.meters draws the app window with one usage meter per row (label and
+		// fill in %). The download button links to # until hero.download_url (the .dmg) is set. seo: the app's category
+		// and operating system in the JSON-LD (plugin pages default to WordPress plugin / WordPress).
+		'ai_usage'       => array(
+			'title'        => 'Nexs – AI Usage Tracker',
+			'mail_subject' => 'Nexs – AI Usage Tracker',
+			'back_label'   => 'Back to the portfolio',
+			'nav'          => array(
+				'features' => 'Features',
+				'how'      => 'How it works',
+			),
+			'hero'         => array(
+				'eyebrow'          => 'macOS app · 2026',
+				'title'            => 'Nexs {–} AI Usage Tracker',
+				'lede'             => 'See your usage across the AI LLMs you connect, in one Mac app and a desktop widget. Read-only: it only shows your usage.',
+				'get'              => 'Get the app',
+				'download'         => 'Download',
+				'download_url'     => '',
+				'meters'           => array(
+					'label' => 'Illustration of the Nexs AI Usage Tracker window: one usage meter per connected AI LLM',
+					'title' => 'AI Usage Tracker',
+					'left'  => 'connected LLMs',
+					'right' => 'read-only',
+					'unit'  => 'usage',
+					'rows'  => array(
+						array( 'name' => 'LLM one', 'pct' => 62 ),
+						array( 'name' => 'LLM two', 'pct' => 38 ),
+						array( 'name' => 'LLM three', 'pct' => 21 ),
+					),
+				),
+				'secondary'        => 'How it works',
+				'secondary_target' => 'how',
+			),
+			'features'     => array(
+				'eyebrow' => '01 - features',
+				'title'   => 'Your AI usage, at a glance',
+				'intro'   => 'One Mac app for the AI LLMs you connect.',
+				'items'   => array(
+					array( 'icon' => 'dashboard', 'title' => 'Usage for your LLMs', 'text' => 'See usage for each AI LLM you connect, in one place.', 'meta' => 'connected llms · usage', 'featured' => true ),
+					array( 'icon' => 'chart', 'title' => 'Desktop widget', 'text' => 'Keep your usage on your desktop with the widget.', 'meta' => 'desktop · widget' ),
+					array( 'icon' => 'download', 'title' => 'Read-only', 'text' => 'It only tracks and shows your usage. It doesn’t change anything.', 'meta' => 'tracks · shows · nothing else' ),
+				),
+			),
+			'how'          => array(
+				'eyebrow' => '02 - how it works',
+				'title'   => 'Download. Install. Connect.',
+				'intro'   => 'From download to usage, in four steps.',
+				'steps'   => array(
+					array( 'icon' => 'download', 'title' => 'Download the app', 'text' => 'Get the .dmg from this page.', 'meta' => 'dmg · download' ),
+					array( 'icon' => 'upload', 'title' => 'Install it', 'text' => 'Open the .dmg and install the app on your Mac.', 'meta' => 'dmg · install · macOS' ),
+					array( 'icon' => 'sliders', 'title' => 'Connect your LLMs', 'text' => 'Connect the AI LLMs you want to track.', 'meta' => 'connect · llms' ),
+					array( 'icon' => 'chart', 'title' => 'See your usage', 'text' => 'Check it in the app, or on your desktop with the widget.', 'meta' => 'app · widget', 'gate' => true ),
+				),
+			),
+			'contact'      => array(
+				'eyebrow'    => '03 - get the app',
+				'title'      => 'Want it on {your Mac?}',
+				'text'       => 'Download the app for macOS Golden Gate 27.0.1 or later.',
+				'card_label' => 'what you get',
+				'points'     => array(
+					array( 'icon' => 'dashboard', 'title' => 'Usage for your LLMs', 'text' => 'One app for all of them.' ),
+					array( 'icon' => 'chart', 'title' => 'Desktop widget', 'text' => 'Your usage on your desktop.' ),
+					array( 'icon' => 'download', 'title' => 'macOS Golden Gate 27.0.1+', 'text' => 'Made for the latest macOS.' ),
+				),
+			),
+			'seo'          => array(
+				'category' => 'UtilitiesApplication',
+				'os'       => 'macOS 27.0.1 or later',
+			),
+			'donate'       => true,
+		),
+
 		// The Donate button on plugin landing pages that set 'donate' => true. The dialog is the Nexs - Donations plugin's
 		// [nexs_donations] form (its Voyage look), given this title, text and thanks; the payment methods are set in the
 		// plugin's settings. No plugin, or no method set up, means no Donate button.

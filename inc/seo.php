@@ -340,6 +340,7 @@ function voyage_seo_landing_key() {
 		VOYAGE_DONATIONS_TEMPLATE => 'donations',
 		VOYAGE_DOWNLOADS_TEMPLATE => 'downloads',
 		VOYAGE_GA_DASHBOARD_TEMPLATE => 'ga_dashboard',
+		VOYAGE_AI_USAGE_TEMPLATE     => 'ai_usage',
 	);
 	foreach ( $map as $template => $key ) {
 		if ( is_page_template( $template ) ) {
@@ -370,14 +371,15 @@ function voyage_seo_landing_graph() {
 	$summary = trim( (string) ( $hero['lede'] ?? '' ) );
 	$summary = '' !== $summary ? $summary : voyage_seo_description();
 
+	$seo      = (array) ( $content['seo'] ?? array() );
 	$software = array(
 		'@type'               => 'SoftwareApplication',
 		'@id'                 => $url . '#software',
 		'name'                => $name,
 		'description'         => $summary,
 		'url'                 => $url,
-		'applicationCategory' => 'WordPress plugin',
-		'operatingSystem'     => 'WordPress',
+		'applicationCategory' => (string) ( $seo['category'] ?? 'WordPress plugin' ),
+		'operatingSystem'     => (string) ( $seo['os'] ?? 'WordPress' ),
 		'author'              => array( '@id' => $home . '#person' ),
 	);
 	$image = ! empty( $hero['image'] ) ? voyage_image_url( $hero['image'] ) : '';

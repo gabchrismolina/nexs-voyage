@@ -2,7 +2,7 @@
 /**
  * A plugin landing page, built from voyage_content( $args['key'] ) (nexs_ai, ereseller_hub, login_authenticator,
  * donations, downloads, ga_dashboard). Loaded by the page templates in page-templates/ (nexs-ai.php, ereseller-hub.php,
- * login-authenticator.php, donations.php, downloads.php, ga-dashboard.php). hero.secondary_target: the section the
+ * login-authenticator.php, donations.php, downloads.php, ga-dashboard.php, ai-usage-tracker.php). hero.secondary_target: the section the
  * hero's second button scrolls to (default inside). Without screenshots yet, hero.placeholder and
  * inside.placeholder show a "screenshot goes here" box in the hero and in place of the screenshot tabs.
  *
@@ -232,6 +232,24 @@ $voyage_dn_on = false !== strpos( $voyage_dn_html, 'data-nexs-don-modal' );
 							<img class="lp-shot" src="<?php echo esc_url( voyage_image_url( $voyage_hero['image'] ) ); ?>" alt="<?php echo esc_attr( $voyage_hero['image_alt'] ?? '' ); ?>" decoding="async"<?php echo empty( $voyage_hero['image_bg'] ) ? '' : ' style="' . esc_attr( 'background:' . sanitize_hex_color( $voyage_hero['image_bg'] ) ) . '"'; ?>>
 						</div>
 					</div>
+				<?php elseif ( ! empty( $voyage_hero['meters']['rows'] ) ) : ?>
+					<?php $voyage_meters = (array) $voyage_hero['meters']; ?>
+					<div class="lp-hero__demo">
+						<div class="lp-card lp-hero__shot lp-hero__shot--app">
+							<div class="lp-shot lp-meters" role="img" aria-label="<?php echo esc_attr( $voyage_meters['label'] ?? '' ); ?>">
+								<div class="lp-meters__bar"><i></i><i></i><i></i><span><?php echo esc_html( $voyage_meters['title'] ?? '' ); ?></span></div>
+								<div class="lp-meters__body">
+									<div class="lp-meters__head"><span><?php echo esc_html( $voyage_meters['left'] ?? '' ); ?></span><span><?php echo esc_html( $voyage_meters['right'] ?? '' ); ?></span></div>
+									<?php foreach ( (array) $voyage_meters['rows'] as $voyage_row ) : ?>
+										<div class="lp-meter">
+											<div class="lp-meter__top"><span><?php echo esc_html( $voyage_row['name'] ?? '' ); ?></span><span class="lp-meter__unit"><?php echo esc_html( $voyage_meters['unit'] ?? '' ); ?></span></div>
+											<div class="lp-meter__track"><i style="<?php echo esc_attr( 'width:' . min( 100, absint( $voyage_row['pct'] ?? 0 ) ) . '%' ); ?>"></i></div>
+										</div>
+									<?php endforeach; ?>
+								</div>
+							</div>
+						</div>
+					</div>
 				<?php elseif ( ! empty( $voyage_hero['placeholder'] ) ) : ?>
 					<div class="lp-hero__demo">
 						<div class="lp-card lp-hero__shot lp-hero__shot--wide">
@@ -416,7 +434,7 @@ $voyage_dn_on = false !== strpos( $voyage_dn_html, 'data-nexs-don-modal' );
 							<?php if ( '' !== trim( $voyage_dl_html ) ) : ?>
 								<div class="lp-dl-host"><?php echo $voyage_dl_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the plugin's shortcode output, escaped there. ?></div>
 							<?php elseif ( $voyage_primary ) : ?>
-								<a href="<?php echo esc_url( $voyage_primary['href'], array( 'http', 'https', 'mailto' ) ); ?>" class="lp-btn lp-btn-primary"><?php echo esc_html( $voyage_primary['label'] ); ?></a>
+								<a href="<?php echo esc_url( $voyage_primary['href'], array( 'http', 'https', 'mailto' ) ); ?>" class="lp-btn lp-btn-primary"><?php if ( ! empty( $voyage_hero['download'] ) ) { voyage_icon( 'download', 16 ); } ?><?php echo esc_html( $voyage_primary['label'] ); ?></a>
 							<?php endif; ?>
 							<?php if ( $voyage_dn_on ) : ?>
 								<a href="#nexs-donate" class="lp-btn lp-btn-ghost" role="button" aria-haspopup="dialog"><?php voyage_icon( 'coffee', 16 ); ?><?php echo esc_html( $voyage_donate['button'] ?? __( 'Donate', 'nexs-voyage' ) ); ?></a>

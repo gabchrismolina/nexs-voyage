@@ -179,6 +179,7 @@ function voyage_default_content() {
 			array( 'key' => 'all', 'label' => __( 'All', 'nexs-voyage' ) ),
 			array( 'key' => 'ai', 'label' => __( 'Automation', 'nexs-voyage' ), 'kinds' => array( 'AI workflow automation', 'Workflow automation' ) ),
 			array( 'key' => 'wp', 'label' => __( 'WordPress plugins', 'nexs-voyage' ), 'kinds' => array( 'WordPress plugin' ) ),
+			array( 'key' => 'macos', 'label' => __( 'macOS apps', 'nexs-voyage' ), 'kinds' => array( 'macOS app' ) ),
 			array( 'key' => 'magento', 'label' => __( 'Magento stores', 'nexs-voyage' ), 'kinds' => array( 'Magento 2 store' ) ),
 			array( 'key' => 'hubspot', 'label' => __( 'HubSpot websites', 'nexs-voyage' ), 'kinds' => array( 'HubSpot website' ) ),
 		),

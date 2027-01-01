@@ -248,6 +248,11 @@ body.v-lp-body { margin: 0; background: var(--bg); color: var(--ink); font-famil
 .lp-win__load span { width: 34px; height: 34px; border-radius: 50%; border: 3px solid rgba(27, 38, 50, .15); border-top-color: var(--accent); animation: lp-spin .8s linear infinite; }
 @keyframes lp-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .lp-win__load span { animation-duration: 2.4s; } }
+/* Sticky window (inside.sticky, a long tab list): on wide screens the window stays in view below the header. */
+@media (min-width: 901px) {
+  .lp-tabs--sticky .lp-win { position: sticky; top: 96px; }
+  .admin-bar .lp-tabs--sticky .lp-win { top: calc(var(--wp-admin--admin-bar--height, 32px) + 96px); }
+}
 /* Compact tabs (many screens): on wide screens the list fills the window's height and only the open tab shows its text. */
 @media (min-width: 901px) {
   .lp-tabs--compact { align-items: stretch; }

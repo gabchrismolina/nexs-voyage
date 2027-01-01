@@ -4,7 +4,8 @@
  * donations, downloads, ga_dashboard). Loaded by the page templates in page-templates/ (nexs-ai.php, ereseller-hub.php,
  * login-authenticator.php, donations.php, downloads.php, ga-dashboard.php, ai-usage-tracker.php). hero.secondary_target: the section the
  * hero's second button scrolls to (default inside). Without screenshots yet, hero.placeholder and
- * inside.placeholder show a "screenshot goes here" box in the hero and in place of the screenshot tabs.
+ * inside.placeholder show a "screenshot goes here" box in the hero and in place of the screenshot tabs. inside.sticky keeps
+ * the screenshot window in view on wide screens while a long tab list scrolls past it.
  *
  * A standalone document with its own styles (assets/css/nexs-ai.css) and no site header or footer, as in the design.
  * The hero network canvas and the nav highlight come from assets/js/voyage.js; the screenshot tabs from
@@ -313,7 +314,7 @@ $voyage_dn_on = false !== strpos( $voyage_dn_html, 'data-nexs-don-modal' );
 		?>
 		<section id="inside" class="lp-wrap lp-section" aria-labelledby="lp-inside-title">
 			<?php $voyage_head( $voyage_inside, 'lp-inside-title' ); ?>
-			<div class="lp-tabs<?php echo empty( $voyage_inside['compact'] ) ? '' : ' lp-tabs--compact'; ?>" data-lp-tabs data-url-prefix="<?php echo esc_attr( $voyage_prefix ); ?>"<?php echo empty( $voyage_inside['narrow_width'] ) ? '' : ' style="' . esc_attr( '--lp-narrow:' . absint( $voyage_inside['narrow_width'] ) . 'px' ) . '"'; ?>>
+			<div class="lp-tabs<?php echo empty( $voyage_inside['compact'] ) ? '' : ' lp-tabs--compact'; ?><?php echo empty( $voyage_inside['sticky'] ) ? '' : ' lp-tabs--sticky'; ?>" data-lp-tabs data-url-prefix="<?php echo esc_attr( $voyage_prefix ); ?>"<?php echo empty( $voyage_inside['narrow_width'] ) ? '' : ' style="' . esc_attr( '--lp-narrow:' . absint( $voyage_inside['narrow_width'] ) . 'px' ) . '"'; ?>>
 				<div class="lp-tablist" role="tablist" aria-label="<?php echo esc_attr( $voyage_inside['tabs_label'] ?? __( 'Dashboard screens', 'nexs-voyage' ) ); ?>">
 					<?php foreach ( $voyage_tabs as $voyage_i => $voyage_tab ) : ?>
 						<button type="button" class="lp-tab" role="tab" id="<?php echo esc_attr( 'lp-tab-' . $voyage_i ); ?>" aria-controls="lp-win"

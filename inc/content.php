@@ -2091,8 +2091,8 @@ function voyage_default_content() {
 				'download'         => 'Download',
 				'download_url'     => '',
 				'download_shortcode' => 'nexs_download_4', // Nexs - Downloads plugin, Files screen.
-				'image'            => 'assets/images/ga-dashboard/dashboard-30-days.jpg',
-				'image_alt'        => 'The Website Analytics dashboard in the WordPress admin, showing 30 days of demo data: users, sessions, page views, traffic over time, traffic sources, real-time users, top pages, devices and countries',
+				'image'            => 'assets/images/ga-dashboard/dashboard-30-days-v2.jpg',
+				'image_alt'        => 'The Website Analytics dashboard in the WordPress admin, showing 30 days of data (29 Nov to 28 Dec 2026): users, sessions, page views, traffic over time, traffic sources, real-time users, top pages, devices and countries',
 				'image_wide'       => true,
 				'image_bg'         => '#f0f0f1',
 				'secondary'        => 'How it works',
